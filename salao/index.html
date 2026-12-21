@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio Essenza — Salão &amp; Barbearia | Agende seu horário</title>
+<meta name="description" content="Conceito demonstrativo de site com agendamento online para salão e barbearia, criado pela Agência Hineni.">
+<style>
+:root{--bg:#faf6f0;--surface:#fffdf9;--ink:#211a15;--muted:#6f6257;--line:#e7dccf;--gold:#b07d3c;--gold2:#8a5f28;--dark:#1c1510;--dark2:#2a2018;--ok:#1f7a4d;--radius:18px;--shadow:0 18px 45px rgba(60,40,15,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1240px,92%);margin:0 auto}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:.2px}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;color:var(--gold2)}
+section{padding:84px 0;scroll-margin-top:70px}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:10px 0 12px}
+.sec-head p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#fff;border:1px solid var(--gold);padding:14px 26px;border-radius:999px;font-weight:700;transition:.2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.dark{background:var(--dark);border-color:var(--dark)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:.25s}
+header.scrolled{background:rgba(250,246,240,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(60,40,15,.10)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.logo{font-family:Georgia,serif;font-size:1.45rem;color:#fff;display:flex;align-items:center;gap:10px}
+.logo b{font-weight:500}.logo span{color:#e8c489;font-style:italic}
+.logo-mark{width:38px;height:38px;border:1px solid #e8c489;border-radius:50%;display:grid;place-items:center;font-size:1.05rem;color:#e8c489}
+header.scrolled .logo{color:var(--ink)}
+.menu{display:flex;gap:30px;align-items:center;color:#fff;font-weight:600;font-size:.95rem}
+header.scrolled .menu{color:var(--ink)}
+.menu a:hover{color:var(--gold)}
+.nav-cta{padding:11px 22px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.burger i,.burger i::before,.burger i::after{content:"";display:block;width:26px;height:2px;background:#fff;position:absolute;left:9px;transition:.25s}
+.burger i{top:21px}.burger i::before{top:-8px;left:0}.burger i::after{top:8px;left:0}
+header.scrolled .burger i,header.scrolled .burger i::before,header.scrolled .burger i::after{background:var(--ink)}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;position:relative;padding:140px 0 70px;background:#201812}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,13,8,.82) 0%,rgba(20,13,8,.55) 52%,rgba(20,13,8,.15) 100%),linear-gradient(0deg,rgba(20,13,8,.75),transparent 45%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.7rem,6.2vw,5.2rem);line-height:1.04;max-width:760px;margin:16px 0 18px}
+.hero h1 em{color:#e8c489}
+.hero p.lead{max-width:560px;font-size:1.15rem;color:#f3e9da}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 38px}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);border-radius:999px;padding:9px 16px;font-size:.92rem}
+.pill b{color:#e8c489}
+/* strip */
+.strip{background:var(--dark);color:#efe4d3;padding:26px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;text-align:center}
+.strip b{display:block;font-family:Georgia,serif;font-size:1.5rem;color:#e8c489;font-weight:500}
+.strip span{font-size:.88rem;color:#cbbba4}
+/* services */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 20px;font-weight:600;color:var(--muted)}
+.chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.svc img{height:190px;width:100%;object-fit:cover}
+.svc-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.svc h3{font-size:1.3rem}
+.price{font-weight:800;color:var(--gold2);white-space:nowrap}
+.price small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;text-align:right}
+.svc p{color:var(--muted);font-size:.95rem;flex:1}
+.svc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.dur{font-size:.88rem;color:var(--muted);font-weight:600}
+.svc-foot button{background:none;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 18px;font-weight:700}
+.svc-foot button:hover{background:var(--gold);color:#fff}
+.note{margin-top:20px;color:var(--muted);font-size:.9rem}
+/* pros */
+#profissionais{background:#f3eadd}
+.grid-pros{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center;padding-bottom:22px}
+.pro img{height:270px;width:100%;object-fit:cover;object-position:top}
+.pro h3{font-size:1.3rem;margin-top:18px}
+.pro p{color:var(--gold2);font-weight:600;font-size:.92rem}
+.pro small{color:var(--muted);display:block;padding:6px 18px 14px}
+.pro button{background:none;border:0;color:var(--gold2);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+/* booking */
+#agendar{background:var(--dark);color:#f5ecdd}
+#agendar .sec-head p{color:#cbbba4}
+.booking{display:grid;grid-template-columns:1.65fr 1fr;gap:28px;align-items:start}
+.panel{background:#fffdf9;color:var(--ink);border-radius:22px;padding:30px}
+.steps-bar{display:flex;gap:6px;margin-bottom:26px;flex-wrap:wrap}
+.step-dot{flex:1;min-width:86px;text-align:center;font-size:.8rem;font-weight:700;color:var(--muted);padding-top:12px;position:relative}
+.step-dot::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:99px;background:var(--line)}
+.step-dot.on{color:var(--gold2)}.step-dot.on::before{background:var(--gold)}
+.step-dot.done{color:var(--ok)}.step-dot.done::before{background:var(--ok)}
+.step{display:none}.step.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.step h3{font-size:1.55rem;margin-bottom:6px}
+.step .hint{color:var(--muted);margin-bottom:20px;font-size:.95rem}
+.pick-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;width:100%}
+.pick:hover{border-color:var(--gold)}
+.pick.sel{border-color:var(--gold);background:#fdf4e4;box-shadow:0 0 0 1px var(--gold)}
+.pick .box{width:22px;height:22px;border:1.5px solid #c9b79c;border-radius:6px;flex:none;display:grid;place-items:center;color:#fff;font-size:.85rem;margin-top:2px}
+.pick.sel .box{background:var(--gold);border-color:var(--gold)}
+.pick b{display:block}
+.pick small{color:var(--muted)}
+.pick .pp{margin-left:auto;font-weight:800;color:var(--gold2);white-space:nowrap}
+.pro-pick{grid-template-columns:repeat(2,1fr)}
+.pro-pick .pick{align-items:center}
+.pro-pick img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top}
+.avatar-any{width:52px;height:52px;border-radius:50%;background:var(--dark);color:#e8c489;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.3rem;flex:none}
+/* calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-head b{font-family:Georgia,serif;font-size:1.25rem}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem}
+.cal-nav button:disabled{opacity:.35;cursor:not-allowed}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-grid .dow{text-align:center;font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;padding:6px 0}
+.day{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:12px;font-weight:600;position:relative}
+.day:hover:not(:disabled){border-color:var(--gold)}
+.day:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.day.sel{background:var(--gold);color:#fff;border-color:var(--gold)}
+.day.today::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.day.sel.today::after{background:#fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin:14px 0 4px}
+.times-title{font-weight:800;margin:22px 0 12px}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.time{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 4px;font-weight:700}
+.time:hover:not(:disabled){border-color:var(--gold)}
+.time.sel{background:var(--dark);color:#fff;border-color:var(--dark)}
+.time:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through;font-weight:500}
+.empty-msg{color:var(--muted);background:#f7efe2;border:1px dashed var(--line);border-radius:12px;padding:16px}
+/* form */
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;margin-bottom:7px;font-size:.95rem}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;background:#fff}
+.field input:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.field .err{display:none;color:#b3261e;font-size:.86rem;margin-top:6px;font-weight:600}
+.field.invalid input{border-color:#b3261e}.field.invalid .err{display:block}
+.step-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn-back{background:none;border:1px solid var(--line);border-radius:999px;padding:13px 24px;font-weight:700;color:var(--muted)}
+/* summary */
+.summary{background:var(--dark2);border:1px solid #453626;border-radius:22px;padding:28px;position:sticky;top:96px}
+.summary h3{font-size:1.4rem;margin-bottom:18px;color:#fff}
+.sum-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #453626;font-size:.96rem}
+.sum-row span{color:#cbbba4}.sum-row b{text-align:right;color:#fff;font-weight:600}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px}
+.sum-total span{color:#cbbba4}.sum-total b{font-family:Georgia,serif;font-size:1.9rem;color:#e8c489;font-weight:500}
+.summary .btn{width:100%;justify-content:center;margin-top:18px;background:#22a35a;border-color:#22a35a}
+.summary .btn:hover{background:#1b8549}
+.summary small{display:block;color:#a8937a;margin-top:12px;font-size:.82rem;text-align:center}
+.final-box{background:#f2f8f3;border:1px solid #bfe0cc;border-radius:14px;padding:18px;margin-bottom:18px;color:#17452c}
+.final-box b{display:block;margin-bottom:6px}
+/* gallery */
+.grid-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-gallery button{border:0;padding:0;border-radius:16px;overflow:hidden;background:none}
+.grid-gallery img{height:260px;width:100%;object-fit:cover;transition:.35s}
+.grid-gallery button:hover img{transform:scale(1.05)}
+/* reviews */
+#avaliacoes{background:#f3eadd}
+.grid-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
+.review p{color:#453a30}
+.review footer{margin-top:16px;font-weight:800}
+.review footer small{display:block;color:var(--muted);font-weight:600}
+/* visit */
+.visit{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:stretch}
+.visit img.main{border-radius:22px;height:100%;min-height:380px;width:100%;object-fit:cover}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:32px}
+.info-card h3{font-size:1.5rem;margin-bottom:16px}
+.hours{width:100%;border-collapse:collapse;margin:8px 0 20px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours .closed{color:#b3261e}
+/* faq */
+.faq{max-width:820px}
+.faq-item{border:1px solid var(--line);background:var(--surface);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.faq-item button{width:100%;background:none;border:0;text-align:left;padding:19px 22px;font-weight:800;display:flex;justify-content:space-between;gap:16px}
+.faq-item .ans{display:none;padding:0 22px 20px;color:var(--muted)}
+.faq-item.open .ans{display:block}
+.faq-item .plus{color:var(--gold2);font-size:1.25rem;line-height:1}
+/* footer */
+footer.site{background:var(--dark);color:#cbbba4;padding:56px 0 110px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:36px}
+footer.site h4{color:#fff;font-family:Georgia,serif;font-weight:500;font-size:1.2rem;margin-bottom:14px}
+footer.site a{display:block;padding:4px 0}footer.site a:hover{color:#e8c489}
+.demo-note{border-top:1px solid #453626;padding-top:22px;font-size:.88rem;text-align:center}
+/* whatsapp float */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;background:#22a35a;color:#fff;border-radius:999px;padding:15px 22px;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;gap:9px;align-items:center}
+.wa-float:hover{background:#1b8549}
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(15,10,6,.93);z-index:100;display:none;place-items:center;padding:24px}
+.lightbox.open{display:grid}
+.lightbox img{max-height:84vh;max-width:min(1000px,94vw);border-radius:16px;object-fit:contain}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);width:50px;height:50px;border-radius:50%;font-size:1.35rem}
+.lb-close{top:20px;right:20px}.lb-prev{left:18px;top:50%}.lb-next{right:18px;top:50%}
+.reveal{opacity:0;transform:translateY(22px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){
+ .grid-services{grid-template-columns:repeat(2,1fr)}
+ .grid-pros{grid-template-columns:repeat(2,1fr)}
+ .grid-gallery{grid-template-columns:repeat(2,1fr)}
+ .booking{grid-template-columns:1fr}.summary{position:static}
+ .visit{grid-template-columns:1fr}
+ .strip .wrap{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ body{font-size:16px}section{padding:60px 0}
+ .menu{display:none;position:absolute;top:100%;left:4%;right:4%;background:var(--surface);color:var(--ink);flex-direction:column;align-items:stretch;padding:18px;border-radius:16px;box-shadow:var(--shadow);gap:6px}
+ .menu.open{display:flex}.menu a{padding:11px 8px}.menu .btn{justify-content:center;margin-top:8px}
+ .burger{display:block}
+ .hero{padding-top:120px}.hero-actions .btn{flex:1;justify-content:center}
+ .grid-services,.grid-reviews{grid-template-columns:1fr}
+ .pick-list,.pro-pick{grid-template-columns:1fr}
+ .times{grid-template-columns:repeat(3,1fr)}
+ .panel{padding:22px 18px}
+ footer.site .cols{grid-template-columns:1fr}
+ .wa-float{right:14px;bottom:14px;padding:14px 18px}
+ .step-dot{font-size:.7rem;min-width:60px}
+}
+@media(max-width:480px){.grid-pros,.grid-gallery{grid-template-columns:1fr 1fr;gap:12px}.pro img{height:180px}.grid-gallery img{height:170px}.strip .wrap{gap:16px}}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Studio Essenza — início"><span class="logo-mark">E</span><span style="color:inherit"><b>Studio</b> <span>Essenza</span></span></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i></button>
+    <nav class="menu" id="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#profissionais">Profissionais</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#visite">Horários</a>
+      <a class="btn nav-cta" href="#agendar">Agendar horário</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- HERO -->
+<div class="hero">
+  <img class="hero-bg" src="assets/37615e4602d0.jpg" alt="Interior de salão de beleza com cadeiras e espelhos">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#e8c489">Salão &amp; barbearia</p>
+    <h1>Seu horário marcado, <em>sem espera</em> e sem complicação.</h1>
+    <p class="lead">Escolha o serviço, o profissional e o melhor horário direto por aqui. A confirmação chega no seu WhatsApp — você só aparece e relaxa.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#agendar">Agendar meu horário →</a>
+      <a class="btn ghost" href="#servicos">Ver serviços e preços</a>
+    </div>
+    <div class="hero-meta">
+      <span class="pill"><b>★ 4,9</b> · avaliação média*</span>
+      <span class="pill">Seg a sáb · a partir das <b>9h</b></span>
+      <span class="pill">Centro · fácil de estacionar*</span>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><div class="wrap">
+  <div><b>Online 24h</b><span>agende a qualquer hora, sem ligar</span></div>
+  <div><b>Sem espera</b><span>cadeira reservada no seu nome</span></div>
+  <div><b>Você escolhe</b><span>profissional de preferência ou qualquer um</span></div>
+  <div><b>Confirmação</b><span>resumo completo no WhatsApp</span></div>
+</div></div>
+
+<!-- SERVIÇOS -->
+<section id="servicos"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Serviços</p>
+    <h2>Preço e duração na frente, sem precisar perguntar</h2>
+    <p>Combine mais de um serviço na mesma visita — o agendamento soma o tempo e o valor pra você. Valores ilustrativos desta demonstração.</p>
+  </div>
+  <div class="filters" id="filters" role="tablist" aria-label="Filtrar serviços por categoria"></div>
+  <div class="grid-services" id="servicesGrid"></div>
+  <p class="note">* Preços ilustrativos. Serviços com “a partir de” variam conforme comprimento/volume do cabelo — a avaliação é feita na chegada, antes de começar.</p>
+</div></section>
+
+<!-- PROFISSIONAIS -->
+<section id="profissionais"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Equipe</p>
+    <h2>Quem vai cuidar de você</h2>
+    <p>Profissionais fictícios desta demonstração. No site real, entram as fotos e especialidades da sua equipe.</p>
+  </div>
+  <div class="grid-pros" id="prosGrid"></div>
+</div></section>
+
+<!-- AGENDAR -->
+<section id="agendar"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow" style="color:#e8c489">Agendamento online</p>
+    <h2>Marque em menos de um minuto</h2>
+    <p>Serviço, profissional, data e horário — no fim, o resumo vai prontinho para o WhatsApp do salão.</p>
+  </div>
+  <div class="booking">
+    <div class="panel">
+      <div class="steps-bar" id="stepsBar">
+        <div class="step-dot on" data-dot="1">1 · Serviços</div>
+        <div class="step-dot" data-dot="2">2 · Profissional</div>
+        <div class="step-dot" data-dot="3">3 · Data e hora</div>
+        <div class="step-dot" data-dot="4">4 · Seus dados</div>
+        <div class="step-dot" data-dot="5">5 · Confirmar</div>
+      </div>
+
+      <div class="step active" data-step="1">
+        <h3>O que você quer fazer?</h3>
+        <p class="hint">Pode escolher mais de um serviço — por exemplo, corte + barba ou escova + sobrancelha.</p>
+        <div class="pick-list" id="bookingServices"></div>
+        <div class="step-actions"><span></span><button type="button" class="btn dark" id="toStep2" disabled>Continuar →</button></div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h3>Com quem você prefere?</h3>
+        <p class="hint">Tem profissional de preferência? Escolha. Se tanto faz, deixe “qualquer profissional” e veja mais horários livres.</p>
+        <div class="pick-list pro-pick" id="bookingPros"></div>
+        <div class="step-actions"><button type="button" class="btn-back" data-back="1">← Voltar</button><button type="button" class="btn dark" id="toStep3">Continuar →</button></div>
+      </div>
+
+      <div class="step" data-step="3">
+        <h3>Escolha o dia e o horário</h3>
+        <p class="hint">Agenda aberta para os próximos 60 dias. Domingo o salão fecha. Horários riscados já estão ocupados.</p>
+        <div class="cal-head">
+          <b id="calTitle"></b>
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="Mês anterior">‹</button>
+            <button type="button" id="calNext" aria-label="Próximo mês">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend"><span>● hoje</span><span><s>dia riscado</s> = fechado ou fora da agenda</span></div>
+        <div id="timesArea"></div>
+        <div class="step-actions"><button type="button" class="btn-back" data-back="2">← Voltar</button><button type="button" class="btn dark" id="toStep4" disabled>Continuar →</button></div>
+      </div>
+
+      <div class="step" data-step="4">
+        <h3>Seus dados para a confirmação</h3>
+        <p class="hint">Só nome e WhatsApp — sem cadastro, sem senha.</p>
+        <div class="field" id="fieldName">
+          <label for="inputName">Nome</label>
+          <input id="inputName" type="text" autocomplete="name" placeholder="Ex.: Maria Silva">
+          <p class="err">Conta pra gente seu nome (mínimo 2 letras).</p>
+        </div>
+        <div class="field" id="fieldPhone">
+          <label for="inputPhone">WhatsApp (com DDD)</label>
+          <input id="inputPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(51) 99999-9999">
+          <p class="err">Confira o número: precisa do DDD + 8 ou 9 dígitos.</p>
+        </div>
+        <div class="field">
+          <label for="inputObs">Observação (opcional)</label>
+          <textarea id="inputObs" rows="3" placeholder="Ex.: quero manter o comprimento, só tirar as pontas"></textarea>
+        </div>
+        <div class="step-actions"><button type="button" class="btn-back" data-back="3">← Voltar</button><button type="button" class="btn dark" id="toStep5">Revisar agendamento →</button></div>
+      </div>
+
+      <div class="step" data-step="5">
+        <h3>Confira e confirme</h3>
+        <p class="hint">Está tudo certo? Toque no botão verde ao lado do resumo para enviar ao WhatsApp do salão.</p>
+        <div class="final-box" id="finalBox"></div>
+        <div class="step-actions">
+          <button type="button" class="btn-back" data-back="4">← Voltar e ajustar</button>
+          <button type="button" class="btn-back" id="restartBtn">Começar de novo</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="summary" aria-live="polite">
+      <h3>Seu agendamento</h3>
+      <div class="sum-row"><span>Serviços</span><b id="sumServices">nenhum escolhido</b></div>
+      <div class="sum-row"><span>Profissional</span><b id="sumPro">Qualquer profissional</b></div>
+      <div class="sum-row"><span>Data</span><b id="sumDate">—</b></div>
+      <div class="sum-row"><span>Horário</span><b id="sumTime">—</b></div>
+      <div class="sum-row"><span>Duração total</span><b id="sumDur">—</b></div>
+      <div class="sum-total"><span>Total ilustrativo</span><b id="sumTotal">R$ 0</b></div>
+      <a class="btn" id="waConfirm" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar pelo WhatsApp</a>
+      <small id="waHint">Complete as etapas para liberar a confirmação. Nenhum pagamento é feito por aqui.</small>
+    </aside>
+  </div>
+</div></section>
+
+<!-- GALERIA -->
+<section id="galeria"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Galeria</p>
+    <h2>O espaço e o trabalho</h2>
+    <p>Fotos livres ilustrativas. Toque para ampliar.</p>
+  </div>
+  <div class="grid-gallery" id="galleryGrid"></div>
+</div></section>
+
+<!-- AVALIAÇÕES -->
+<section id="avaliacoes"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Avaliações*</p>
+    <h2>Quem já sentou na cadeira</h2>
+    <p>* Avaliações fictícias, só para demonstrar o espaço no layout. No site real, entram as avaliações verdadeiras dos clientes.</p>
+  </div>
+  <div class="grid-reviews">
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“Agendei pelo celular à noite, cheguei e já sentei. Nada de ficar esperando com a agenda bagunçada.”</p><footer>Cliente ilustrativa<small>corte + escova</small></footer></article>
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“Escolhi o profissional, o horário estava reservado mesmo. Corte e barba no tempo certinho.”</p><footer>Cliente ilustrativo<small>corte + barba</small></footer></article>
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“Preço já estava no site, sem surpresa no caixa. A confirmação no WhatsApp passa muita confiança.”</p><footer>Cliente ilustrativa<small>coloração</small></footer></article>
+  </div>
+</div></section>
+
+<!-- VISITE -->
+<section id="visite"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Visite</p>
+    <h2>Onde e quando</h2>
+    <p>Endereço e horários fictícios desta demonstração.</p>
+  </div>
+  <div class="visit">
+    <img class="main reveal" src="assets/16d1485b37a5.jpg" alt="Cadeiras de salão em ambiente claro e organizado">
+    <div class="info-card reveal">
+      <h3>Studio Essenza</h3>
+      <p>Rua das Flores, 123 — Centro<br>Cidade/RS · CEP 00000-000</p>
+      <table class="hours">
+        <tr><td>Segunda a sexta</td><td>9h às 19h</td></tr>
+        <tr><td>Sábado</td><td>9h às 17h</td></tr>
+        <tr><td>Domingo</td><td class="closed">Fechado</td></tr>
+        <tr><td>Almoço</td><td>12h às 13h</td></tr>
+      </table>
+      <p style="color:var(--muted);margin-bottom:20px">Precisa remarcar ou cancelar? Chama no WhatsApp com antecedência que a gente reorganiza sua vaga.</p>
+      <a class="btn dark" href="#agendar">Agendar meu horário</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><p class="eyebrow">Dúvidas frequentes</p><h2>Antes de agendar</h2></div>
+  <div class="faq" id="faq">
+    <div class="faq-item"><button type="button">Preciso pagar para agendar?<span class="plus">+</span></button><div class="ans">Não. Você agenda por aqui, recebe a confirmação no WhatsApp e paga no salão, do jeito que preferir.</div></div>
+    <div class="faq-item"><button type="button">Posso fazer mais de um serviço na mesma visita?<span class="plus">+</span></button><div class="ans">Pode — e deve. Na primeira etapa do agendamento, marque todos os serviços que quer; o tempo e o valor somam automaticamente.</div></div>
+    <div class="faq-item"><button type="button">E se eu precisar remarcar?<span class="plus">+</span></button><div class="ans">Chame no WhatsApp com o máximo de antecedência possível. Remarcando cedo, seu horário libera para outra pessoa e você escolhe uma nova vaga.</div></div>
+    <div class="faq-item"><button type="button">Atendem sem agendamento?<span class="plus">+</span></button><div class="ans">Se houver cadeira livre, sim. Mas quem agenda tem prioridade — o horário fica reservado no seu nome.</div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h4>Studio Essenza</h4>
+      <p>Salão &amp; barbearia — cabelo, barba, unhas e sobrancelha com hora marcada e sem espera.</p>
+    </div>
+    <div>
+      <h4>Navegue</h4>
+      <a href="#servicos">Serviços e preços</a>
+      <a href="#profissionais">Profissionais</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#agendar">Agendar horário</a>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp do salão</a>
+      <a href="#visite">Endereço e horários</a>
+      <a href="#avaliacoes">Avaliações</a>
+    </div>
+  </div>
+  <p class="demo-note">Conceito demonstrativo criado pela Agência Hineni — nome, fotos e valores ilustrativos.</p>
+</div></footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+  WhatsApp
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada">
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Fechar">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+  <img id="lbImg" src="" alt="Foto da galeria ampliada">
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Próxima foto">›</button>
+</div>
+
+<script>
+"use strict";
+const WA_NUMBER = "5551999999999";
+const waLink = msg => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+const money = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const durLabel = m => m >= 60 ? (Math.floor(m/60) + "h" + (m%60 ? String(m%60).padStart(2,"0") : "")) : m + " min";
+
+const SERVICES = [
+ {id:"corte-fem", cat:"Cabelo", name:"Corte feminino", desc:"Corte personalizado com lavagem e finalização, pensado para o seu tipo de fio e rotina.", price:80, from:true, dur:60, img:"photo-1562322140-8baeececf3df"},
+ {id:"escova", cat:"Cabelo", name:"Escova e finalização", desc:"Lavagem, escova modelada e acabamento com brilho para o dia a dia ou para um evento.", price:60, from:true, dur:45, img:"photo-1580618672591-eb180b1a973f"},
+ {id:"coloracao", cat:"Cabelo", name:"Coloração completa", desc:"Cor uniforme com produtos profissionais e tratamento de proteção durante o processo.", price:180, from:true, dur:120, img:"photo-1492106087820-71f1a00d2b11"},
+ {id:"mechas", cat:"Cabelo", name:"Mechas / luzes", desc:"Iluminação sob medida com avaliação do fio antes de começar, sem comprometer a saúde do cabelo.", price:260, from:true, dur:180, img:"photo-1519699047748-de8e457a634e"},
+ {id:"hidratacao", cat:"Cabelo", name:"Hidratação profunda", desc:"Reconstrução e nutrição para fios ressecados, com massagem capilar relaxante.", price:90, from:false, dur:50, img:"photo-1595476108010-b4d1f102b1b1"},
+ {id:"corte-masc", cat:"Barbearia", name:"Corte masculino", desc:"Degradê, social ou clássico, com acabamento na navalha e finalização.", price:45, from:false, dur:40, img:"photo-1622286342621-4bd786c2447c"},
+ {id:"barba", cat:"Barbearia", name:"Barba desenhada", desc:"Modelagem com toalha quente, navalha e óleo finalizador.", price:40, from:false, dur:30, img:"photo-1503951914875-452162b0f3f1"},
+ {id:"corte-barba", cat:"Barbearia", name:"Corte + barba", desc:"O combo completo para sair renovado em uma visita só.", price:75, from:false, dur:70, img:"photo-1605497788044-5a32c7078486"},
+ {id:"manicure", cat:"Unhas & estética", name:"Manicure", desc:"Cutilagem, modelagem e esmaltação com acabamento caprichado.", price:35, from:false, dur:45, img:"photo-1604654894610-df63bc536371"},
+ {id:"pedicure", cat:"Unhas & estética", name:"Pedicure", desc:"Cuidado completo dos pés com esfoliação e esmaltação.", price:40, from:false, dur:50, img:"photo-1522337660859-02fbefca4702"},
+ {id:"sobrancelha", cat:"Unhas & estética", name:"Design de sobrancelha", desc:"Modelagem respeitando o formato natural do seu rosto.", price:35, from:false, dur:30, img:"photo-1487412947147-5cebf100ffc2"},
+ {id:"maquiagem", cat:"Unhas & estética", name:"Maquiagem social", desc:"Produção para eventos e fotos, com produtos de longa duração.", price:120, from:true, dur:60, img:"photo-1512496015851-a90fb38ba796"}
+];
+const PROS = [
+ {id:"marina", name:"Marina Duarte", role:"Colorista e cabeleireira", bio:"Especialista em cor e mechas com resultado natural.", img:"photo-1492106087820-71f1a00d2b11"},
+ {id:"rafael", name:"Rafael Costa", role:"Barbeiro", bio:"Degradê preciso e barba desenhada na navalha.", img:"photo-1605497788044-5a32c7078486"},
+ {id:"julia", name:"Júlia Prado", role:"Manicure e designer de sobrancelha", bio:"Detalhe e acabamento em cada unha.", img:"photo-1522337660859-02fbefca4702"},
+ {id:"thiago", name:"Thiago Almeida", role:"Cabeleireiro", bio:"Cortes modernos e tratamento capilar.", img:"photo-1622286342621-4bd786c2447c"}
+];
+const GALLERY = ["photo-1633681926022-84c23e8cb2d6","photo-1562322140-8baeececf3df","photo-1492106087820-71f1a00d2b11","photo-1503951914875-452162b0f3f1","photo-1521590832167-7bcbfaa6381f","photo-1604654894610-df63bc536371","photo-1580618672591-eb180b1a973f","photo-1517832606299-7ae9b720a186"];
+const imgUrl = (id,w) => "assets/" + id + ".jpg";
+
+/* ---------- header / menu ---------- */
+const header = document.getElementById("header");
+addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 40), {passive:true});
+const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+
+/* ---------- whatsapp genérico ---------- */
+const genericMsg = "Olá! Vim pelo site do Studio Essenza e quero saber mais sobre os serviços e horários.";
+document.getElementById("waFloat").href = waLink(genericMsg);
+document.getElementById("footWa").href = waLink(genericMsg);
+
+/* ---------- serviços (vitrine + filtro) ---------- */
+const cats = ["Todos", ...new Set(SERVICES.map(s => s.cat))];
+const filtersEl = document.getElementById("filters");
+const gridEl = document.getElementById("servicesGrid");
+function renderServices(cat){
+  gridEl.innerHTML = SERVICES.filter(s => cat === "Todos" || s.cat === cat).map(s => `
+    <article class="svc">
+      <img src="${imgUrl(s.img)}" alt="${s.name}" loading="lazy">
+      <div class="svc-body">
+        <div class="svc-top"><h3>${s.name}</h3>
+          <div class="price">${s.from ? "<small>a partir de</small>" : ""}${money(s.price)}</div></div>
+        <p>${s.desc}</p>
+        <div class="svc-foot"><span class="dur">◷ ${durLabel(s.dur)}</span>
+          <button type="button" data-book="${s.id}">Agendar</button></div>
+      </div>
+    </article>`).join("");
+  gridEl.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", () => {
+    state.services.add(b.dataset.book);
+    syncBookingServices(); updateSummary();
+    document.getElementById("agendar").scrollIntoView({behavior:"smooth"});
+  }));
+}
+cats.forEach((c,i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip" + (i===0 ? " active" : ""); b.textContent = c;
+  b.addEventListener("click", () => {
+    filtersEl.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); renderServices(c);
+  });
+  filtersEl.appendChild(b);
+});
+renderServices("Todos");
+
+/* ---------- profissionais (vitrine) ---------- */
+document.getElementById("prosGrid").innerHTML = PROS.map(p => `
+  <article class="pro reveal">
+    <img src="${imgUrl(p.img,700)}" alt="Foto ilustrativa de ${p.name}" loading="lazy">
+    <h3>${p.name}</h3><p>${p.role}</p><small>${p.bio}</small>
+    <button type="button" data-pro-book="${p.id}">Agendar com ${p.name.split(" ")[0]}</button>
+  </article>`).join("");
+document.querySelectorAll("[data-pro-book]").forEach(b => b.addEventListener("click", () => {
+  state.pro = b.dataset.proBook; syncBookingPros(); updateSummary();
+  if (state.services.size) goStep(2);
+  document.getElementById("agendar").scrollIntoView({behavior:"smooth"});
+}));
+
+/* ---------- galeria + lightbox ---------- */
+const galleryEl = document.getElementById("galleryGrid");
+galleryEl.innerHTML = GALLERY.map((id,i) =>
+  `<button type="button" data-lb="${i}" aria-label="Ampliar foto ${i+1}"><img src="${imgUrl(id,800)}" alt="Foto ilustrativa do salão ${i+1}" loading="lazy"></button>`).join("");
+const lightbox = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg");
+let lbIndex = 0;
+function openLb(i){ lbIndex = (i + GALLERY.length) % GALLERY.length; lbImg.src = imgUrl(GALLERY[lbIndex],1400); lightbox.classList.add("open"); }
+galleryEl.querySelectorAll("[data-lb]").forEach(b => b.addEventListener("click", () => openLb(+b.dataset.lb)));
+document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
+document.getElementById("lbPrev").addEventListener("click", () => openLb(lbIndex - 1));
+document.getElementById("lbNext").addEventListener("click", () => openLb(lbIndex + 1));
+lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+addEventListener("keydown", e => {
+  if (!lightbox.classList.contains("open")) return;
+  if (e.key === "Escape") lightbox.classList.remove("open");
+  if (e.key === "ArrowLeft") openLb(lbIndex - 1);
+  if (e.key === "ArrowRight") openLb(lbIndex + 1);
+});
+
+/* ---------- faq ---------- */
+document.querySelectorAll(".faq-item > button").forEach(btn => btn.addEventListener("click", () => {
+  const item = btn.parentElement, wasOpen = item.classList.contains("open");
+  document.querySelectorAll(".faq-item").forEach(i => { i.classList.remove("open"); i.querySelector(".plus").textContent = "+"; });
+  if (!wasOpen){ item.classList.add("open"); btn.querySelector(".plus").textContent = "−"; }
+}));
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.05,rootMargin:"0px 0px 60px 0px"});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ================= AGENDAMENTO ================= */
+const state = { services:new Set(), pro:"qualquer", date:null, time:null, step:1 };
+const today = new Date(); today.setHours(0,0,0,0);
+const maxDate = new Date(today); maxDate.setDate(maxDate.getDate() + 60);
+let viewYear = today.getFullYear(), viewMonth = today.getMonth();
+
+const $ = id => document.getElementById(id);
+const chosenServices = () => SERVICES.filter(s => state.services.has(s.id));
+const totalPrice = () => chosenServices().reduce((a,s) => a + s.price, 0);
+const totalDur = () => chosenServices().reduce((a,s) => a + s.dur, 0);
+const proName = () => state.pro === "qualquer" ? "Qualquer profissional" : PROS.find(p => p.id === state.pro).name;
+const fmtDate = d => d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+/* etapa 1 */
+function syncBookingServices(){
+  $("bookingServices").innerHTML = SERVICES.map(s => `
+    <button type="button" class="pick ${state.services.has(s.id) ? "sel" : ""}" data-svc="${s.id}" aria-pressed="${state.services.has(s.id)}">
+      <span class="box">${state.services.has(s.id) ? "✓" : ""}</span>
+      <span><b>${s.name}</b><small>${s.cat} · ${durLabel(s.dur)}</small></span>
+      <span class="pp">${s.from ? "a partir de " : ""}${money(s.price)}</span>
+    </button>`).join("");
+  $("bookingServices").querySelectorAll("[data-svc]").forEach(b => b.addEventListener("click", () => {
+    state.services.has(b.dataset.svc) ? state.services.delete(b.dataset.svc) : state.services.add(b.dataset.svc);
+    state.time = null; /* duração mudou: horário precisa ser revalidado */
+    syncBookingServices(); renderTimes(); updateSummary();
+  }));
+  $("toStep2").disabled = state.services.size === 0;
+}
+/* etapa 2 */
+function syncBookingPros(){
+  const any = `<button type="button" class="pick ${state.pro==="qualquer" ? "sel" : ""}" data-pro="qualquer">
+      <span class="avatar-any">✦</span><span><b>Qualquer profissional</b><small>mais horários livres pra você</small></span></button>`;
+  $("bookingPros").innerHTML = any + PROS.map(p => `
+    <button type="button" class="pick ${state.pro===p.id ? "sel" : ""}" data-pro="${p.id}">
+      <img src="${imgUrl(p.img,200)}" alt="">
+      <span><b>${p.name}</b><small>${p.role}</small></span></button>`).join("");
+  $("bookingPros").querySelectorAll("[data-pro]").forEach(b => b.addEventListener("click", () => {
+    state.pro = b.dataset.pro; state.time = null;
+    syncBookingPros(); renderTimes(); updateSummary();
+  }));
+}
+/* etapa 3: calendário */
+function renderCalendar(){
+  const first = new Date(viewYear, viewMonth, 1);
+  const calLabel = first.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  $("calTitle").textContent = calLabel.charAt(0).toUpperCase() + calLabel.slice(1);
+  const prevLimit = new Date(today.getFullYear(), today.getMonth(), 1);
+  $("calPrev").disabled = first <= prevLimit;
+  const nextFirst = new Date(viewYear, viewMonth + 1, 1);
+  $("calNext").disabled = nextFirst > maxDate;
+  let html = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(d => `<div class="dow">${d}</div>`).join("");
+  for (let i = 0; i < first.getDay(); i++) html += "<div></div>";
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  for (let d = 1; d <= daysInMonth; d++){
+    const date = new Date(viewYear, viewMonth, d);
+    const disabled = date < today || date > maxDate || date.getDay() === 0;
+    const sel = state.date && date.getTime() === state.date.getTime();
+    const isToday = date.getTime() === today.getTime();
+    html += `<button type="button" class="day ${sel ? "sel" : ""} ${isToday ? "today" : ""}" data-day="${d}" ${disabled ? "disabled" : ""} aria-label="${fmtDate(date)}${date.getDay()===0 ? " — fechado" : ""}">${d}</button>`;
+  }
+  $("calGrid").innerHTML = html;
+  $("calGrid").querySelectorAll("[data-day]:not(:disabled)").forEach(b => b.addEventListener("click", () => {
+    state.date = new Date(viewYear, viewMonth, +b.dataset.day);
+    state.time = null;
+    renderCalendar(); renderTimes(); updateSummary();
+  }));
+}
+$("calPrev").addEventListener("click", () => { viewMonth--; if (viewMonth < 0){ viewMonth = 11; viewYear--; } renderCalendar(); });
+$("calNext").addEventListener("click", () => { viewMonth++; if (viewMonth > 11){ viewMonth = 0; viewYear++; } renderCalendar(); });
+
+/* etapa 3: horários */
+function hashCode(str){ let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return Math.abs(h); }
+function renderTimes(){
+  const area = $("timesArea");
+  if (!state.date){ area.innerHTML = `<p class="times-title">Horários</p><div class="empty-msg">Escolha um dia no calendário para ver os horários livres.</div>`; $("toStep4").disabled = true; return; }
+  const dow = state.date.getDay();
+  const open = 9 * 60, close = (dow === 6 ? 17 : 19) * 60, lunchStart = 12 * 60, lunchEnd = 13 * 60;
+  const dur = Math.max(totalDur(), 30);
+  const now = new Date();
+  const isToday = state.date.getTime() === today.getTime();
+  const minStart = isToday ? now.getHours() * 60 + now.getMinutes() + 60 : 0;
+  let buttons = "", free = 0;
+  for (let t = open; t + dur <= close; t += 30){
+    const end = t + dur;
+    const overlapsLunch = t < lunchEnd && end > lunchStart;
+    const hh = String(Math.floor(t/60)).padStart(2,"0"), mm = String(t%60).padStart(2,"0");
+    const label = hh + ":" + mm;
+    const seed = state.date.toDateString() + label + state.pro;
+    const occupied = hashCode(seed) % 10 < (state.pro === "qualquer" ? 2 : 4);
+    const disabled = overlapsLunch || occupied || t < minStart;
+    if (!disabled) free++;
+    buttons += `<button type="button" class="time ${state.time===label ? "sel" : ""}" data-time="${label}" ${disabled ? "disabled" : ""} title="${overlapsLunch ? "Intervalo de almoço" : occupied ? "Horário ocupado" : "Horário livre"}">${label}</button>`;
+  }
+  area.innerHTML = `<p class="times-title">Horários de ${fmtDate(state.date)}</p>` +
+    (free ? `<div class="times">${buttons}</div>` : `<div class="empty-msg">Não há horários livres neste dia para ${durLabel(dur)} de atendimento. Tente outro dia — sábado costuma encher rápido.</div>`);
+  area.querySelectorAll("[data-time]:not(:disabled)").forEach(b => b.addEventListener("click", () => {
+    state.time = b.dataset.time; renderTimes(); updateSummary();
+  }));
+  $("toStep4").disabled = !state.time;
+}
+/* navegação entre etapas */
+function goStep(n){
+  state.step = n;
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("active", +s.dataset.step === n));
+  document.querySelectorAll(".step-dot").forEach(d => {
+    const i = +d.dataset.dot;
+    d.classList.toggle("on", i === n);
+    d.classList.toggle("done", i < n);
+  });
+  if (n === 5) renderFinal();
+  updateSummary();
+}
+document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.back)));
+$("toStep2").addEventListener("click", () => goStep(2));
+$("toStep3").addEventListener("click", () => goStep(3));
+$("toStep4").addEventListener("click", () => goStep(4));
+$("restartBtn").addEventListener("click", () => {
+  state.services.clear(); state.pro = "qualquer"; state.date = null; state.time = null;
+  $("inputName").value = ""; $("inputPhone").value = ""; $("inputObs").value = "";
+  viewYear = today.getFullYear(); viewMonth = today.getMonth();
+  syncBookingServices(); syncBookingPros(); renderCalendar(); renderTimes(); goStep(1);
+});
+/* etapa 4: validação */
+$("inputPhone").addEventListener("input", e => {
+  let v = e.target.value.replace(/\D/g,"").slice(0,11);
+  if (v.length > 6) v = "(" + v.slice(0,2) + ") " + v.slice(2, v.length - 4) + "-" + v.slice(-4);
+  else if (v.length > 2) v = "(" + v.slice(0,2) + ") " + v.slice(2);
+  else if (v.length > 0) v = "(" + v;
+  e.target.value = v;
+});
+function validateData(){
+  const nameOk = $("inputName").value.trim().length >= 2;
+  const phoneOk = $("inputPhone").value.replace(/\D/g,"").length >= 10;
+  $("fieldName").classList.toggle("invalid", !nameOk);
+  $("fieldPhone").classList.toggle("invalid", !phoneOk);
+  return nameOk && phoneOk;
+}
+$("toStep5").addEventListener("click", () => { if (validateData()) goStep(5); });
+["inputName","inputPhone"].forEach(id => $(id).addEventListener("input", updateSummary));
+
+/* resumo + mensagem */
+function bookingComplete(){
+  return state.services.size > 0 && state.date && state.time &&
+         $("inputName").value.trim().length >= 2 &&
+         $("inputPhone").value.replace(/\D/g,"").length >= 10;
+}
+function waMessage(){
+  const lines = [
+    "Olá! Quero agendar um horário no Studio Essenza.",
+    "",
+    "Nome: " + $("inputName").value.trim(),
+    "WhatsApp: " + $("inputPhone").value.trim(),
+    "Serviços: " + chosenServices().map(s => s.name).join(" + "),
+    "Profissional: " + proName(),
+    "Data: " + fmtDate(state.date),
+    "Horário: " + state.time,
+    "Duração total: " + durLabel(totalDur()),
+    "Total ilustrativo: " + money(totalPrice()) + (chosenServices().some(s => s.from) ? " (a partir de)" : "")
+  ];
+  const obs = $("inputObs").value.trim();
+  if (obs) lines.push("Observação: " + obs);
+  lines.push("", "Podem confirmar, por favor?");
+  return lines.join("\n");
+}
+function renderFinal(){
+  $("finalBox").innerHTML = `<b>${$("inputName").value.trim()}, quase lá!</b>
+    ${chosenServices().map(s => s.name).join(" + ")} com ${proName().toLowerCase()},
+    ${fmtDate(state.date)} às ${state.time} (${durLabel(totalDur())}).
+    Toque em <b>“Confirmar pelo WhatsApp”</b> no resumo para enviar — a mensagem já vai preenchida com tudo isso.`;
+}
+function updateSummary(){
+  const svcs = chosenServices();
+  $("sumServices").textContent = svcs.length ? svcs.map(s => s.name).join(" + ") : "nenhum escolhido";
+  $("sumPro").textContent = proName();
+  $("sumDate").textContent = state.date ? fmtDate(state.date) : "—";
+  $("sumTime").textContent = state.time || "—";
+  $("sumDur").textContent = svcs.length ? durLabel(totalDur()) : "—";
+  $("sumTotal").textContent = money(totalPrice());
+  const btn = $("waConfirm"), ok = bookingComplete();
+  btn.href = ok ? waLink(waMessage()) : "#agendar";
+  btn.setAttribute("aria-disabled", String(!ok));
+  btn.style.opacity = ok ? "1" : ".5";
+  $("waHint").textContent = ok
+    ? "Tudo pronto: a mensagem abre preenchida no WhatsApp. É só enviar."
+    : "Complete as etapas para liberar a confirmação. Nenhum pagamento é feito por aqui.";
+}
+$("waConfirm").addEventListener("click", e => { if (!bookingComplete()){ e.preventDefault(); goStep(state.services.size ? (state.date && state.time ? 4 : 3) : 1); } });
+
+/* init */
+syncBookingServices(); syncBookingPros(); renderCalendar(); renderTimes(); updateSummary();
+</script>
+</body>
+</html>

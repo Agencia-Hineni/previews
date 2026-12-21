@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vetor Multimarcas — Seminovos selecionados</title>
+<meta name="description" content="Conceito demonstrativo de loja de veículos seminovos com estoque, filtros, detalhe do veículo e simulador de financiamento. Nome, fotos e valores ilustrativos.">
+<style>
+:root{
+  --navy:#0b1220; --navy2:#111c30; --gold:#c9a24b; --gold2:#e3c47c;
+  --bg:#f5f6f8; --card:#ffffff; --ink:#16202e; --muted:#5c6a7a; --line:#e3e8ef;
+  --green:#1faa59; --radius:18px; --shadow:0 18px 45px rgba(11,18,32,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1240px,92%);margin:0 auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.section{padding:84px 0}
+.section-head{max-width:720px;margin-bottom:36px}
+.section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:10px 0 12px}
+.section-head p{color:var(--muted);font-size:1.05rem}
+
+/* Header */
+header{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.96);color:#fff;backdrop-filter:blur(8px)}
+.header-in{display:flex;align-items:center;gap:28px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;letter-spacing:.01em}
+.logo-mark{width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy);display:grid;place-items:center;font-size:1.35rem;font-weight:900}
+.logo small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+nav.main{display:flex;gap:26px;margin-left:auto}
+nav.main a{color:#d7dee9;font-weight:600;font-size:.98rem}
+nav.main a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:999px;padding:13px 24px;font-weight:700;font-size:.98rem;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-whats{background:var(--green);color:#fff}
+.btn-whats:hover{background:#178a48}
+.btn-gold{background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-outline{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-outline:hover{border-color:var(--gold)}
+.menu-btn{display:none;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;width:44px;height:44px;font-size:1.3rem}
+.header-cta{margin-left:6px}
+
+/* Hero */
+.hero{background:linear-gradient(100deg,rgba(11,18,32,.94) 30%,rgba(11,18,32,.55) 65%,rgba(11,18,32,.25)),url("assets/237d5ba4dad6.jpg") center/cover;color:#fff}
+.hero-in{padding:96px 0 84px;max-width:760px}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4rem);margin:14px 0 16px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p.lead{font-size:1.18rem;color:#dbe3ee;max-width:600px}
+.search-box{margin-top:34px;background:#fff;color:var(--ink);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.search-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:12px}
+.field label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:transparent}
+.search-box .btn{align-self:end;padding:14px 28px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:14px 42px;margin-top:36px}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#fff}
+.hero-stats div span{color:#b9c5d6;font-size:.92rem}
+
+/* Trust bar */
+.trust{background:var(--navy2);color:#fff}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:30px 0}
+.trust-item{display:flex;gap:14px;align-items:flex-start}
+.trust-item .ico{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:rgba(201,162,75,.16);display:grid;place-items:center;font-size:1.3rem}
+.trust-item strong{display:block;font-size:1rem}
+.trust-item span{color:#aebacd;font-size:.9rem}
+
+/* Estoque */
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 8px 28px rgba(11,18,32,.06)}
+.filters-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:600;color:var(--muted)}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.results-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:26px 0 18px}
+.results-bar p{font-weight:700;font-size:1.05rem}
+.results-bar .sort{margin-left:auto;display:flex;align-items:center;gap:10px}
+.results-bar .sort label{color:var(--muted);font-weight:600;font-size:.92rem}
+.results-bar select{padding:11px 13px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fff}
+.clear-btn{background:none;border:none;color:var(--gold);font-weight:700;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-photo{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe5ec}
+.card-photo img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:14px;left:14px;background:var(--navy);color:var(--gold2);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:1.22rem}
+.card-body .version{color:var(--muted);font-size:.95rem}
+.specs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 2px}
+.specs span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.83rem;font-weight:600;color:#3d4c5e}
+.price{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.price strong{font-size:1.55rem;letter-spacing:-.02em}
+.price span{display:block;color:var(--muted);font-size:.88rem}
+.card-actions{display:flex;gap:10px;margin-top:14px}
+.card-actions .btn{flex:1;padding:12px 10px}
+.card-actions .btn-whats{flex:0 0 52px;padding:12px 0;font-size:1.15rem}
+.empty{display:none;background:#fff;border:1px dashed #c4cedb;border-radius:var(--radius);padding:56px 28px;text-align:center}
+.empty h3{font-size:1.4rem;margin-bottom:10px}
+.empty p{color:var(--muted);max-width:480px;margin:0 auto 22px}
+.empty .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Vantagens / sobre */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.about-photo{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin:10px 0 14px}
+.about p{color:var(--muted);margin-bottom:14px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.perk{border:1px solid var(--line);border-radius:16px;padding:18px}
+.perk .ico{font-size:1.5rem;margin-bottom:8px}
+.perk strong{display:block;margin-bottom:4px}
+.perk span{color:var(--muted);font-size:.93rem}
+
+/* Simulador */
+.sim{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}
+.sim .section-head p{color:#b9c5d6}
+.sim-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch}
+.sim-panel{background:#fff;color:var(--ink);border-radius:22px;padding:30px}
+.sim-panel .field{margin-bottom:20px}
+.range-row{display:flex;align-items:center;gap:16px}
+.range-row input[type=range]{flex:1;accent-color:var(--gold);height:6px}
+.range-row output{font-weight:800;font-size:1.05rem;min-width:128px;text-align:right}
+.parcelas{display:flex;gap:9px;flex-wrap:wrap}
+.parcelas button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font-weight:700;color:var(--muted)}
+.parcelas button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sim-result{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+.sim-result .label{color:#b9c5d6;font-weight:600}
+.sim-result .big{font-size:clamp(2.1rem,4vw,3rem);font-weight:900;letter-spacing:-.03em;margin:6px 0 2px}
+.sim-result .big small{font-size:1.05rem;font-weight:700;color:var(--gold2)}
+.sim-lines{margin:20px 0;border-top:1px solid rgba(255,255,255,.16)}
+.sim-lines div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#dbe3ee}
+.sim-lines strong{color:#fff}
+.sim-result .note{color:#93a4ba;font-size:.86rem;margin-bottom:20px}
+.sim-result .btn{margin-top:auto}
+
+/* Como comprar + troca */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:900;margin-bottom:16px}
+.step h3{margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+.trade{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:center}
+.trade h3{font-size:1.55rem;margin-bottom:10px}
+.trade p{color:var(--muted)}
+.trade-form{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;align-items:end}
+
+/* Depoimentos */
+.testis{background:#fff}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--bg)}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:14px}
+.testi p{color:#334155;margin-bottom:18px}
+.testi strong{display:block}
+.testi span{color:var(--muted);font-size:.9rem}
+.illus{color:var(--muted);font-size:.88rem;margin-top:18px}
+
+/* Local / FAQ */
+.local-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.local-card{background:var(--navy);color:#fff;border-radius:22px;padding:34px}
+.local-card h3{font-size:1.5rem;margin-bottom:16px}
+.local-card p{color:#c6d2e2;margin-bottom:10px}
+.local-card .hours{margin:20px 0;border-top:1px solid rgba(255,255,255,.16)}
+.local-card .hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#dbe3ee}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.faq-item button{width:100%;text-align:left;background:none;border:none;padding:19px 22px;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+.faq-item .answer{display:none;padding:0 22px 20px;color:var(--muted)}
+.faq-item.open .answer{display:block}
+.faq-item .chev{color:var(--gold);font-weight:900}
+
+/* Footer */
+footer{background:var(--navy);color:#aebacd;padding:52px 0 34px}
+.footer-grid{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;margin-bottom:36px}
+footer .logo{color:#fff}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer nav a:hover{color:#fff}
+.disclaimer{border-top:1px solid rgba(255,255,255,.14);padding-top:22px;font-size:.9rem;color:#8fa1b8}
+
+/* Whats flutuante */
+.float-whats{position:fixed;right:20px;bottom:20px;z-index:70;width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.float-whats:hover{background:#178a48}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(7,12,22,.72);z-index:90;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 16px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:24px;width:min(1020px,100%);overflow:hidden;box-shadow:var(--shadow)}
+.modal-top{display:flex;align-items:flex-start;gap:18px;padding:26px 30px 0}
+.modal-top h3{font-size:1.7rem}
+.modal-top .version{color:var(--muted)}
+.modal-close{margin-left:auto;background:var(--bg);border:1px solid var(--line);width:44px;height:44px;border-radius:50%;font-size:1.2rem;flex:0 0 44px}
+.modal-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;padding:24px 30px 32px}
+.gallery-main{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#dfe5ec}
+.gallery-main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:10px;margin-top:10px}
+.thumbs button{border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;width:31%;aspect-ratio:16/10;background:#dfe5ec}
+.thumbs button.active{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.spec-table{width:100%;border-collapse:collapse;margin-bottom:18px}
+.spec-table td{padding:10px 4px;border-bottom:1px solid var(--line);color:#334155}
+.spec-table td:first-child{color:var(--muted);font-weight:600;width:42%}
+.options{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.options span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:600}
+.modal-price strong{font-size:2rem;letter-spacing:-.02em}
+.modal-price span{display:block;color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.modal-actions{display:grid;gap:11px}
+.modal-actions .btn{width:100%;padding:15px}
+
+@media(max-width:1020px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .filters-grid{grid-template-columns:repeat(3,1fr)}
+  .trust-in{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .search-grid{grid-template-columns:1fr 1fr}
+  .search-box .btn{grid-column:span 2}
+  .trade{grid-template-columns:1fr}
+  .trade-form{grid-template-columns:1fr 1fr}
+  .trade-form .btn{grid-column:span 2}
+}
+@media(max-width:760px){
+  .section{padding:60px 0}
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:18px 5%;gap:16px}
+  nav.main.open{display:flex}
+  .menu-btn{display:block}
+  .header-cta{display:none}
+  .hero-in{padding:64px 0 56px}
+  .search-grid{grid-template-columns:1fr}
+  .search-box .btn{grid-column:auto;width:100%}
+  .grid{grid-template-columns:1fr}
+  .filters-grid{grid-template-columns:1fr 1fr}
+  .filters-grid .field:first-child{grid-column:span 2}
+  .about-grid,.sim-grid,.local-grid,.modal-grid{grid-template-columns:1fr}
+  .perks{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .trust-in{grid-template-columns:1fr}
+  .results-bar .sort{margin-left:0;width:100%}
+  .results-bar select{flex:1}
+  .trade-form{grid-template-columns:1fr}
+  .trade-form .btn{grid-column:auto}
+  .modal-top,.modal-grid{padding-left:20px;padding-right:20px}
+  .range-row{flex-direction:column;align-items:stretch}
+  .range-row output{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#inicio" aria-label="Vetor Multimarcas — início">
+      <span class="logo-mark">V</span>
+      <span>Vetor<small>Multimarcas</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main" id="mainNav">
+      <a href="#estoque">Estoque</a>
+      <a href="#vantagens">Vantagens</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="btn btn-whats header-cta" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vetor%20Multimarcas%20e%20quero%20saber%20mais%20sobre%20os%20ve%C3%ADculos." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap hero-in">
+    <p class="eyebrow">Seminovos selecionados</p>
+    <h1>Seu próximo carro, <em>sem surpresa</em> na negociação.</h1>
+    <p class="lead">Estoque revisado, preço na tela e parcela simulada em segundos. Achou o carro? Chama no WhatsApp e agenda a visita ou o test-drive.</p>
+
+    <form class="search-box" id="heroSearch">
+      <div class="search-grid">
+        <div class="field">
+          <label for="heroText">Buscar por modelo</label>
+          <input id="heroText" type="search" placeholder="Ex.: Polo, Hilux, SUV...">
+        </div>
+        <div class="field">
+          <label for="heroBrand">Marca</label>
+          <select id="heroBrand"><option value="">Todas as marcas</option></select>
+        </div>
+        <div class="field">
+          <label for="heroPrice">Faixa de preço</label>
+          <select id="heroPrice">
+            <option value="">Qualquer preço</option>
+            <option value="0-80000">Até R$ 80 mil</option>
+            <option value="80000-120000">R$ 80 a 120 mil</option>
+            <option value="120000-180000">R$ 120 a 180 mil</option>
+            <option value="180000-250000">R$ 180 a 250 mil</option>
+            <option value="250000-9999999">Acima de R$ 250 mil</option>
+          </select>
+        </div>
+        <button class="btn btn-gold" type="submit">Buscar no estoque</button>
+      </div>
+    </form>
+
+    <div class="hero-stats">
+      <div><strong id="statCars">12</strong><span>veículos no estoque</span></div>
+      <div><strong>Até 60x</strong><span>financiamento (sujeito a análise)</span></div>
+      <div><strong>Seu usado</strong><span>entra como parte do pagamento</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap trust-in">
+    <div class="trust-item"><span class="ico">🔎</span><div><strong>Revisados</strong><span>Checagem mecânica e de procedência antes da vitrine.</span></div></div>
+    <div class="trust-item"><span class="ico">🛡️</span><div><strong>Garantia por escrito</strong><span>Motor e câmbio com garantia de loja, sem letra miúda.</span></div></div>
+    <div class="trust-item"><span class="ico">🔁</span><div><strong>Aceitamos troca</strong><span>Avaliação do seu usado na hora, como entrada.</span></div></div>
+    <div class="trust-item"><span class="ico">💳</span><div><strong>Financiamento</strong><span>Simulação rápida e proposta com financeiras parceiras.</span></div></div>
+  </div>
+</div>
+
+<section class="section" id="estoque">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Estoque</p>
+      <h2>Carros disponíveis agora</h2>
+      <p>Filtre por marca, preço, ano, câmbio e combustível. Toque em um carro para ver fotos, ficha completa e chamar no WhatsApp já com o veículo na mensagem.</p>
+    </div>
+
+    <div class="filters">
+      <div class="filters-grid">
+        <div class="field">
+          <label for="fText">Busca</label>
+          <input id="fText" type="search" placeholder="Modelo, versão...">
+        </div>
+        <div class="field">
+          <label for="fBrand">Marca</label>
+          <select id="fBrand"><option value="">Todas</option></select>
+        </div>
+        <div class="field">
+          <label for="fPrice">Preço</label>
+          <select id="fPrice">
+            <option value="">Qualquer</option>
+            <option value="0-80000">Até R$ 80 mil</option>
+            <option value="80000-120000">R$ 80 a 120 mil</option>
+            <option value="120000-180000">R$ 120 a 180 mil</option>
+            <option value="180000-250000">R$ 180 a 250 mil</option>
+            <option value="250000-9999999">Acima de R$ 250 mil</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fYear">Ano a partir de</label>
+          <select id="fYear">
+            <option value="">Qualquer ano</option>
+            <option value="2020">2020</option>
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fGear">Câmbio</label>
+          <select id="fGear">
+            <option value="">Todos</option>
+            <option value="Automático">Automático</option>
+            <option value="Manual">Manual</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fFuel">Combustível</label>
+          <select id="fFuel">
+            <option value="">Todos</option>
+            <option value="Flex">Flex</option>
+            <option value="Gasolina">Gasolina</option>
+            <option value="Diesel">Diesel</option>
+          </select>
+        </div>
+      </div>
+      <div class="chips" id="bodyChips" role="group" aria-label="Filtrar por carroceria">
+        <button type="button" class="chip active" data-body="">Todos</button>
+        <button type="button" class="chip" data-body="Hatch">Hatch</button>
+        <button type="button" class="chip" data-body="Sedã">Sedã</button>
+        <button type="button" class="chip" data-body="SUV">SUV</button>
+        <button type="button" class="chip" data-body="Picape">Picape</button>
+        <button type="button" class="chip" data-body="Esportivo">Esportivo</button>
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <p id="resultCount" aria-live="polite"></p>
+      <button type="button" class="clear-btn" id="clearFilters">Limpar filtros</button>
+      <div class="sort">
+        <label for="sortBy">Ordenar por</label>
+        <select id="sortBy">
+          <option value="relevancia">Relevância</option>
+          <option value="preco-menor">Menor preço</option>
+          <option value="preco-maior">Maior preço</option>
+          <option value="ano-novo">Ano mais novo</option>
+          <option value="km-menor">Menor km</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="carGrid"></div>
+
+    <div class="empty" id="emptyState">
+      <h3>Nenhum carro com esses filtros 😕</h3>
+      <p>O estoque gira rápido. Limpe os filtros para ver tudo de novo ou conte pra gente o que você procura — a gente avisa quando entrar um parecido.</p>
+      <div class="row">
+        <button type="button" class="btn btn-gold" id="emptyClear">Limpar filtros</button>
+        <a class="btn btn-whats" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Procuro%20um%20carro%20e%20n%C3%A3o%20achei%20no%20estoque%20do%20site.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="vantagens">
+  <div class="wrap about-grid">
+    <div class="about-photo">
+      <img src="assets/ca15f10841ce.jpg" alt="Carros seminovos em salão de loja" loading="lazy">
+    </div>
+    <div>
+      <p class="eyebrow">Sobre a Vetor</p>
+      <h2>Loja de bairro, padrão de concessionária</h2>
+      <p>A Vetor Multimarcas trabalha com seminovos selecionados um a um: procedência conferida, revisão feita e documentação pronta para transferir. Sem preço escondido e sem empurrar carro que não cabe no seu bolso.</p>
+      <p>Você escolhe pelo site, simula a parcela, agenda o test-drive pelo WhatsApp e só vem à loja para confirmar o que já viu.</p>
+      <div class="perks">
+        <div class="perk"><div class="ico">💳</div><strong>Financiamento em até 60x</strong><span>Proposta com financeiras parceiras e resposta rápida, sujeita a análise de crédito.</span></div>
+        <div class="perk"><div class="ico">🔁</div><strong>Seu usado na troca</strong><span>Avaliação transparente; o valor entra como parte ou total da entrada.</span></div>
+        <div class="perk"><div class="ico">🛡️</div><strong>Garantia de loja</strong><span>Motor e câmbio com garantia por escrito em todos os veículos.</span></div>
+        <div class="perk"><div class="ico">🧾</div><strong>Documentação conferida</strong><span>Histórico e débitos checados antes de o carro ir para a vitrine.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sim" id="simulador">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Simulador</p>
+      <h2>Quanto fica a parcela?</h2>
+      <p>Escolha o carro, ajuste a entrada e o prazo. É uma estimativa ilustrativa para você se planejar — a proposta oficial sai com a financeira, após análise de crédito.</p>
+    </div>
+    <div class="sim-grid">
+      <div class="sim-panel">
+        <div class="field">
+          <label for="simCar">Veículo</label>
+          <select id="simCar"></select>
+        </div>
+        <div class="field">
+          <label for="simEntry">Entrada</label>
+          <div class="range-row">
+            <input type="range" id="simEntry" min="0" max="80" step="5" value="30" aria-label="Entrada em percentual do valor do veículo">
+            <output id="simEntryOut"></output>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Prazo</label>
+          <div class="parcelas" id="simTerms" role="group" aria-label="Número de parcelas">
+            <button type="button" data-term="12">12x</button>
+            <button type="button" data-term="24">24x</button>
+            <button type="button" data-term="36">36x</button>
+            <button type="button" data-term="48" class="active">48x</button>
+            <button type="button" data-term="60">60x</button>
+          </div>
+        </div>
+      </div>
+      <div class="sim-result">
+        <span class="label" id="simCarName"></span>
+        <div class="big"><small id="simTermLabel">48x de</small> <span id="simMonthly"></span></div>
+        <div class="sim-lines">
+          <div><span>Valor do veículo</span><strong id="simPrice"></strong></div>
+          <div><span>Entrada</span><strong id="simEntryValue"></strong></div>
+          <div><span>Valor financiado</span><strong id="simFinanced"></strong></div>
+        </div>
+        <p class="note">Estimativa ilustrativa pela Tabela Price com taxa de exemplo de 1,59% a.m., sem IOF, seguros e tarifas. Não é proposta nem oferta de crédito; condições reais dependem de análise.</p>
+        <a class="btn btn-whats" id="simWhats" href="#" target="_blank" rel="noopener">Enviar esta simulação no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="como-comprar">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Como comprar</p>
+      <h2>Quatro passos, sem surpresa</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Escolha</h3><p>Filtre o estoque, veja fotos e ficha completa de cada carro.</p></div>
+      <div class="step"><div class="num">2</div><h3>Simule</h3><p>Entrada, prazo e parcela estimada em segundos, direto do celular.</p></div>
+      <div class="step"><div class="num">3</div><h3>Test-drive</h3><p>Agende pelo WhatsApp e venha dirigir com o carro pronto e limpo.</p></div>
+      <div class="step"><div class="num">4</div><h3>Leve para casa</h3><p>Documentação conferida, garantia por escrito e chave na mão.</p></div>
+    </div>
+
+    <div class="trade">
+      <div>
+        <h3>Quer trocar ou vender o seu?</h3>
+        <p>Conte o modelo, ano e km do seu carro. A mensagem abre no seu WhatsApp para você revisar antes de enviar — nada sai automaticamente.</p>
+      </div>
+      <form class="trade-form" id="tradeForm">
+        <div class="field"><label for="tradeModel">Seu carro</label><input id="tradeModel" required placeholder="Ex.: Onix LT 1.0"></div>
+        <div class="field"><label for="tradeYear">Ano</label><input id="tradeYear" required inputmode="numeric" placeholder="2020"></div>
+        <div class="field"><label for="tradeKm">Km</label><input id="tradeKm" required inputmode="numeric" placeholder="65.000"></div>
+        <button class="btn btn-gold" type="submit">Pedir avaliação</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section testis" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Depoimentos</p>
+      <h2>Quem comprou, recomenda</h2>
+    </div>
+    <div class="testi-grid">
+      <article class="testi">
+        <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+        <p>“Simulei pelo site, cheguei na loja com a parcela já fechada e saí de carro no mesmo dia. Sem aquela enrolação de sempre.”</p>
+        <strong>Marcos R.</strong><span>Comprou um SUV seminovo</span>
+      </article>
+      <article class="testi">
+        <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+        <p>“Entreguei meu usado na troca e a avaliação foi justa, mostrada na tela. O carro veio revisado e com garantia por escrito.”</p>
+        <strong>Juliana P.</strong><span>Trocou o hatch da família</span>
+      </article>
+      <article class="testi">
+        <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+        <p>“Atendimento pelo WhatsApp rápido, test-drive agendado no meu horário e documentação toda conferida. Recomendo.”</p>
+        <strong>André S.</strong><span>Comprou uma picape</span>
+      </article>
+    </div>
+    <p class="illus">Depoimentos ilustrativos desta demonstração.</p>
+  </div>
+</section>
+
+<section class="section" id="localizacao">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Localização</p>
+      <h2>Passe para conhecer</h2>
+      <p>O estoque muda rápido: confirme a disponibilidade pelo WhatsApp antes de vir, que a gente deixa o carro pronto para você.</p>
+    </div>
+    <div class="local-grid">
+      <div class="local-card">
+        <h3>📍 Vetor Multimarcas</h3>
+        <p>Av. das Nações, 1234 · Centro<br>Endereço fictício desta demonstração</p>
+        <div class="hours">
+          <div><span>Segunda a sexta</span><strong>9h às 18h</strong></div>
+          <div><span>Sábado</span><strong>9h às 13h</strong></div>
+          <div><span>Domingo</span><strong>Fechado</strong></div>
+        </div>
+        <a class="btn btn-whats" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20%C3%A0%20Vetor%20Multimarcas." target="_blank" rel="noopener">Agendar visita no WhatsApp</a>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">Posso financiar sem entrada?<span class="chev">+</span></button>
+          <div class="answer">Depende do veículo e da análise de crédito. Use o simulador com entrada zero para ter uma estimativa e chame no WhatsApp para a proposta real.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">Vocês aceitam meu carro na troca?<span class="chev">+</span></button>
+          <div class="answer">Sim. Avaliamos seu usado na loja e o valor entra como parte ou total da entrada. A avaliação final é presencial, sem compromisso.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">Os carros têm garantia?<span class="chev">+</span></button>
+          <div class="answer">Sim, garantia de loja por escrito para motor e câmbio, além da revisão e da conferência de procedência antes da venda.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">O simulador é a proposta oficial?<span class="chev">+</span></button>
+          <div class="answer">Não. É uma estimativa ilustrativa com taxa de exemplo. A proposta oficial é feita com a financeira parceira, após análise de crédito.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a class="logo" href="#inicio"><span class="logo-mark">V</span><span>Vetor<small>Multimarcas</small></span></a>
+      <nav>
+        <a href="#estoque">Estoque</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#localizacao">Localização</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Conceito demonstrativo criado pela Agência Hineni — nome, fotos e valores ilustrativos.</p>
+  </div>
+</footer>
+
+<a class="float-whats" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vetor%20Multimarcas." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬</a>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <h3 id="modalTitle"></h3>
+        <p class="version" id="modalVersion"></p>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Fechar detalhe do veículo">✕</button>
+    </div>
+    <div class="modal-grid">
+      <div>
+        <div class="gallery-main"><img id="galleryMain" src="" alt=""></div>
+        <div class="thumbs" id="galleryThumbs"></div>
+      </div>
+      <div>
+        <table class="spec-table" id="specTable"></table>
+        <strong>Opcionais e itens</strong>
+        <div class="options" id="modalOptions"></div>
+        <div class="modal-price">
+          <strong id="modalPrice"></strong>
+          <span id="modalInstallment"></span>
+        </div>
+        <div class="modal-actions">
+          <a class="btn btn-whats" id="modalWhats" href="#" target="_blank" rel="noopener">Tenho interesse — chamar no WhatsApp</a>
+          <button class="btn btn-outline" id="modalSimulate" type="button">Simular financiamento deste carro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WHATS = "5551999999999";
+const TAXA = 0.0159; // taxa ilustrativa de 1,59% a.m.
+
+const CARS = [
+ {id:1, brand:"Volkswagen", model:"Polo", version:"1.0 MPI Manual", yearFab:2021, yearModel:2022, km:52300, gear:"Manual", fuel:"Flex", body:"Hatch", color:"Azul", doors:4, price:72900, badge:"Revisado",
+  img:"assets/60c572352ecb.jpg",
+  options:["Ar-condicionado","Direção elétrica","Vidros e travas elétricas","Som com Bluetooth","Airbags frontais"]},
+ {id:2, brand:"Fiat", model:"500", version:"Cult 1.4 Manual", yearFab:2019, yearModel:2020, km:58300, gear:"Manual", fuel:"Flex", body:"Hatch", color:"Azul claro", doors:2, price:64900, badge:"Único dono",
+  img:"assets/d76c912ba06e.jpg",
+  options:["Ar-condicionado","Rodas de liga leve","Faróis de neblina","Som original","IPVA pago"]},
+ {id:3, brand:"Chevrolet", model:"Cruze", version:"LTZ 1.4 Turbo Automático", yearFab:2021, yearModel:2022, km:46900, gear:"Automático", fuel:"Flex", body:"Sedã", color:"Vermelho", doors:4, price:104900, badge:"Único dono",
+  img:"assets/779e29ea1894.jpg",
+  options:["Central multimídia","Câmera de ré","Bancos em couro","Piloto automático","Sensores de estacionamento"]},
+ {id:4, brand:"Hyundai", model:"Tucson", version:"GLS 1.6 Turbo Automático", yearFab:2020, yearModel:2021, km:49700, gear:"Automático", fuel:"Gasolina", body:"SUV", color:"Preto", doors:4, price:139900, badge:"Revisado",
+  img:"assets/d0c52fb0005c.jpg",
+  options:["Teto solar panorâmico","Bancos em couro","Central multimídia","Chave presencial","Ar digital dual zone"]},
+ {id:5, brand:"Ford", model:"Territory", version:"Titanium 1.5 Automático", yearFab:2022, yearModel:2023, km:35700, gear:"Automático", fuel:"Gasolina", body:"SUV", color:"Branco", doors:4, price:149900, badge:"Baixa km",
+  img:"assets/8f5641cc7d59.jpg",
+  options:["Painel digital","Câmera 360°","Bancos elétricos","Piloto automático adaptativo","Rodas aro 18"]},
+ {id:6, brand:"Mitsubishi", model:"Outlander", version:"HPE-S 2.0 Automático", yearFab:2021, yearModel:2022, km:45800, gear:"Automático", fuel:"Gasolina", body:"SUV", color:"Preto", doors:4, price:189900, badge:"7 lugares",
+  img:"assets/8f7d2f2cd31f.jpg",
+  options:["7 lugares","Tração integral","Bancos em couro","Central multimídia","Porta-malas elétrico"]},
+ {id:7, brand:"Mercedes-Benz", model:"A 200", version:"Advance 1.3 Turbo Automático", yearFab:2022, yearModel:2022, km:31600, gear:"Automático", fuel:"Gasolina", body:"Hatch", color:"Azul", doors:4, price:209900, badge:"Baixa km",
+  img:"assets/b79b4ef8b57b.jpg",
+  options:["Painel digital","Faróis em LED","Bancos esportivos","Câmera de ré","Ar digital"]},
+ {id:8, brand:"BMW", model:"320i", version:"GP 2.0 Turbo Automático", yearFab:2021, yearModel:2022, km:39800, gear:"Automático", fuel:"Flex", body:"Sedã", color:"Branco", doors:4, price:219900, badge:"Revisado",
+  img:"assets/b37f336e022b.jpg",
+  options:["Bancos em couro","Central multimídia","Sensores dianteiros e traseiros","Rodas de liga leve","Chave presencial"]},
+ {id:9, brand:"Land Rover", model:"Range Rover Evoque", version:"SE 2.0 Diesel Automático", yearFab:2020, yearModel:2021, km:52100, gear:"Automático", fuel:"Diesel", body:"SUV", color:"Branco", doors:4, price:239900, badge:"4x4",
+  img:"assets/8f5641cc7d59.jpg",
+  options:["Tração 4x4","Teto panorâmico","Bancos elétricos em couro","Câmera de ré","Som premium"]},
+ {id:10, brand:"Audi", model:"A5 Sportback", version:"2.0 TFSI Automático", yearFab:2021, yearModel:2021, km:44300, gear:"Automático", fuel:"Gasolina", body:"Sedã", color:"Azul", doors:4, price:269900, badge:"Destaque",
+  img:"assets/4466fcc85a09.jpg",
+  options:["Faróis em LED","Bancos esportivos em couro","Painel digital","Piloto automático","Rodas aro 19"]},
+ {id:11, brand:"Toyota", model:"Hilux", version:"SRX 2.8 Diesel 4x4 Automática", yearFab:2021, yearModel:2022, km:68400, gear:"Automático", fuel:"Diesel", body:"Picape", color:"Cinza", doors:4, price:279900, badge:"4x4",
+  img:"assets/5de535f1308e.jpg",
+  options:["Tração 4x4 com reduzida","Bancos em couro","Central multimídia","Capota marítima","Estribos laterais"]},
+ {id:12, brand:"Ford", model:"Mustang", version:"GT 5.0 V8 Automático", yearFab:2020, yearModel:2020, km:28900, gear:"Automático", fuel:"Gasolina", body:"Esportivo", color:"Preto", doors:2, price:389900, badge:"Destaque",
+  img:"assets/b7c0fd472093.jpg",
+  options:["Motor V8 5.0","Bancos em couro","Modos de condução","Escapamento esportivo","Som premium"]}
+];
+// Corrige foto do Territory (SUV branco em estrada) — ilustrativa
+CARS[4].img = "assets/575a7df998ed.jpg";
+
+const $ = s => document.querySelector(s);
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const brl2 = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
+const kmFmt = v => v.toLocaleString("pt-BR") + " km";
+const carName = c => `${c.brand} ${c.model}`;
+const whatsLink = msg => `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+
+function parcela(price, entryPct, term){
+  const financed = price * (1 - entryPct/100);
+  if(financed <= 0) return 0;
+  return financed * TAXA / (1 - Math.pow(1+TAXA, -term));
+}
+
+/* ---------- Estoque: filtros ---------- */
+const state = { body:"" };
+const brands = [...new Set(CARS.map(c=>c.brand))].sort();
+for(const b of brands){
+  $("#fBrand").insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`);
+  $("#heroBrand").insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`);
+}
+$("#statCars").textContent = CARS.length;
+
+function filtered(){
+  const text = $("#fText").value.trim().toLowerCase();
+  const brand = $("#fBrand").value;
+  const price = $("#fPrice").value;
+  const year = $("#fYear").value;
+  const gear = $("#fGear").value;
+  const fuel = $("#fFuel").value;
+  let list = CARS.filter(c=>{
+    if(text && !`${c.brand} ${c.model} ${c.version} ${c.body}`.toLowerCase().includes(text)) return false;
+    if(brand && c.brand !== brand) return false;
+    if(price){ const [min,max] = price.split("-").map(Number); if(c.price < min || c.price > max) return false; }
+    if(year && c.yearModel < Number(year)) return false;
+    if(gear && c.gear !== gear) return false;
+    if(fuel && c.fuel !== fuel) return false;
+    if(state.body && c.body !== state.body) return false;
+    return true;
+  });
+  const sort = $("#sortBy").value;
+  if(sort==="preco-menor") list.sort((a,b)=>a.price-b.price);
+  if(sort==="preco-maior") list.sort((a,b)=>b.price-a.price);
+  if(sort==="ano-novo") list.sort((a,b)=>b.yearModel-a.yearModel || a.km-b.km);
+  if(sort==="km-menor") list.sort((a,b)=>a.km-b.km);
+  return list;
+}
+
+function render(){
+  const list = filtered();
+  $("#resultCount").textContent = list.length === 1 ? "1 veículo encontrado" : `${list.length} veículos encontrados`;
+  $("#emptyState").style.display = list.length ? "none" : "block";
+  $("#carGrid").innerHTML = list.map(c=>`
+    <article class="card">
+      <div class="card-photo">
+        <img src="${c.img}" alt="${carName(c)} ${c.version} — foto ilustrativa" loading="lazy">
+        ${c.badge ? `<span class="badge">${c.badge}</span>` : ""}
+      </div>
+      <div class="card-body">
+        <h3>${carName(c)}</h3>
+        <p class="version">${c.version}</p>
+        <div class="specs">
+          <span>${c.yearFab}/${c.yearModel}</span><span>${kmFmt(c.km)}</span>
+          <span>${c.gear}</span><span>${c.fuel}</span>
+        </div>
+        <div class="price">
+          <strong>${brl(c.price)}</strong>
+          <span>ou 48x de ${brl(parcela(c.price,30,48))} com 30% de entrada*</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-outline" data-detail="${c.id}">Ver detalhes</button>
+          <a class="btn btn-whats" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp sobre ${carName(c)}"
+             href="${whatsLink(`Olá! Vi no site o ${carName(c)} ${c.version} ${c.yearFab}/${c.yearModel} por ${brl(c.price)} e quero mais informações.`)}">💬</a>
+        </div>
+      </div>
+    </article>`).join("");
+  document.querySelectorAll("[data-detail]").forEach(btn=>{
+    btn.addEventListener("click", ()=>openDetail(Number(btn.dataset.detail)));
+  });
+}
+
+["fText","fBrand","fPrice","fYear","fGear","fFuel","sortBy"].forEach(id=>{
+  $("#"+id).addEventListener("input", render);
+  $("#"+id).addEventListener("change", render);
+});
+document.querySelectorAll("#bodyChips .chip").forEach(chip=>{
+  chip.addEventListener("click", ()=>{
+    document.querySelectorAll("#bodyChips .chip").forEach(c=>c.classList.remove("active"));
+    chip.classList.add("active");
+    state.body = chip.dataset.body;
+    render();
+  });
+});
+function clearFilters(){
+  ["fText","fBrand","fPrice","fYear","fGear","fFuel"].forEach(id=>$("#"+id).value="");
+  $("#sortBy").value = "relevancia";
+  state.body = "";
+  document.querySelectorAll("#bodyChips .chip").forEach(c=>c.classList.toggle("active", c.dataset.body===""));
+  render();
+}
+$("#clearFilters").addEventListener("click", clearFilters);
+$("#emptyClear").addEventListener("click", clearFilters);
+
+$("#heroSearch").addEventListener("submit", e=>{
+  e.preventDefault();
+  $("#fText").value = $("#heroText").value;
+  $("#fBrand").value = $("#heroBrand").value;
+  $("#fPrice").value = $("#heroPrice").value;
+  render();
+  document.getElementById("estoque")?.scrollIntoView({behavior:"smooth"});
+});
+
+/* ---------- Detalhe do veículo ---------- */
+let currentCar = null;
+function galleryUrls(car){
+  const base = car.img;
+  const wide = base.replace("w=900","w=1200");
+  const crop1 = base.includes("unsplash")
+    ? base.replace("w=900","w=1200&h=750") + "&crop=entropy"
+    : base.replace("w=900","w=1200&h=750&fit=crop");
+  const crop2 = base.includes("unsplash")
+    ? base.replace("w=900","w=1200&h=900") + "&crop=top"
+    : base.replace("w=900","w=1200&h=900&fit=crop");
+  return [wide, crop1, crop2];
+}
+function openDetail(id){
+  const c = CARS.find(x=>x.id===id);
+  if(!c) return;
+  currentCar = c;
+  $("#modalTitle").textContent = carName(c);
+  $("#modalVersion").textContent = `${c.version} · ${c.yearFab}/${c.yearModel}`;
+  const urls = galleryUrls(c);
+  const main = $("#galleryMain");
+  main.src = urls[0];
+  main.alt = `${carName(c)} ${c.version} — foto ilustrativa`;
+  $("#galleryThumbs").innerHTML = urls.map((u,i)=>`
+    <button type="button" class="${i===0?"active":""}" data-photo="${i}" aria-label="Foto ${i+1} do veículo">
+      <img src="${u}" alt="" loading="lazy">
+    </button>`).join("");
+  document.querySelectorAll("#galleryThumbs button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll("#galleryThumbs button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      main.src = urls[Number(btn.dataset.photo)];
+    });
+  });
+  $("#specTable").innerHTML = [
+    ["Ano", `${c.yearFab}/${c.yearModel}`],
+    ["Quilometragem", kmFmt(c.km)],
+    ["Câmbio", c.gear],
+    ["Combustível", c.fuel],
+    ["Carroceria", c.body],
+    ["Cor", c.color],
+    ["Portas", c.doors],
+    ["Garantia", "Loja — motor e câmbio, por escrito"]
+  ].map(([k,v])=>`<tr><td>${k}</td><td><strong>${v}</strong></td></tr>`).join("");
+  $("#modalOptions").innerHTML = c.options.map(o=>`<span>${o}</span>`).join("");
+  $("#modalPrice").textContent = brl(c.price);
+  $("#modalInstallment").textContent = `ou 48x de ${brl(parcela(c.price,30,48))} com 30% de entrada (estimativa ilustrativa)`;
+  $("#modalWhats").href = whatsLink(`Olá! Tenho interesse no ${carName(c)} ${c.version} ${c.yearFab}/${c.yearModel}, ${kmFmt(c.km)}, anunciado por ${brl(c.price)}. Ainda está disponível?`);
+  $("#overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("#modalClose").focus();
+}
+function closeDetail(){
+  $("#overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+$("#modalClose").addEventListener("click", closeDetail);
+$("#overlay").addEventListener("click", e=>{ if(e.target.id==="overlay") closeDetail(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDetail(); });
+$("#modalSimulate").addEventListener("click", ()=>{
+  if(!currentCar) return;
+  $("#simCar").value = currentCar.id;
+  updateSim();
+  closeDetail();
+  document.getElementById("simulador")?.scrollIntoView({behavior:"smooth"});
+});
+
+/* ---------- Simulador ---------- */
+let simTerm = 48;
+$("#simCar").innerHTML = CARS.map(c=>`<option value="${c.id}">${carName(c)} ${c.yearModel} — ${brl(c.price)}</option>`).join("");
+function updateSim(){
+  const c = CARS.find(x=>x.id===Number($("#simCar").value)) || CARS[0];
+  const entryPct = Number($("#simEntry").value);
+  const entryValue = c.price * entryPct/100;
+  const monthly = parcela(c.price, entryPct, simTerm);
+  $("#simEntryOut").textContent = `${entryPct}% · ${brl(entryValue)}`;
+  $("#simCarName").textContent = `${carName(c)} ${c.version} (${c.yearFab}/${c.yearModel})`;
+  $("#simTermLabel").textContent = `${simTerm}x de`;
+  $("#simMonthly").textContent = brl2(monthly);
+  $("#simPrice").textContent = brl(c.price);
+  $("#simEntryValue").textContent = brl(entryValue);
+  $("#simFinanced").textContent = brl(c.price - entryValue);
+  $("#simWhats").href = whatsLink(`Olá! Simulei no site o ${carName(c)} ${c.yearFab}/${c.yearModel} (${brl(c.price)}): entrada de ${brl(entryValue)} (${entryPct}%) e ${simTerm}x de ${brl2(monthly)}. Pode me passar a proposta real?`);
+}
+$("#simCar").addEventListener("change", updateSim);
+$("#simEntry").addEventListener("input", updateSim);
+document.querySelectorAll("#simTerms button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll("#simTerms button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    simTerm = Number(btn.dataset.term);
+    updateSim();
+  });
+});
+
+/* ---------- Troca / venda ---------- */
+$("#tradeForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const msg = `Olá! Quero avaliar meu carro para troca/venda: ${$("#tradeModel").value}, ano ${$("#tradeYear").value}, ${$("#tradeKm").value} km. Pode me passar uma avaliação inicial?`;
+  window.open(whatsLink(msg), "_blank", "noopener");
+});
+
+/* ---------- Menu mobile + FAQ ---------- */
+$("#menuBtn").addEventListener("click", ()=>{
+  const nav = $("#mainNav");
+  const open = nav.classList.toggle("open");
+  $("#menuBtn").setAttribute("aria-expanded", open);
+});
+document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click", ()=>$("#mainNav").classList.remove("open")));
+document.querySelectorAll(".faq-item button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const item = btn.parentElement;
+    const open = item.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+    btn.querySelector(".chev").textContent = open ? "−" : "+";
+  });
+});
+
+render();
+updateSim();
+</script>
+</body>
+</html>
