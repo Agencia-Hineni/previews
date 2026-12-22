@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vale Lar — Móveis, eletro e tudo pra sua casa em até 10x no carnê</title>
+<meta name="description" content="Loja regional de departamentos: móveis, eletrodomésticos, eletrônicos, cama, mesa e banho e ferramentas. Crediário próprio, entrega na região e troca fácil.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--petrol:#07332e;--petrol2:#0a4a41;--laranja:#ff6b1a;--amarelo:#ffc531;--creme:#fff7ec;--papel:#fffdf8;--tinta:#17201d;--suave:#5c6b66;--linha:#e7ddcb;--verde:#12805c}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h1,h2,h3,.disp{font-family:Archivo,sans-serif;line-height:1.02}
+.topbar{background:var(--laranja);color:#fff;overflow:hidden;padding:8px 0;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.topbar-track{display:inline-flex;animation:mq 60s linear infinite;will-change:transform}
+.topbar span{padding:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:60;background:var(--petrol);color:#fff;box-shadow:0 8px 30px rgba(7,51,46,.25)}
+.nav{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{font-family:Archivo,sans-serif;font-weight:900;font-size:30px;letter-spacing:-.02em;line-height:.9;white-space:nowrap}
+.logo em{font-style:normal;color:var(--amarelo)}
+.logo small{display:block;font-family:Inter;font-weight:600;font-size:9.5px;letter-spacing:.34em;color:#bfe3da;margin-top:3px}
+.busca{flex:1;display:flex;background:#fff;border-radius:999px;overflow:hidden;min-width:0}
+.busca input{flex:1;border:0;outline:0;padding:13px 20px;font-size:15px;min-width:0;color:var(--tinta)}
+.busca button{border:0;background:var(--amarelo);color:var(--petrol);font-weight:800;padding:0 24px;font-size:14px}
+.nav-acoes{display:flex;gap:10px;align-items:center}
+.btn-cart{position:relative;background:var(--laranja);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px}
+.btn-cart b{position:absolute;top:-7px;right:-5px;background:#fff;color:var(--laranja);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 5px}
+.menu{display:flex;gap:6px;padding:0 0 12px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu button{background:transparent;border:1px solid rgba(255,255,255,.28);color:#eafff8;border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:600;white-space:nowrap;transition:.25s}
+.menu button:hover,.menu button.ativo{background:var(--amarelo);border-color:var(--amarelo);color:var(--petrol)}
+.hero{background:radial-gradient(900px 500px at 85% -10%,#12685a,var(--petrol) 60%);color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(36px,5vw,64px) 0}
+.selo{display:inline-flex;align-items:center;gap:8px;background:var(--amarelo);color:var(--petrol);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
+.hero h1{font-size:clamp(40px,5.6vw,74px);font-weight:900;letter-spacing:-.02em;margin:20px 0 14px}
+.hero h1 em{font-style:italic;color:var(--amarelo)}
+.hero p{color:#d7efe8;font-size:17px;max-width:520px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:15px 28px;font-weight:800;font-size:15px;border:2px solid transparent;transition:.25s}
+.btn.laranja{background:var(--laranja);color:#fff}.btn.laranja:hover{transform:translateY(-2px)}
+.btn.ghost{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}.btn.ghost:hover{border-color:#fff}
+.count{display:flex;gap:10px;margin-top:30px;align-items:center}
+.count small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#bfe3da;font-weight:700}
+.count .box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;min-width:62px;padding:8px 6px;text-align:center}
+.count .box b{font-family:Archivo,sans-serif;font-size:24px;display:block;line-height:1}
+.count .box span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#bfe3da}
+.hero-foto{position:relative}
+.hero-foto img{border-radius:28px;height:clamp(320px,38vw,500px);width:100%;object-fit:cover}
+.hero-card{position:absolute;left:-18px;bottom:26px;background:#fff;color:var(--tinta);border-radius:20px;padding:16px 20px;box-shadow:0 24px 50px rgba(0,0,0,.3);max-width:280px}
+.hero-card small{font-weight:700;color:var(--suave);font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.hero-card .parc{font-family:Archivo,sans-serif;font-weight:900;font-size:30px;color:var(--petrol2);line-height:1.1}
+.hero-card .parc span{font-size:15px;color:var(--laranja)}
+.vantagens{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:26px 0}
+.vant{background:var(--papel);border:1px solid var(--linha);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.vant svg{flex:none;width:30px;height:30px;stroke:var(--petrol2)}
+.vant b{display:block;font-size:15px}.vant span{font-size:13.5px;color:var(--suave)}
+section{padding:clamp(40px,5vw,64px) 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--laranja)}
+h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-.015em;margin-top:8px}
+h2 em{font-style:italic;color:var(--petrol2)}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{position:relative;border-radius:22px;overflow:hidden;height:170px;border:0;padding:0;text-align:left}
+.cat img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.cat:hover img{transform:scale(1.06)}
+.cat span{position:absolute;inset:auto 0 0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(4,32,28,.88));color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:17px}
+.cat small{display:block;font-family:Inter;font-weight:600;font-size:12px;color:var(--amarelo)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;transition:.2s}
+.chip:hover{border-color:var(--petrol2)}
+.chip.ativo{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+.toolbar select{margin-left:auto;border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;color:var(--tinta)}
+.resultado{font-size:14px;color:var(--suave);margin-bottom:16px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 44px rgba(7,51,46,.14)}
+.card .foto{position:relative}
+.card .foto img{height:190px;width:100%;object-fit:cover}
+.off{position:absolute;top:12px;left:12px;background:var(--laranja);color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px}
+.tag{position:absolute;top:12px;right:12px;background:rgba(7,51,46,.88);color:var(--amarelo);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.card .corpo{padding:18px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .cat-nome{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.card h3{font-size:17.5px;font-weight:800;line-height:1.25}
+.card .de{color:var(--suave);font-size:13.5px}.card .de s{font-weight:600}
+.card .parcela{font-family:Archivo,sans-serif;font-weight:900;font-size:27px;color:var(--petrol2);line-height:1.05}
+.card .parcela span{font-size:14px;color:var(--laranja);font-weight:800}
+.card .avista{font-size:13.5px;color:var(--verde);font-weight:700}
+.card .add{margin-top:auto;padding-top:12px}
+.card .add button{width:100%;background:var(--petrol);color:#fff;border:0;border-radius:14px;padding:13px;font-weight:800;font-size:14.5px;transition:.25s}
+.card .add button:hover{background:var(--laranja)}
+.vazio{grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--suave);background:#fff;border:1px dashed var(--linha);border-radius:24px}
+.crediario{background:var(--petrol);color:#fff;border-radius:36px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.crediario h2{color:#fff}.crediario h2 em{color:var(--amarelo)}
+.crediario p{color:#d7efe8;margin-top:12px;max-width:460px}
+.crediario ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.crediario li{display:flex;gap:10px;align-items:center;font-weight:600}
+.crediario li::before{content:"✓";background:var(--amarelo);color:var(--petrol);font-weight:900;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+.sim{background:#fff;color:var(--tinta);border-radius:28px;padding:28px}
+.sim label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);display:block;margin-bottom:8px}
+.sim .valor{font-family:Archivo,sans-serif;font-weight:900;font-size:34px;color:var(--petrol2)}
+input[type=range]{width:100%;accent-color:var(--laranja);height:32px}
+.parcelas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 18px}
+.parcelas button{border:1.5px solid var(--linha);background:#fff;border-radius:12px;padding:10px 0;font-weight:800}
+.parcelas button.ativo{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+.sim-result{background:var(--creme);border-radius:18px;padding:18px;text-align:center}
+.sim-result small{font-weight:700;color:var(--suave);text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.sim-result .mensal{font-family:Archivo,sans-serif;font-weight:900;font-size:40px;color:var(--laranja);line-height:1.1}
+.sim-result span{font-size:13.5px;color:var(--suave)}
+.depos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.depo{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:26px}
+.depo .estrelas{color:var(--amarelo);font-size:18px;letter-spacing:3px}
+.depo p{margin:12px 0 16px;font-size:15.5px}
+.depo b{display:block}.depo span{color:var(--suave);font-size:13px}
+.faq details{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer;font-size:16px}
+.faq p{color:var(--suave);margin-top:10px}
+footer{background:var(--petrol);color:#cfe9e1;padding:56px 0 32px;margin-top:20px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.foot h4{color:#fff;font-family:Archivo,sans-serif;margin-bottom:14px;font-size:16px}
+.foot li{list-style:none;margin-bottom:9px;font-size:14.5px}
+.foot .logo{color:#fff}
+.creditos{border-top:1px solid rgba(255,255,255,.16);margin-top:36px;padding-top:20px;font-size:13px;color:#9fc6ba;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.drawer-fundo{position:fixed;inset:0;background:rgba(4,32,28,.55);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.drawer-fundo.aberto{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:#fff;z-index:90;transform:translateX(105%);transition:.38s cubic-bezier(.19,1,.22,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+.drawer.aberto{transform:none}
+.drawer header{background:#fff;color:var(--tinta);box-shadow:none;display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--linha)}
+.drawer header h3{font-size:21px;font-weight:900}
+.fechar{background:var(--creme);border:0;width:38px;height:38px;border-radius:50%;font-size:17px;font-weight:800}
+.itens{flex:1;overflow-y:auto;padding:16px 22px;display:grid;gap:14px;align-content:start}
+.item{display:flex;gap:14px;border:1px solid var(--linha);border-radius:18px;padding:12px}
+.item img{width:74px;height:74px;object-fit:cover;border-radius:12px}
+.item h4{font-size:14.5px;line-height:1.3}
+.item .preco{font-weight:800;color:var(--petrol2)}
+.qtd{display:inline-flex;align-items:center;gap:10px;margin-top:6px}
+.qtd button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--linha);background:#fff;font-weight:900}
+.remover{background:none;border:0;color:var(--laranja);font-weight:700;font-size:12.5px;margin-left:8px}
+.drawer .rodape{border-top:1px solid var(--linha);padding:18px 22px 22px}
+.pagto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pagto button{border:1.5px solid var(--linha);background:#fff;border-radius:16px;padding:12px;text-align:left}
+.pagto button.ativo{border-color:var(--petrol2);background:#eef7f3}
+.pagto b{display:block;font-size:14px}.pagto span{font-size:12.5px;color:var(--suave)}
+.linha-total{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.linha-total.grande{font-family:Archivo,sans-serif;font-weight:900;font-size:22px;color:var(--petrol2)}
+.btn-zap{width:100%;background:#1faa55;color:#fff;border:0;border-radius:16px;padding:16px;font-weight:800;font-size:16px;margin-top:12px}
+.btn-zap:disabled{background:#c9d4cf;cursor:not-allowed}
+.carrinho-vazio{text-align:center;color:var(--suave);padding:40px 10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--petrol);color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;z-index:100;transition:.35s;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.mostra{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.19,1,.22,1)}
+.reveal.vis{opacity:1;transform:none}
+@media(max-width:1020px){.grade{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(3,1fr)}.vantagens{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-card{left:12px}.grade{grid-template-columns:repeat(2,1fr);gap:12px}.crediario{grid-template-columns:1fr}.depos{grid-template-columns:1fr}.busca{display:none}.nav{justify-content:space-between}.card .parcela{font-size:21px}.card .foto img{height:130px}}
+@media(max-width:480px){.logo{font-size:24px}.btn-cart{padding:10px 14px;font-size:13px}.foot{grid-template-columns:1fr}.nav{gap:12px}.cats{grid-template-columns:repeat(2,1fr)}.vantagens{grid-template-columns:1fr}.grade{grid-template-columns:1fr 1fr}.card h3{font-size:15px}.toolbar select{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}.topbar-track{animation:none}.reveal{opacity:1;transform:none}}
+</style></head><body>
+
+<div class="topbar" aria-hidden="true"><div class="topbar-track" id="mq"></div></div>
+
+<header><div class="wrap">
+ <div class="nav">
+  <a class="logo" href="#">VALE<em>LAR</em><small>MÓVEIS · ELETRO · TUDO PRA CASA</small></a>
+  <form class="busca" id="formBusca"><input id="busca" type="search" placeholder="Busque por sofá, geladeira, TV, furadeira..." aria-label="Buscar produtos"><button type="submit">Buscar</button></form>
+  <div class="nav-acoes"><button class="btn-cart" id="abrirCarrinho">🛒 Carrinho<b id="cartCount">0</b></button></div>
+ </div>
+ <nav class="menu" id="menuCats"></nav>
+</div></header>
+
+<div class="hero"><div class="wrap"><div class="hero-grid">
+ <div>
+  <span class="selo">★ Semana da Casa Nova</span>
+  <h1>Toda a loja em até <em>10x no carnê</em>, sem juros.</h1>
+  <p>Móveis, eletro, eletrônicos, cama, mesa e banho e ferramentas num lugar só — com crediário próprio, entrega na região e aquela negociação de loja de cidade que tu conhece.</p>
+  <div class="hero-cta"><a class="btn laranja" href="#ofertas">Ver ofertas da semana</a><a class="btn ghost" href="#crediario">Simular meu carnê</a></div>
+  <div class="count"><small>Termina em</small>
+   <div class="box"><b id="cdD">0</b><span>dias</span></div>
+   <div class="box"><b id="cdH">00</b><span>horas</span></div>
+   <div class="box"><b id="cdM">00</b><span>min</span></div>
+   <div class="box"><b id="cdS">00</b><span>seg</span></div>
+  </div>
+ </div>
+ <div class="hero-foto"><img src="assets/hero.jpg" alt="Sala de estar mobiliada com sofá e painel">
+  <div class="hero-card"><small>Sofá 3 lugares retrátil</small><div class="parc">10x de R$ 189,90 <span>sem juros</span></div><small>ou R$ 1.708,10 no Pix</small></div>
+ </div>
+</div></div></div>
+
+<div class="wrap"><div class="vantagens">
+ <div class="vant"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><b>Crediário próprio</b><span>Parcela no carnê sem precisar de cartão</span></div></div>
+ <div class="vant"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg><div><b>Entrega na região</b><span>Caminhão próprio, montagem inclusa</span></div></div>
+ <div class="vant"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg><div><b>Troca fácil</b><span>7 dias pra trocar sem burocracia</span></div></div>
+ <div class="vant"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Garantia estendida</b><span>Assistência parceira na cidade</span></div></div>
+</div></div>
+
+<section style="padding-top:10px"><div class="wrap">
+ <div class="sec-head reveal"><div><p class="eyebrow">Departamentos</p><h2>Compra tudo <em>numa loja só</em></h2></div></div>
+ <div class="cats" id="cats"></div>
+</div></section>
+
+<section id="ofertas" style="padding-top:6px"><div class="wrap">
+ <div class="sec-head reveal"><div><p class="eyebrow">Ofertas da semana</p><h2>Preço de panfleto, <em>sem sair de casa</em></h2></div></div>
+ <div class="toolbar" id="toolbar"></div>
+ <p class="resultado" id="resultado"></p>
+ <div class="grade" id="grade"></div>
+</div></section>
+
+<section id="crediario" style="padding-top:6px"><div class="wrap">
+ <div class="crediario reveal">
+  <div>
+   <p class="eyebrow" style="color:var(--amarelo)">Crediário Vale Lar</p>
+   <h2>Sem cartão? <em>Parcela no carnê.</em></h2>
+   <p>Análise rápida na loja ou pelo WhatsApp, primeira parcela só no mês que vem e limite que cresce conforme tu paga em dia.</p>
+   <ul><li>Até 10x sem juros no carnê</li><li>Primeira parcela em até 40 dias</li><li>Aprovação com RG, CPF e comprovante de renda</li></ul>
+  </div>
+  <div class="sim">
+   <label>Quanto tu quer comprar?</label>
+   <div class="valor" id="simValor">R$ 2.000</div>
+   <input type="range" id="simRange" min="300" max="10000" step="100" value="2000" aria-label="Valor da compra">
+   <label>Em quantas parcelas?</label>
+   <div class="parcelas" id="simParcelas"></div>
+   <div class="sim-result"><small>Tu paga por mês</small><div class="mensal" id="simMensal">R$ 200,00</div><span id="simDetalhe"></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section style="padding-top:6px"><div class="wrap">
+ <div class="sec-head reveal"><div><p class="eyebrow">Quem já comprou</p><h2>Cliente da região, <em>nome e sobrenome</em></h2></div></div>
+ <div class="depos">
+  <div class="depo reveal"><div class="estrelas">★★★★★</div><p>“Montei a casa inteira no carnê: sofá, geladeira e guarda-roupa. Entregaram e montaram no mesmo dia, aqui no interior.”</p><b>Marlene S.</b><span>Três Coroas/RS · cliente há 6 anos</span></div>
+  <div class="depo reveal"><div class="estrelas">★★★★★</div><p>“Eu não tinha cartão e aprovaram meu crediário em 20 minutos. A parcela cabe no meu salário e nunca atrasou a entrega.”</p><b>João Carlos M.</b><span>Igrejinha/RS · comprou a cozinha completa</span></div>
+  <div class="depo reveal"><div class="estrelas">★★★★★</div><p>“A TV veio com um risco na tela, trocaram na mesma semana sem eu precisar brigar. Por isso só compro aqui.”</p><b>Daiane R.</b><span>Parobé/RS · cliente do carnê</span></div>
+ </div>
+</div></section>
+
+<section class="faq" style="padding-top:6px"><div class="wrap">
+ <div class="sec-head reveal"><div><p class="eyebrow">Dúvidas frequentes</p><h2>Antes de <em>fechar o carnê</em></h2></div></div>
+ <details><summary>Preciso de cartão de crédito pra parcelar?</summary><p>Não. Nosso crediário próprio parcela em até 10x sem juros no carnê, com análise rápida usando RG, CPF e comprovante de renda.</p></details>
+ <details><summary>Vocês entregam no interior?</summary><p>Sim, entregamos com caminhão próprio em toda a região do Vale do Paranhana e arredores. Móveis grandes já vão com montagem inclusa.</p></details>
+ <details><summary>Posso pagar à vista com desconto?</summary><p>Pode: no Pix ou dinheiro tem 10% de desconto sobre o preço parcelado, aplicado automaticamente no carrinho.</p></details>
+ <details><summary>E se o produto der problema?</summary><p>Além da garantia do fabricante, temos assistência técnica parceira na cidade e troca em até 7 dias para defeito de fábrica.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="foot">
+  <div><a class="logo" href="#">VALE<em>LAR</em><small>MÓVEIS · ELETRO · TUDO PRA CASA</small></a>
+  <p style="margin-top:16px;font-size:14.5px;max-width:300px">Rede regional fictícia criada como conceito demonstrativo. Nome, preços e condições são ilustrativos.</p></div>
+  <div><h4>Departamentos</h4><ul><li>Móveis</li><li>Eletrodomésticos</li><li>Eletrônicos</li><li>Cama, mesa e banho</li><li>Ferramentas</li></ul></div>
+  <div><h4>Nossas lojas</h4><ul><li>Três Coroas/RS — Matriz</li><li>Igrejinha/RS</li><li>Parobé/RS</li><li>Taquara/RS</li><li>Novo Hamburgo/RS</li></ul></div>
+  <div><h4>Atendimento</h4><ul><li>Seg a sáb, 8h30 às 18h30</li><li>WhatsApp (51) 90000-0000</li><li>crediario@valelar.exemplo</li><li>Troca em até 7 dias</li></ul></div>
+ </div>
+ <div class="creditos"><span>© 2026 Vale Lar — conceito demonstrativo Agência Hineni</span><span>Preços e condições fictícios, sujeitos a análise de crédito</span></div>
+</div></footer>
+
+<div class="drawer-fundo" id="fundo"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+ <header><h3>Teu carrinho</h3><button class="fechar" id="fecharCarrinho" aria-label="Fechar">✕</button></header>
+ <div class="itens" id="itens"></div>
+ <div class="rodape">
+  <div class="pagto">
+   <button id="pagPix" class="ativo"><b>À vista no Pix</b><span>10% de desconto</span></button>
+   <button id="pagCarne"><b>No carnê</b><span>até 10x sem juros</span></button>
+  </div>
+  <div class="linha-total"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+  <div class="linha-total" id="linhaDesconto"><span>Desconto Pix</span><span id="desconto">− R$ 0,00</span></div>
+  <div class="linha-total grande"><span>Total</span><span id="total">R$ 0,00</span></div>
+  <p id="totalParcela" style="font-size:13.5px;color:var(--suave)"></p>
+  <button class="btn-zap" id="fecharZap" disabled>Fechar pedido no WhatsApp</button>
+ </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const BRL=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const PRODUTOS=[
+ {id:1,nome:'Sofá 3 lugares retrátil e reclinável',cat:'Móveis',img:'assets/sofa.jpg',de:2499,por:1899,tag:'Mais vendido'},
+ {id:2,nome:'Sofá de canto 6 lugares tecido cinza',cat:'Móveis',img:'assets/sofa-l.jpg',de:3899,por:2999},
+ {id:3,nome:'Conjunto de jantar 6 cadeiras madeira',cat:'Móveis',img:'assets/jantar.jpg',de:2199,por:1699},
+ {id:4,nome:'Par de poltronas decorativas estampadas',cat:'Móveis',img:'assets/poltronas.jpg',de:1199,por:849,tag:'Últimas peças'},
+ {id:5,nome:'Quarto casal completo com guarda-roupa',cat:'Móveis',img:'assets/quarto.jpg',de:4599,por:3499},
+ {id:6,nome:'Lavadora de roupas 14kg automática',cat:'Eletro',img:'assets/lavadora.jpg',de:2899,por:2199,tag:'Oferta da semana'},
+ {id:7,nome:'Cozinha modulada 5 peças com balcão',cat:'Eletro',img:'assets/cozinha.jpg',de:3299,por:2499},
+ {id:8,nome:'Lava e seca 11kg inverter',cat:'Eletro',img:'assets/lava-seca.jpg',de:4199,por:3299},
+ {id:9,nome:'Smart TV 55" 4K com comando de voz',cat:'Eletrônicos',img:'assets/tv.jpg',de:2999,por:2299,tag:'Mais vendido'},
+ {id:10,nome:'Smartphone 256GB tela 6,7" 5G',cat:'Eletrônicos',img:'assets/celular.jpg',de:1899,por:1399},
+ {id:11,nome:'Caixa de som inteligente com assistente',cat:'Eletrônicos',img:'assets/smart.jpg',de:599,por:399},
+ {id:12,nome:'Home theater sala completa 5.1',cat:'Eletrônicos',img:'assets/home.jpg',de:3599,por:2799},
+ {id:13,nome:'Cama box casal com colchão molas ensacadas',cat:'Cama, mesa e banho',img:'assets/cama.jpg',de:2599,por:1899,tag:'Oferta da semana'},
+ {id:14,nome:'Kit banheiro completo com espelho e bancada',cat:'Cama, mesa e banho',img:'assets/banho.jpg',de:1799,por:1299},
+ {id:15,nome:'Furadeira parafusadeira 20V com maleta',cat:'Ferramentas',img:'assets/furadeira.jpg',de:799,por:549},
+ {id:16,nome:'Bicicleta aro 29 câmbio 21 marchas',cat:'Ferramentas',img:'assets/bike.jpg',de:1699,por:1199,tag:'Últimas peças'}
+];
+const CATS=[
+ {nome:'Móveis',img:'assets/sofa.jpg',sub:'sofás, quartos e salas'},
+ {nome:'Eletro',img:'assets/lavadora.jpg',sub:'geladeira, fogão e lavanderia'},
+ {nome:'Eletrônicos',img:'assets/tv.jpg',sub:'TV, celular e som'},
+ {nome:'Cama, mesa e banho',img:'assets/cama.jpg',sub:'pra casa ficar completa'},
+ {nome:'Ferramentas',img:'assets/furadeira.jpg',sub:'obra, jardim e oficina'},
+ {nome:'Tudo',img:'assets/cozinha2.jpg',sub:'ver a loja inteira'}
+];
+let filtro='Tudo',buscaTxt='',ordem='relevancia';
+const carrinho=new Map(); let pagamento='pix';
+
+const mqTxt='Toda a loja em até 10x sem juros no carnê ✦ Primeira parcela só no mês que vem ✦ Entrega e montagem na região ✦ 10% off no Pix ✦ ';
+document.getElementById('mq').innerHTML='<span>'+mqTxt.repeat(3)+'</span><span>'+mqTxt.repeat(3)+'</span>';
+
+const menu=document.getElementById('menuCats'),toolbar=document.getElementById('toolbar'),catsEl=document.getElementById('cats');
+function botoesFiltro(){
+ menu.innerHTML=CATS.map(c=>`<button data-cat="${c.nome}" class="${filtro===c.nome?'ativo':''}">${c.nome}</button>`).join('');
+ toolbar.innerHTML=CATS.map(c=>`<button class="chip ${filtro===c.nome?'ativo':''}" data-cat="${c.nome}">${c.nome}</button>`).join('')
+  +`<select id="ordenar" aria-label="Ordenar produtos">
+     <option value="relevancia">Ordenar: relevância</option>
+     <option value="menor">Menor preço</option>
+     <option value="maior">Maior preço</option>
+     <option value="desconto">Maior desconto</option></select>`;
+ document.getElementById('ordenar').value=ordem;
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{filtro=b.dataset.cat;botoesFiltro();render();document.getElementById('ofertas').scrollIntoView({behavior:'smooth'})});
+ document.getElementById('ordenar').onchange=e=>{ordem=e.target.value;render()};
+}
+catsEl.innerHTML=CATS.map(c=>`<button class="cat" data-cat-card="${c.nome}"><img src="${c.img}" alt="${c.nome}"><span>${c.nome}<small>${c.sub}</small></span></button>`).join('');
+document.querySelectorAll('[data-cat-card]').forEach(b=>b.onclick=()=>{filtro=b.dataset.catCard;botoesFiltro();render();document.getElementById('ofertas').scrollIntoView({behavior:'smooth'})});
+
+function render(){
+ let lista=PRODUTOS.filter(p=>(filtro==='Tudo'||p.cat===filtro)&&p.nome.toLowerCase().includes(buscaTxt.toLowerCase()));
+ if(ordem==='menor')lista=[...lista].sort((a,b)=>a.por-b.por);
+ if(ordem==='maior')lista=[...lista].sort((a,b)=>b.por-a.por);
+ if(ordem==='desconto')lista=[...lista].sort((a,b)=>(1-b.por/b.de)-(1-a.por/a.de));
+ document.getElementById('resultado').textContent=lista.length?`${lista.length} produto${lista.length>1?'s':''} em ${filtro}${buscaTxt?` para “${buscaTxt}”`:''}`:'';
+ document.getElementById('grade').innerHTML=lista.length?lista.map(p=>{
+  const off=Math.round((1-p.por/p.de)*100);
+  return `<article class="card"><div class="foto"><img src="${p.img}" alt="${p.nome}" loading="lazy"><span class="off">−${off}%</span>${p.tag?`<span class="tag">${p.tag}</span>`:''}</div>
+  <div class="corpo"><span class="cat-nome">${p.cat}</span><h3>${p.nome}</h3>
+  <p class="de">de <s>${BRL(p.de)}</s> por</p>
+  <p class="parcela">10x de ${BRL(p.por/10)} <span>sem juros</span></p>
+  <p class="avista">ou ${BRL(p.por*0.9)} à vista no Pix</p>
+  <div class="add"><button data-add="${p.id}">Adicionar ao carrinho</button></div></div></article>`}).join('')
+ :`<div class="vazio"><h3>Nada por aqui 😕</h3><p>Tenta outro termo ou escolhe outro departamento.</p></div>`;
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>adicionar(+b.dataset.add));
+}
+document.getElementById('formBusca').onsubmit=e=>{e.preventDefault();buscaTxt=document.getElementById('busca').value.trim();render();document.getElementById('ofertas').scrollIntoView({behavior:'smooth'})};
+document.getElementById('busca').addEventListener('input',e=>{buscaTxt=e.target.value.trim();render()});
+
+const drawer=document.getElementById('drawer'),fundo=document.getElementById('fundo');
+function abrirDrawer(v){drawer.classList.toggle('aberto',v);fundo.classList.toggle('aberto',v);document.body.style.overflow=v?'hidden':''}
+document.getElementById('abrirCarrinho').onclick=()=>abrirDrawer(true);
+document.getElementById('fecharCarrinho').onclick=()=>abrirDrawer(false);
+fundo.onclick=()=>abrirDrawer(false);
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('mostra');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('mostra'),2600)}
+function adicionar(id){carrinho.set(id,(carrinho.get(id)||0)+1);renderCarrinho();toast('Adicionado ao carrinho ✓')}
+function renderCarrinho(){
+ const itens=[...carrinho.entries()].map(([id,q])=>({p:PRODUTOS.find(x=>x.id===id),q}));
+ document.getElementById('cartCount').textContent=itens.reduce((s,i)=>s+i.q,0);
+ document.getElementById('itens').innerHTML=itens.length?itens.map(({p,q})=>`
+  <div class="item"><img src="${p.img}" alt="${p.nome}"><div>
+   <h4>${p.nome}</h4><p class="preco">${BRL(p.por*q)}</p>
+   <span class="qtd"><button data-menos="${p.id}" aria-label="Diminuir">−</button><b>${q}</b><button data-mais="${p.id}" aria-label="Aumentar">+</button></span>
+   <button class="remover" data-remover="${p.id}">remover</button></div></div>`).join('')
+  :`<div class="carrinho-vazio"><p style="font-size:40px">🛒</p><p>Teu carrinho tá vazio.<br>Que tal aproveitar as ofertas da semana?</p></div>`;
+ document.querySelectorAll('[data-mais]').forEach(b=>b.onclick=()=>{carrinho.set(+b.dataset.mais,carrinho.get(+b.dataset.mais)+1);renderCarrinho()});
+ document.querySelectorAll('[data-menos]').forEach(b=>b.onclick=()=>{const id=+b.dataset.menos,q=carrinho.get(id)-1;q<=0?carrinho.delete(id):carrinho.set(id,q);renderCarrinho()});
+ document.querySelectorAll('[data-remover]').forEach(b=>b.onclick=()=>{carrinho.delete(+b.dataset.remover);renderCarrinho()});
+ const sub=itens.reduce((s,i)=>s+i.p.por*i.q,0);
+ const desc=pagamento==='pix'?sub*0.1:0,total=sub-desc;
+ document.getElementById('subtotal').textContent=BRL(sub);
+ document.getElementById('linhaDesconto').style.display=pagamento==='pix'?'flex':'none';
+ document.getElementById('desconto').textContent='− '+BRL(desc);
+ document.getElementById('total').textContent=BRL(total);
+ document.getElementById('totalParcela').textContent=sub?(pagamento==='pix'?'Pagamento único no Pix, com 10% de desconto aplicado.':`No carnê: 10x de ${BRL(total/10)} sem juros, primeira parcela em até 40 dias.`):'';
+ document.getElementById('fecharZap').disabled=!itens.length;
+}
+document.getElementById('pagPix').onclick=()=>{pagamento='pix';document.getElementById('pagPix').classList.add('ativo');document.getElementById('pagCarne').classList.remove('ativo');renderCarrinho()};
+document.getElementById('pagCarne').onclick=()=>{pagamento='carne';document.getElementById('pagCarne').classList.add('ativo');document.getElementById('pagPix').classList.remove('ativo');renderCarrinho()};
+document.getElementById('fecharZap').onclick=()=>{
+ const itens=[...carrinho.entries()].map(([id,q])=>({p:PRODUTOS.find(x=>x.id===id),q}));
+ const sub=itens.reduce((s,i)=>s+i.p.por*i.q,0),total=pagamento==='pix'?sub*0.9:sub;
+ const linhas=itens.map(({p,q})=>`• ${q}x ${p.nome} — ${BRL(p.por*q)}`).join('\n');
+ const msg=`Olá, Vale Lar! Quero fechar este pedido:\n\n${linhas}\n\nForma de pagamento: ${pagamento==='pix'?`à vista no Pix (10% off)`:`carnê em 10x de ${BRL(total/10)} sem juros`}\nTotal: ${BRL(total)}\n\nPode me passar os próximos passos?`;
+ window.open('https://wa.me/5551900000000?text='+encodeURIComponent(msg),'_blank');
+};
+
+/* simulador de crediário */
+let simN=10;
+const simParcelas=document.getElementById('simParcelas');
+simParcelas.innerHTML=[3,6,10,12,15].map(n=>`<button data-n="${n}" class="${n===10?'ativo':''}">${n}x</button>`).join('');
+function simular(){
+ const v=+document.getElementById('simRange').value;
+ document.getElementById('simValor').textContent=BRL(v);
+ document.getElementById('simMensal').textContent=BRL(v/simN);
+ document.getElementById('simDetalhe').textContent=simN<=10?`${simN} parcelas sem juros no carnê · primeira em até 40 dias`:`${simN} parcelas no carnê · condições na loja`;
+}
+simParcelas.querySelectorAll('button').forEach(b=>b.onclick=()=>{simN=+b.dataset.n;simParcelas.querySelectorAll('button').forEach(x=>x.classList.toggle('ativo',x===b));simular()});
+document.getElementById('simRange').addEventListener('input',simular);simular();
+
+/* contagem regressiva: até domingo 23h59 */
+function alvo(){const d=new Date(),fim=new Date(d);fim.setDate(d.getDate()+((7-d.getDay())%7));fim.setHours(23,59,59,999);if(fim<d)fim.setDate(fim.getDate()+7);return fim}
+const fimPromo=alvo();
+setInterval(()=>{let s=Math.max(0,Math.floor((fimPromo-Date.now())/1000));
+ const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),seg=s%60;
+ cdD.textContent=d;cdH.textContent=String(h).padStart(2,'0');cdM.textContent=String(m).padStart(2,'0');cdS.textContent=String(seg).padStart(2,'0')},1000);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+botoesFiltro();render();renderCarrinho();
+</script></body></html>
