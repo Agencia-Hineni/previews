@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pata Serena — Pet Shop &amp; Estética Animal | Banho e tosa com hora marcada</title>
+<meta name="description" content="Conceito demonstrativo de site com agendamento online para pet shop e estética animal, criado pela Agência Hineni.">
+<style>
+:root{--bg:#fbf6ee;--surface:#fffdf8;--ink:#22302b;--muted:#66736c;--line:#e8dcc8;--teal:#14453d;--teal2:#0e332d;--terra:#d96f3f;--terra2:#bc5527;--sand:#f3e7d3;--ok:#1f7a4d;--radius:18px;--shadow:0 18px 45px rgba(60,45,20,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1240px,92%);margin:0 auto}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:.2px}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;color:var(--terra2)}
+section{padding:84px 0;scroll-margin-top:70px}
+.sec-head{max-width:760px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:10px 0 12px}
+.sec-head p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--terra);color:#fff;border:1px solid var(--terra);padding:14px 26px;border-radius:999px;font-weight:700;transition:.2s}
+.btn:hover{background:var(--terra2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--teal);border-color:var(--teal)}
+.btn.ghost:hover{background:rgba(20,69,61,.08)}
+.btn.dark{background:var(--teal);border-color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:.25s}
+header.scrolled{background:rgba(251,246,238,.95);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(60,45,20,.10)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.logo{font-family:Georgia,serif;font-size:1.45rem;color:var(--teal);display:flex;align-items:center;gap:10px}
+.logo b{font-weight:500}.logo span{color:var(--terra);font-style:italic}
+.logo-mark{width:40px;height:40px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#f6e3c8;flex:none}
+.logo-mark svg{width:22px;height:22px;fill:currentColor}
+.menu{display:flex;gap:28px;align-items:center;color:var(--ink);font-weight:600;font-size:.95rem}
+.menu a:hover{color:var(--terra2)}
+.nav-cta{padding:11px 22px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.burger i,.burger i::before,.burger i::after{content:"";display:block;width:26px;height:2px;background:var(--teal);position:absolute;left:9px;transition:.25s}
+.burger i{top:21px}.burger i::before{top:-8px;left:0}.burger i::after{top:8px;left:0}
+/* hero */
+.hero{padding:150px 0 76px;background:radial-gradient(900px 520px at 88% -10%,#f6e3c8 0,transparent 60%),var(--bg);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.7rem);line-height:1.05;margin:16px 0 18px;color:var(--teal2)}
+.hero h1 em{color:var(--terra)}
+.hero p.lead{max-width:560px;font-size:1.15rem;color:#4c5a53}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 34px}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap}
+.pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.92rem}
+.pill b{color:var(--terra2)}
+.hero-photos{position:relative;min-height:540px}
+.hero-photos .main{position:absolute;inset:0 12% 8% 0;width:88%;height:92%;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
+.hero-photos .small{position:absolute;right:0;bottom:0;width:46%;height:52%;object-fit:cover;border-radius:22px;border:6px solid var(--bg);box-shadow:var(--shadow)}
+.hero-card{position:absolute;left:-8px;bottom:26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);max-width:270px}
+.hero-card b{color:var(--teal);display:block}
+.hero-card span{color:var(--muted);font-size:.9rem}
+/* strip */
+.strip{background:var(--teal);color:#e9f0e8;padding:28px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;text-align:center}
+.strip b{display:block;font-family:Georgia,serif;font-size:1.5rem;color:#f6c98f;font-weight:500}
+.strip span{font-size:.88rem;color:#c4d4c9}
+/* porte selector */
+.porte-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:30px}
+.porte-bar .lbl{font-weight:800;color:var(--teal)}
+.porte-btn{border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:12px 20px;text-align:left;color:var(--muted)}
+.porte-btn b{display:block;color:var(--ink);font-size:1.02rem}
+.porte-btn.active{border-color:var(--terra);background:#fdf0e4;box-shadow:0 0 0 1px var(--terra)}
+.porte-btn.active b{color:var(--terra2)}
+/* services */
+.grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.svc .imgwrap{position:relative}
+.svc img{height:200px;width:100%;object-fit:cover}
+.tag{position:absolute;top:14px;left:14px;background:rgba(20,69,61,.92);color:#f6e3c8;border-radius:999px;padding:6px 13px;font-size:.8rem;font-weight:700}
+.svc-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.svc h3{font-size:1.3rem}
+.price{font-weight:800;color:var(--terra2);white-space:nowrap;font-size:1.12rem}
+.price small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;text-align:right}
+.svc p{color:var(--muted);font-size:.95rem;flex:1}
+.svc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+.dur{font-size:.88rem;color:var(--muted);font-weight:600}
+.svc-foot button{background:none;border:1px solid var(--terra);color:var(--terra2);border-radius:999px;padding:9px 18px;font-weight:700;white-space:nowrap}
+.svc-foot button:hover{background:var(--terra);color:#fff}
+.note{margin-top:20px;color:var(--muted);font-size:.9rem}
+/* packages */
+#pacotes{background:var(--sand)}
+.grid-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pack{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px;position:relative}
+.pack.featured{background:var(--teal);color:#eef4ec;border-color:var(--teal);box-shadow:var(--shadow)}
+.pack .flag{position:absolute;top:-14px;right:22px;background:var(--terra);color:#fff;border-radius:999px;padding:6px 15px;font-size:.82rem;font-weight:800}
+.pack h3{font-size:1.45rem}
+.pack .sub{color:var(--muted);font-size:.95rem}
+.pack.featured .sub{color:#c4d4c9}
+.pack .amount{font-family:Georgia,serif;font-size:2.5rem;line-height:1}
+.pack .amount small{font-size:.95rem;font-family:system-ui,sans-serif;color:var(--muted)}
+.pack.featured .amount small{color:#c4d4c9}
+.pack .save{font-weight:700;color:var(--ok);font-size:.92rem}
+.pack.featured .save{color:#9fe0b8}
+.pack ul{list-style:none;display:grid;gap:9px;flex:1;margin:6px 0 10px}
+.pack li{padding-left:26px;position:relative;color:#43524b}
+.pack.featured li{color:#e2ece1}
+.pack li::before{content:"✓";position:absolute;left:0;color:var(--terra);font-weight:800}
+.pack.featured li::before{color:#f6c98f}
+.pack .btn{justify-content:center}
+/* care / taxi */
+.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.care-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.care-card img{height:250px;width:100%;object-fit:cover}
+.care-body{padding:28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.care-body h3{font-size:1.55rem;color:var(--teal2)}
+.care-body p{color:var(--muted)}
+.checks{list-style:none;display:grid;gap:10px}
+.checks li{padding-left:28px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.taxi-prices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.taxi-prices div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.taxi-prices b{display:block;color:var(--terra2);font-size:1.15rem}
+.taxi-prices span{color:var(--muted);font-size:.88rem}
+/* booking */
+#agendar{background:var(--teal2);color:#eef4ec}
+#agendar .sec-head p{color:#c4d4c9}
+.booking{display:grid;grid-template-columns:1.65fr 1fr;gap:28px;align-items:start}
+.panel{background:var(--surface);color:var(--ink);border-radius:22px;padding:30px}
+.steps-bar{display:flex;gap:6px;margin-bottom:26px;flex-wrap:wrap}
+.step-dot{flex:1;min-width:80px;text-align:center;font-size:.8rem;font-weight:700;color:var(--muted);padding-top:12px;position:relative}
+.step-dot::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:99px;background:var(--line)}
+.step-dot.on{color:var(--terra2)}.step-dot.on::before{background:var(--terra)}
+.step-dot.done{color:var(--ok)}.step-dot.done::before{background:var(--ok)}
+.step{display:none}.step.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.step h3{font-size:1.55rem;margin-bottom:6px}
+.step .hint{color:var(--muted);margin-bottom:20px;font-size:.95rem}
+.step h4{margin:24px 0 12px;font-size:1rem}
+.pick-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;width:100%}
+.pick:hover{border-color:var(--terra)}
+.pick.sel{border-color:var(--terra);background:#fdf0e4;box-shadow:0 0 0 1px var(--terra)}
+.pick .box{width:22px;height:22px;border:1.5px solid #cdbb9c;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:.85rem;margin-top:2px}
+.pick.square .box{border-radius:6px}
+.pick.sel .box{background:var(--terra);border-color:var(--terra)}
+.pick b{display:block}
+.pick small{color:var(--muted)}
+.pick .pp{margin-left:auto;font-weight:800;color:var(--terra2);white-space:nowrap;text-align:right}
+.pick .pp small{display:block;color:var(--muted);font-weight:600}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-weight:600;color:var(--muted)}
+.chip.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+/* calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-head b{font-family:Georgia,serif;font-size:1.25rem;text-transform:capitalize}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem}
+.cal-nav button:disabled{opacity:.35;cursor:not-allowed}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-grid .dow{text-align:center;font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;padding:6px 0}
+.day{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:12px;font-weight:600;position:relative}
+.day:hover:not(:disabled){border-color:var(--terra)}
+.day:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.day.sel{background:var(--terra);color:#fff;border-color:var(--terra)}
+.day.today::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--terra)}
+.day.sel.today::after{background:#fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin:14px 0 4px}
+.times-title{font-weight:800;margin:22px 0 12px}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.time{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 4px;font-weight:700}
+.time:hover:not(:disabled){border-color:var(--terra)}
+.time.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.time:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through;font-weight:500}
+.empty-msg{color:var(--muted);background:#f7efe2;border:1px dashed var(--line);border-radius:12px;padding:16px}
+/* form */
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;margin-bottom:7px;font-size:.95rem}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;background:#fff;color:var(--ink)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--terra);border-color:var(--terra)}
+.field .err{display:none;color:#b3261e;font-size:.86rem;margin-top:6px;font-weight:600}
+.field.invalid input{border-color:#b3261e}.field.invalid .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.step-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn-back{background:none;border:1px solid var(--line);border-radius:999px;padding:13px 24px;font-weight:700;color:var(--muted)}
+/* summary */
+.summary{background:#174f45;border:1px solid #2a6357;border-radius:22px;padding:28px;position:sticky;top:96px}
+.summary h3{font-size:1.4rem;margin-bottom:18px;color:#fff}
+.sum-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #2a6357;font-size:.96rem}
+.sum-row span{color:#c4d4c9}.sum-row b{text-align:right;color:#fff;font-weight:600}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px}
+.sum-total span{color:#c4d4c9}.sum-total b{font-family:Georgia,serif;font-size:1.9rem;color:#f6c98f;font-weight:500}
+.summary .btn{width:100%;justify-content:center;margin-top:18px;background:#22a35a;border-color:#22a35a}
+.summary .btn:hover{background:#1b8549}
+.summary .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.summary small{display:block;color:#a9c2b2;margin-top:12px;font-size:.82rem;text-align:center}
+.final-box{background:#f2f8f3;border:1px solid #bfe0cc;border-radius:14px;padding:18px;margin-bottom:18px;color:#17452c}
+.final-box b{display:block;margin-bottom:6px}
+.final-box ul{list-style:none;display:grid;gap:6px;margin-top:8px}
+/* products */
+.grid-products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.prod:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.prod img{height:190px;width:100%;object-fit:cover}
+.prod-body{padding:20px;display:flex;flex-direction:column;gap:7px;flex:1}
+.prod h3{font-size:1.18rem}
+.prod p{color:var(--muted);font-size:.93rem;flex:1}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+.prod .price{font-size:1.2rem}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--terra);background:#fff;color:var(--terra2);font-weight:800;font-size:1.05rem}
+.qty button:hover{background:var(--terra);color:#fff}
+.qty b{min-width:20px;text-align:center}
+.cart-bar{margin-top:28px;background:var(--teal);color:#eef4ec;border-radius:20px;padding:24px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.cart-bar .info{flex:1;min-width:230px}
+.cart-bar b.big{font-family:Georgia,serif;font-size:1.6rem;color:#f6c98f;font-weight:500}
+.cart-bar small{display:block;color:#c4d4c9}
+.cart-bar select{border:1.5px solid #2a6357;border-radius:12px;padding:12px 14px;font:inherit;background:#174f45;color:#fff}
+.cart-bar .btn{background:#22a35a;border-color:#22a35a}
+.cart-bar .btn:hover{background:#1b8549}
+.cart-bar .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+/* gallery / reviews */
+#avaliacoes{background:var(--sand)}
+.grid-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-gallery button{border:0;padding:0;border-radius:16px;overflow:hidden;background:none}
+.grid-gallery img{height:260px;width:100%;object-fit:cover;transition:.35s}
+.grid-gallery button:hover img{transform:scale(1.05)}
+.grid-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.stars{color:var(--terra);letter-spacing:3px;margin-bottom:12px}
+.review p{color:#43524b}
+.review footer{margin-top:16px;font-weight:800}
+.review footer small{display:block;color:var(--muted);font-weight:600}
+/* visit */
+.visit{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:stretch}
+.visit img.main{border-radius:22px;height:100%;min-height:380px;width:100%;object-fit:cover}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:32px}
+.info-card h3{font-size:1.5rem;margin-bottom:16px}
+.hours{width:100%;border-collapse:collapse;margin:8px 0 20px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours .closed{color:#b3261e}
+/* faq */
+.faq{max-width:820px}
+.faq-item{border:1px solid var(--line);background:var(--surface);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.faq-item>button{width:100%;background:none;border:0;text-align:left;padding:19px 22px;font-weight:800;display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
+.faq-item .ans{display:none;padding:0 22px 20px;color:var(--muted)}
+.faq-item.open .ans{display:block}
+.faq-item .plus{color:var(--terra2);font-size:1.25rem;line-height:1}
+/* footer */
+footer.site{background:var(--teal2);color:#c4d4c9;padding:56px 0 110px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:36px}
+footer.site h4{color:#fff;font-family:Georgia,serif;font-weight:500;font-size:1.2rem;margin-bottom:14px}
+footer.site a{display:block;padding:4px 0}footer.site a:hover{color:#f6c98f}
+.demo-note{border-top:1px solid #2a6357;padding-top:22px;font-size:.88rem;text-align:center}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;background:#22a35a;color:#fff;border-radius:999px;padding:15px 22px;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;gap:9px;align-items:center}
+.wa-float:hover{background:#1b8549}
+.lightbox{position:fixed;inset:0;background:rgba(10,25,21,.93);z-index:100;display:none;place-items:center;padding:24px}
+.lightbox.open{display:grid}
+.lightbox img{max-height:84vh;max-width:min(1000px,94vw);border-radius:16px;object-fit:contain}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);width:50px;height:50px;border-radius:50%;font-size:1.35rem}
+.lb-close{top:20px;right:20px}.lb-prev{left:18px;top:50%}.lb-next{right:18px;top:50%}
+.reveal{opacity:0;transform:translateY(22px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){
+ .hero-grid{grid-template-columns:1fr}.hero-photos{min-height:460px}
+ .grid-services,.grid-products,.grid-packs{grid-template-columns:repeat(2,1fr)}
+ .grid-gallery{grid-template-columns:repeat(2,1fr)}
+ .booking,.care-grid{grid-template-columns:1fr}.summary{position:static}
+ .visit{grid-template-columns:1fr}
+ .strip .wrap{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ body{font-size:16px}section{padding:60px 0}
+ .menu{display:none;position:absolute;top:100%;left:4%;right:4%;background:var(--surface);flex-direction:column;align-items:stretch;padding:18px;border-radius:16px;box-shadow:var(--shadow);gap:6px}
+ .menu.open{display:flex}.menu a{padding:11px 8px}.menu .btn{justify-content:center;margin-top:8px}
+ .burger{display:block}
+ .hero{padding-top:120px}.hero-actions .btn{flex:1;justify-content:center}
+ .hero-photos{min-height:400px}.hero-card{left:0}
+ .grid-services,.grid-products,.grid-reviews,.grid-packs{grid-template-columns:1fr}
+ .pick-list{grid-template-columns:1fr}
+ .times{grid-template-columns:repeat(3,1fr)}
+ .panel{padding:22px 18px}
+ .two{grid-template-columns:1fr}
+ footer.site .cols{grid-template-columns:1fr}
+ .wa-float{right:14px;bottom:14px;padding:14px 18px}
+ .step-dot{font-size:.7rem;min-width:58px}
+}
+@media(max-width:480px){.grid-gallery{grid-template-columns:1fr 1fr;gap:12px}.grid-gallery img{height:170px}.strip .wrap{gap:16px}.taxi-prices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Pata Serena — início"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 13.2c2.9 0 5.6 2.2 5.6 4.6 0 1.5-1.1 2.4-2.7 2.4-1 0-1.8-.4-2.9-.4s-1.9.4-2.9.4c-1.6 0-2.7-.9-2.7-2.4C6.4 15.4 9.1 13.2 12 13.2zM6.2 8.6c.9-.3 2 .7 2.4 2.1.4 1.4 0 2.7-.9 3-1 .3-2-.7-2.4-2.1-.4-1.4 0-2.7.9-3zm11.6 0c.9.3 1.3 1.6.9 3-.4 1.4-1.5 2.4-2.4 2.1-.9-.3-1.3-1.6-.9-3 .4-1.4 1.5-2.4 2.4-2.1zM9.7 4.3c1-.2 2 1 2.2 2.5.2 1.5-.4 2.8-1.4 3-1 .2-2-1-2.2-2.5-.2-1.5.4-2.8 1.4-3zm4.6 0c1 .2 1.6 1.5 1.4 3-.2 1.5-1.2 2.7-2.2 2.5-1-.2-1.6-1.5-1.4-3 .2-1.5 1.2-2.7 2.2-2.5z"/></svg></span><span style="color:inherit"><b>Pata</b> <span>Serena</span></span></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i></button>
+    <nav class="menu" id="menu">
+      <a href="#servicos">Banho &amp; tosa</a>
+      <a href="#pacotes">Pacotes</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#avaliacoes">Clientes</a>
+      <a href="#visite">Visite</a>
+      <a class="btn nav-cta" href="#agendar">Agendar banho</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Pet shop &amp; estética animal</p>
+      <h1>Banho e tosa com hora marcada, <em>preço pelo porte</em> e sem espera.</h1>
+      <p class="lead">Você escolhe o serviço, vê o valor certo para o tamanho do seu pet e marca em menos de um minuto — a qualquer hora, sem depender de resposta no WhatsApp. Se não puder trazer, o táxi pet busca e devolve em casa.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#agendar">Agendar banho e tosa</a>
+        <a class="btn ghost" href="#servicos">Ver preços por porte</a>
+      </div>
+      <div class="hero-meta">
+        <span class="pill"><b>Táxi pet</b> no bairro</span>
+        <span class="pill"><b>Pacote mensal</b> com dia fixo</span>
+        <span class="pill"><b>Gatos</b> em horário separado</span>
+      </div>
+    </div>
+    <div class="hero-photos">
+      <img class="main" src="assets/pexels-6131165.jpg" alt="Cachorro de porte pequeno tomando banho com chuveirinho em pet shop">
+      <img class="small" src="assets/pexels-19653955.jpg" alt="Cachorro branco e fofo olhando para a câmera depois do banho">
+      <div class="hero-card"><b>Pronto, a gente avisa</b><span>Mensagem no seu WhatsApp assim que ele estiver cheiroso e esperando.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><div class="wrap">
+  <div><b>24h</b><span>agendamento online, sem ligar</span></div>
+  <div><b>P · M · G</b><span>preço certo pelo porte do pet</span></div>
+  <div><b>30 dias</b><span>de validade no pacote mensal</span></div>
+  <div><b>Seg a sáb</b><span>com táxi pet no bairro</span></div>
+</div></div>
+
+<section id="servicos"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Banho &amp; tosa</p>
+    <h2>Preço pelo porte, na frente — sem precisar perguntar</h2>
+    <p>Escolha o tamanho do seu pet e veja valor e tempo médio de cada serviço. Todo banho inclui corte de unhas, limpeza dos ouvidos, escovação e perfume.</p>
+  </div>
+  <div class="porte-bar" id="porteBar" role="group" aria-label="Escolher porte do pet">
+    <span class="lbl">Meu pet é:</span>
+  </div>
+  <div class="grid-services" id="servicesGrid"></div>
+  <p class="note">Valores ilustrativos. O valor final é confirmado na chegada, depois de olhar pelagem, pele e possíveis nós — antes de começar, sem surpresa. Pelagem muito longa ou densa pode pedir um tempo a mais de secagem.</p>
+</div></section>
+
+<section id="pacotes"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Pacotes mensais</p>
+    <h2>Quem vem toda semana não fica sem horário</h2>
+    <p>Dia e hora fixos, valor fechado e menor que o avulso somado. Válido por 30 dias, para o mesmo pet. Os preços acompanham o porte escolhido acima.</p>
+  </div>
+  <div class="grid-packs" id="packsGrid"></div>
+  <p class="note">Sem fidelidade: renovou, continua; não renovou, volta para o avulso quando quiser. Reagendamento do dia fixo pelo WhatsApp com um dia de antecedência.</p>
+</div></section>
+
+<section id="cuidado"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Cuidado de verdade</p>
+    <h2>Ele volta cheiroso — e você sabe como foi</h2>
+    <p>Banho com calma, um pet por vez na mesa e aviso no WhatsApp quando estiver pronto.</p>
+  </div>
+  <div class="care-grid">
+    <article class="care-card reveal">
+      <img src="assets/pexels-19145901.jpg" alt="Tosadora escovando cachorro preto sobre a mesa de tosa">
+      <div class="care-body">
+        <h3>Como cuidamos aqui dentro</h3>
+        <ul class="checks">
+          <li>Conferência de pele, pelo, ouvidos e patas na chegada, com você junto</li>
+          <li>Água morna e produtos para o tipo de pelo; pele sensível pode trazer o shampoo do veterinário</li>
+          <li>Secagem na mão, sem caixa nem gaiola com ar quente; pausas para quem estranha o barulho</li>
+          <li>Baia individual enquanto espera e foto dele prontinho no seu WhatsApp</li>
+          <li>Carteira de vacinação em dia (V8/V10 e antirrábica) para proteger todo mundo</li>
+        </ul>
+      </div>
+    </article>
+    <article class="care-card reveal" id="taxi">
+      <img src="assets/pexels-4345930.jpg" alt="Cachorro fofo de coleira vermelha pronto para passear">
+      <div class="care-body">
+        <h3>Táxi pet: a gente busca e devolve</h3>
+        <p>Para quem trabalha fora ou não tem carro: buscamos no horário combinado, ele toma o banho com calma e volta cheiroso para a sua porta. Você acompanha tudo pelo WhatsApp.</p>
+        <div class="taxi-prices">
+          <div><b>R$ 15</b><span>buscar + devolver no bairro e arredores</span></div>
+          <div><b>R$ 8</b><span>só buscar ou só devolver</span></div>
+        </div>
+        <p>Grátis no pacote Spa Premium. É só marcar a opção no agendamento e informar o bairro.</p>
+        <div><a class="btn dark" href="#agendar">Agendar com táxi pet</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="agendar"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow" style="color:#f6c98f">Agendamento online</p>
+    <h2>Marque o banho em menos de um minuto</h2>
+    <p>Serviço, porte, dia e horário — o resumo mostra o valor pelo porte antes de confirmar. A confirmação chega no seu WhatsApp.</p>
+  </div>
+  <div class="booking">
+    <div class="panel">
+      <div class="steps-bar" id="stepsBar">
+        <div class="step-dot on" data-dot="1">1 · Serviço</div>
+        <div class="step-dot" data-dot="2">2 · Seu pet</div>
+        <div class="step-dot" data-dot="3">3 · Dia e hora</div>
+        <div class="step-dot" data-dot="4">4 · Seus dados</div>
+        <div class="step-dot" data-dot="5">5 · Revisar</div>
+      </div>
+
+      <div class="step active" data-step="1">
+        <h3>O que ele precisa hoje?</h3>
+        <p class="hint">Escolha o serviço principal. O preço final aparece conforme o porte, na próxima etapa.</p>
+        <div class="pick-list" id="bookingServices"></div>
+        <h4>Quer adicionar algum cuidado?</h4>
+        <div class="pick-list" id="bookingExtras"></div>
+        <div class="step-actions"><span></span><button type="button" class="btn dark" id="toStep2" disabled>Continuar →</button></div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h3>Conta pra gente quem é ele</h3>
+        <p class="hint">Porte e pelagem definem preço e tempo de agenda — por isso perguntamos antes do horário.</p>
+        <h4>Porte</h4>
+        <div class="pick-list" id="bookingPortes"></div>
+        <h4>Ele é</h4>
+        <div class="chips" id="especieChips">
+          <button type="button" class="chip sel" data-especie="Cachorro">Cachorro</button>
+          <button type="button" class="chip" data-especie="Gato">Gato (horário separado)</button>
+        </div>
+        <div class="two" style="margin-top:20px">
+          <div class="field" id="fieldRaca">
+            <label for="inputRaca">Raça (ou “sem raça definida”)</label>
+            <input id="inputRaca" type="text" placeholder="Ex.: Shih Tzu, Golden, SRD">
+            <span class="err">Conta a raça pra gente preparar a tosa certa.</span>
+          </div>
+          <div class="field">
+            <label for="selectPelagem">Pelagem</label>
+            <select id="selectPelagem">
+              <option>Curta</option>
+              <option>Longa</option>
+              <option>Dupla / muito pelo</option>
+              <option>Encaracolada</option>
+            </select>
+          </div>
+        </div>
+        <h4>Como ele se comporta no banho?</h4>
+        <div class="chips" id="tempChips">
+          <button type="button" class="chip sel" data-temp="Tranquilo">Tranquilo</button>
+          <button type="button" class="chip" data-temp="Tem medo do secador">Tem medo do secador</button>
+          <button type="button" class="chip" data-temp="Agitado">Agitado</button>
+          <button type="button" class="chip" data-temp="Idoso / cuidado redobrado">Idoso</button>
+        </div>
+        <h4>Precisa de táxi pet?</h4>
+        <div class="pick-list" id="taxiPick"></div>
+        <div class="field" id="fieldBairro" style="margin-top:16px;display:none">
+          <label for="inputBairro">Bairro para buscar/devolver</label>
+          <input id="inputBairro" type="text" placeholder="Ex.: Jardim das Flores">
+          <span class="err">Informe o bairro para a gente confirmar a área do táxi pet.</span>
+        </div>
+        <div class="step-actions"><button type="button" class="btn-back" data-back="1">← Voltar</button><button type="button" class="btn dark" id="toStep3">Continuar →</button></div>
+      </div>
+
+      <div class="step" data-step="3">
+        <h3>Escolha o dia e o horário</h3>
+        <p class="hint">Horários riscados já estão ocupados. Sábado costuma lotar — quem tem pacote mensal já tem o dia garantido.</p>
+        <div class="cal-head">
+          <b id="calTitle"></b>
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="Mês anterior">‹</button>
+            <button type="button" id="calNext" aria-label="Próximo mês">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend"><span>● hoje</span><span>Domingo: fechado</span><span>Sábado até às 16h</span></div>
+        <div id="timesArea"></div>
+        <div class="step-actions"><button type="button" class="btn-back" data-back="2">← Voltar</button><button type="button" class="btn dark" id="toStep4" disabled>Continuar →</button></div>
+      </div>
+
+      <div class="step" data-step="4">
+        <h3>Quase lá: quem vem e quem traz?</h3>
+        <p class="hint">Usamos seu WhatsApp só para confirmar o horário e avisar quando ele estiver pronto.</p>
+        <div class="two">
+          <div class="field" id="fieldPet">
+            <label for="inputPet">Nome do pet</label>
+            <input id="inputPet" type="text" placeholder="Ex.: Thor, Mel, Chico">
+            <span class="err">Como a gente chama ele aqui?</span>
+          </div>
+          <div class="field" id="fieldTutor">
+            <label for="inputTutor">Seu nome (tutor)</label>
+            <input id="inputTutor" type="text" autocomplete="name" placeholder="Ex.: Maria Silva">
+            <span class="err">Informe seu nome.</span>
+          </div>
+        </div>
+        <div class="field" id="fieldPhone">
+          <label for="inputPhone">Seu WhatsApp</label>
+          <input id="inputPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(51) 99999-9999">
+          <span class="err">Informe um WhatsApp válido com DDD.</span>
+        </div>
+        <div class="field">
+          <label for="inputObs">Algum cuidado especial? (opcional)</label>
+          <textarea id="inputObs" rows="3" placeholder="Ex.: pele sensível, usa shampoo próprio, não gosta que mexam nas patas"></textarea>
+        </div>
+        <div class="step-actions"><button type="button" class="btn-back" data-back="3">← Voltar</button><button type="button" class="btn dark" id="toStep5">Revisar agendamento →</button></div>
+      </div>
+
+      <div class="step" data-step="5">
+        <h3>Confira antes de confirmar</h3>
+        <p class="hint">Ao confirmar, abrimos seu WhatsApp com a mensagem pronta — é só enviar. A loja responde confirmando o horário.</p>
+        <div class="final-box" id="finalBox"></div>
+        <div class="step-actions">
+          <button type="button" class="btn-back" id="restartBtn">Começar de novo</button>
+          <button type="button" class="btn-back" data-back="4">← Voltar e ajustar</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="summary" aria-label="Resumo do agendamento">
+      <h3>Resumo</h3>
+      <div class="sum-row"><span>Serviço</span><b id="sumService">nenhum escolhido</b></div>
+      <div class="sum-row"><span>Adicionais</span><b id="sumExtras">—</b></div>
+      <div class="sum-row"><span>Pet</span><b id="sumPet">—</b></div>
+      <div class="sum-row"><span>Porte</span><b id="sumPorte">Pequeno (até 10 kg)</b></div>
+      <div class="sum-row"><span>Táxi pet</span><b id="sumTaxi">não precisa</b></div>
+      <div class="sum-row"><span>Data</span><b id="sumDate">—</b></div>
+      <div class="sum-row"><span>Horário</span><b id="sumTime">—</b></div>
+      <div class="sum-row"><span>Tempo estimado</span><b id="sumDur">—</b></div>
+      <div class="sum-total"><span>Total ilustrativo</span><b id="sumTotal">R$ 0</b></div>
+      <a class="btn" id="waConfirm" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar pelo WhatsApp</a>
+      <small id="waHint">Complete as etapas para liberar a confirmação. Nenhum pagamento é feito por aqui — você paga na loja ou no Pix.</small>
+    </aside>
+  </div>
+</div></section>
+
+<section id="produtos"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Loja</p>
+    <h2>Destaques para levar junto — ou pedir de casa</h2>
+    <p>Monte o pedido aqui e finalize pelo WhatsApp: retire na loja ou receba no bairro. Entrega grátis em pedidos acima de R$ 150.</p>
+  </div>
+  <div class="grid-products" id="productsGrid"></div>
+  <div class="cart-bar">
+    <div class="info">
+      <span id="cartInfo">Seu pedido está vazio — toque em + para adicionar.</span>
+      <b class="big" id="cartTotal">R$ 0,00</b>
+      <small id="cartFee"></small>
+    </div>
+    <select id="deliverySelect" aria-label="Retirada ou entrega">
+      <option value="retirada">Retirar na loja</option>
+      <option value="entrega">Entregar no bairro (+ R$ 8)</option>
+    </select>
+    <a class="btn" id="waOrder" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir pelo WhatsApp</a>
+  </div>
+  <p class="note">Produtos e valores ilustrativos, sem marca real. Na versão da sua loja, entram seu estoque, suas marcas e sua área de entrega.</p>
+</div></section>
+
+<section id="avaliacoes"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Clientes peludos</p>
+    <h2>Quem já saiu daqui cheiroso</h2>
+    <p>Fotos e depoimentos ilustrativos deste conceito — na sua loja, entram as fotos e avaliações reais dos seus clientes.</p>
+  </div>
+  <div class="grid-gallery" id="galleryGrid"></div>
+  <div class="grid-reviews">
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“Marco o banho do Thor pelo site no domingo à noite e segunda ele já tem horário. O preço pelo porte aparece antes, sem aquela história de chamar no direct.”</p><footer>Mariana (ilustrativo)<small>tutora de um Golden, pacote semanal</small></footer></article>
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“Trabalho o dia todo e o táxi pet salvou: buscam a Mel, mandam foto dela prontinha e devolvem em casa. Nunca mais atrasei o banho dela.”</p><footer>Rafael (ilustrativo)<small>tutor de uma Shih Tzu, táxi pet</small></footer></article>
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“Meu gato tinha pavor de banho. Aqui ele tem horário só dele, sem cachorro latindo do lado, e voltou calmo. Isso pra mim vale ouro.”</p><footer>Camila (ilustrativo)<small>tutora de um Persa, banho felino</small></footer></article>
+  </div>
+</div></section>
+
+<section id="visite"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Visite a loja</p>
+    <h2>Onde e quando</h2>
+  </div>
+  <div class="visit">
+    <img class="main reveal" src="assets/pexels-19145888.jpg" alt="Cachorro tomando banho com cuidado na área de estética do pet shop">
+    <div class="info-card reveal">
+      <h3>Pata Serena — Pet Shop &amp; Estética Animal</h3>
+      <p>Rua das Hortênsias, 480 — Jardim das Flores<br>Endereço ilustrativo deste conceito.</p>
+      <table class="hours">
+        <tr><td>Segunda a sexta</td><td>8h às 18h</td></tr>
+        <tr><td>Sábado</td><td>8h às 16h</td></tr>
+        <tr><td>Domingo</td><td class="closed">Fechado</td></tr>
+      </table>
+      <p style="color:var(--muted);margin-bottom:20px">Banho e tosa com hora marcada. Loja aberta para compra e retirada durante todo o horário de funcionamento.</p>
+      <a class="btn" href="#agendar">Agendar banho e tosa</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><p class="eyebrow">Dúvidas frequentes</p><h2>Antes de agendar</h2></div>
+  <div class="faq" id="faqList"></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h4>Pata Serena</h4>
+      <p>Pet shop e estética animal de bairro: banho e tosa com hora marcada, pacote mensal, táxi pet e loja com pedido pelo WhatsApp.</p>
+    </div>
+    <div>
+      <h4>Navegue</h4>
+      <a href="#servicos">Banho &amp; tosa</a>
+      <a href="#pacotes">Pacotes mensais</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#agendar">Agendar</a>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp da loja</a>
+      <a href="#visite">Endereço e horários</a>
+      <a href="#faq">Dúvidas frequentes</a>
+    </div>
+  </div>
+  <p class="demo-note">Conceito demonstrativo criado pela Agência Hineni — nome, fotos e valores ilustrativos.</p>
+</div></footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">WhatsApp</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada">
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Fechar">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+  <img id="lbImg" src="" alt="Foto da galeria ampliada">
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Próxima foto">›</button>
+</div>
+
+<script>
+const WA_NUMBER = "5551999999999";
+const waLink = msg => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+const money = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:(v%1?2:0)});
+const money2 = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+const PORTES = {
+  P:{label:"Pequeno", kg:"até 10 kg", ex:"Shih Tzu, Yorkshire, Pug"},
+  M:{label:"Médio", kg:"10 a 25 kg", ex:"Beagle, Cocker, SRD médio"},
+  G:{label:"Grande", kg:"acima de 25 kg", ex:"Golden, Labrador, Pastor"}
+};
+const SERVICES = [
+  {id:"banho", name:"Banho completo", tag:"O clássico", img:"assets/pexels-6131156.jpg", alt:"Cachorro tomando banho com espuma em pet shop",
+   desc:"Xampu e condicionador para o tipo de pelo, secagem na mão, escovação, unhas, ouvidos e perfume.",
+   price:{P:55,M:70,G:95}, dur:{P:50,M:70,G:95}},
+  {id:"higienica", name:"Banho + tosa higiênica", tag:"Manutenção", img:"assets/pexels-19145874.jpg", alt:"Cachorro na área de banho do pet shop",
+   desc:"Tudo do banho, mais patinhas, barriga e região íntima aparadas. Ideal entre uma tosa completa e outra.",
+   price:{P:70,M:90,G:120}, dur:{P:65,M:85,G:110}},
+  {id:"maquina", name:"Banho + tosa na máquina", tag:"Prática", img:"assets/pexels-19145901.jpg", alt:"Tosadora trabalhando em cachorro sobre a mesa de tosa",
+   desc:"Tudo do banho, mais tosa na máquina na altura combinada com você. Fresquinho e fácil de manter em casa.",
+   price:{P:85,M:110,G:145}, dur:{P:90,M:115,G:145}},
+  {id:"tesoura", name:"Banho + tosa na tesoura", tag:"Premium", img:"assets/pexels-28707910.jpg", alt:"Cachorro fofo tosado posando para foto",
+   desc:"Acabamento à mão, no padrão da raça ou no estilo que você pedir. O visual de foto, sem pressa.",
+   price:{P:110,M:140,G:185}, dur:{P:120,M:150,G:190}},
+  {id:"felino", name:"Banho felino", tag:"Horário separado", img:"assets/pexels-6131539.jpg", alt:"Gato tomando banho com cuidado em pet shop",
+   desc:"Manejo só para gatos, em horário sem cachorros por perto, com produtos próprios e ritmo calmo.",
+   price:{P:75,M:85,G:95}, dur:{P:60,M:70,G:80}},
+  {id:"hidratacao-card", name:"Hidratação da pelagem", tag:"Adicional ao banho", img:"assets/pexels-4432261.jpg", alt:"Toalha, escova e shampoo de pet sobre piso de madeira",
+   desc:"Máscara de hidratação com tempo de ação e enxágue completo. Pelo macio, brilhante e mais fácil de escovar.",
+   price:{P:25,M:30,G:40}, dur:{P:15,M:15,G:15}, extraOnly:true}
+];
+const EXTRAS = [
+  {id:"hidratacao", name:"Hidratação da pelagem", desc:"Máscara + tempo de ação", price:{P:25,M:30,G:40}, dur:15},
+  {id:"desembolo", name:"Desembolo", desc:"Valor inicial; nós grandes são avaliados na chegada", price:{P:20,M:30,G:45}, dur:20, from:true},
+  {id:"dental", name:"Escovação dental", desc:"Escova e pasta próprias para pet", price:{P:15,M:15,G:15}, dur:10}
+];
+const PACKAGES = [
+  {id:"essencial", name:"Quinzenal Essencial", sub:"Para manter o banho em dia sem pensar nisso", price:{P:109,M:139,G:189}, was:{P:135,M:170,G:230},
+   items:["2 banhos no mês, dia e hora fixos","Unhas e ouvidos em todas as visitas","1 hidratação da pelagem no mês","Aviso no WhatsApp quando ficar pronto"]},
+  {id:"completo", name:"Semanal Completo", sub:"O favorito de quem vem toda semana", price:{P:239,M:299,G:399}, was:{P:315,M:395,G:525}, featured:true,
+   items:["4 banhos no mês (2 com tosa higiênica)","2 hidratações da pelagem","1 escovação dental no mês","Prioridade no sábado e reagendamento fácil"]},
+  {id:"premium", name:"Spa Premium", sub:"Banho, tosa e táxi pet num valor só", price:{P:319,M:399,G:519}, was:{P:390,M:485,G:645},
+   items:["3 banhos + 1 banho com tosa na tesoura","Hidratação em todas as visitas","1 escovação dental no mês","Táxi pet grátis no bairro (buscar e devolver)"]}
+];
+const PRODUCTS = [
+  {id:"racao-cao", name:"Ração premium cães adultos 10 kg", desc:"Frango e arroz, para porte médio e grande. O saco que dura o mês.", price:219.9, img:"assets/pexels-6568942.jpg", alt:"Ração sendo servida em comedouro"},
+  {id:"racao-gato", name:"Ração gatos castrados 7,5 kg", desc:"Controle de peso e saúde urinária para gatos de apartamento.", price:189.9, img:"assets/pexels-34952073.jpg", alt:"Grãos de ração de perto"},
+  {id:"petisco", name:"Petisco natural de frango 300 g", desc:"Tirinhas desidratadas, sem corante. Para treino e agrado.", price:24.9, img:"assets/pexels-8434769.jpg", alt:"Petiscos sendo colocados em comedouro"},
+  {id:"shampoo", name:"Kit banho em casa", desc:"Shampoo neutro 500 ml, condicionador e escova de silicone.", price:59.9, img:"assets/pexels-4432261.jpg", alt:"Kit de banho pet com toalha e escova"},
+  {id:"comedouro", name:"Comedouro inox antiderrapante", desc:"Não vira, não enferruja e vai na lava-louças. 900 ml.", price:44.9, img:"assets/pexels-8434676.jpg", alt:"Cachorro comendo em comedouro"},
+  {id:"escova-gato", name:"Escova desembaraçadora para gatos", desc:"Cerdas macias que tiram o pelo morto sem puxar a pele.", price:34.9, img:"assets/pexels-6816838.jpg", alt:"Gato branco sendo escovado"}
+];
+const GALLERY = [
+  {img:"assets/pexels-19653955.jpg", alt:"Cachorro branco fofo olhando para cima"},
+  {img:"assets/pexels-4345930.jpg", alt:"Cachorro fofo de coleira vermelha"},
+  {img:"assets/pexels-30578248.jpg", alt:"Cachorro de pelo longo feliz ao ar livre"},
+  {img:"assets/pexels-6131537.jpg", alt:"Gato sendo tosado com cuidado"},
+  {img:"assets/pexels-14580090.jpg", alt:"Poodle branco tosado em casa"},
+  {img:"assets/pexels-38325079.jpg", alt:"Cachorro descansando com brinquedo de pelúcia"},
+  {img:"assets/pexels-19145887.jpg", alt:"Cachorro tomando banho em pet shop"},
+  {img:"assets/pexels-8473520.jpg", alt:"Cachorro pequeno esperando a ração"}
+];
+const FAQS = [
+  ["Preciso levar a carteira de vacinação?","Sim. Pedimos V8/V10 e antirrábica em dia para cães (tríplice/quíntupla e antirrábica para gatos). É o que protege o seu pet e todos os outros que passam pela loja no mesmo dia. Filhote só toma banho com o protocolo vacinal completo."],
+  ["Quanto tempo ele fica na loja?","Depende do porte e do serviço: banho de porte pequeno leva cerca de 50 minutos; tosa na tesoura de porte grande pode passar de 3 horas. No agendamento você vê o tempo estimado, e avisamos no WhatsApp assim que ele estiver pronto — nada de ficar esperando na loja."],
+  ["Vocês atendem gatos?","Atendemos, em horário separado dos cachorros e com manejo próprio para felinos. É só escolher “Gato” no agendamento ou o serviço Banho felino."],
+  ["Meu pet está com nós no pelo. E agora?","A gente avalia na chegada. Nó soltinho sai no desembolo; nó colado na pele dói para desfazer, então combinamos com você a tosa mais curta e segura antes de começar. Bem-estar vem antes da estética."],
+  ["Ele é agitado ou tem medo do secador. Vocês atendem?","Atendemos com calma: pausas, secador em potência baixa e uma pessoa só para ele. Conta no agendamento como ele se comporta que a gente reserva o tempo certo. Se o estresse for grande demais, adaptamos ou interrompemos e te avisamos — segurança dele e da equipe em primeiro lugar."],
+  ["Como funciona o táxi pet?","Você marca a opção no agendamento e informa o bairro. Buscamos no horário combinado (coleira e guia, ou caixa de transporte para gatos), ele toma o banho e devolvemos em casa. Buscar e devolver sai por R$ 15 no bairro; só um trecho, R$ 8. No pacote Spa Premium é grátis."],
+  ["O pacote mensal tem fidelidade?","Não. Ele vale por 30 dias para o mesmo pet, com dia e hora fixos. Se não renovar, volta para o banho avulso quando quiser, sem multa."],
+  ["Como pago?","Na loja, no Pix ou no cartão. O agendamento pelo site não cobra nada — você só paga pelo serviço feito."]
+];
+const TAXI = [
+  {id:"nao", name:"Não preciso", desc:"Eu levo e busco na loja", price:0},
+  {id:"ambos", name:"Buscar e devolver", desc:"Táxi pet ida e volta no bairro", price:15},
+  {id:"buscar", name:"Só buscar", desc:"Eu busco na loja depois", price:8},
+  {id:"levar", name:"Só devolver", desc:"Eu levo, vocês devolvem em casa", price:8}
+];
+
+const state = { porte:"P", service:null, extras:new Set(), especie:"Cachorro", raca:"", pelagem:"Curta",
+  temperamento:"Tranquilo", taxi:"nao", bairro:"", date:null, time:null, pet:"", tutor:"", phone:"", obs:"", step:1 };
+const cart = new Map();
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const durLabel = m => m < 60 ? m + " min" : (Math.floor(m/60) + "h" + (m%60 ? String(m%60).padStart(2,"0") : ""));
+const svcById = id => SERVICES.find(s => s.id === id);
+const extraById = id => EXTRAS.find(e => e.id === id);
+const taxiById = id => TAXI.find(t => t.id === id);
+
+/* header / menu / reveal */
+addEventListener("scroll", () => $("#header").classList.toggle("scrolled", scrollY > 30), {passive:true});
+$("#burger").addEventListener("click", () => {
+  const open = $("#menu").classList.toggle("open");
+  $("#burger").setAttribute("aria-expanded", open);
+});
+$$("#menu a").forEach(a => a.addEventListener("click", () => $("#menu").classList.remove("open")));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+$$(".reveal").forEach(el => io.observe(el));
+
+/* porte selector (services + packages + booking) */
+function renderPorteBar(){
+  $("#porteBar").innerHTML = '<span class="lbl">Meu pet é:</span>' + Object.entries(PORTES).map(([k,p]) =>
+    `<button type="button" class="porte-btn ${state.porte===k?"active":""}" data-porte="${k}"><b>${p.label} · ${p.kg}</b>${p.ex}</button>`).join("");
+  $$("#porteBar .porte-btn").forEach(b => b.addEventListener("click", () => setPorte(b.dataset.porte)));
+}
+function setPorte(k){
+  state.porte = k;
+  renderPorteBar(); renderServices(); renderPackages(); renderBookingPortes(); renderBookingServices(); renderBookingExtras(); renderTaxi(); updateSummary();
+}
+function renderServices(){
+  $("#servicesGrid").innerHTML = SERVICES.map(s => `
+    <article class="svc">
+      <div class="imgwrap"><img src="${s.img}" alt="${s.alt}" loading="lazy"><span class="tag">${s.tag}</span></div>
+      <div class="svc-body">
+        <div class="svc-top"><h3>${s.name}</h3><div class="price">${s.extraOnly?"+ ":""}${money(s.price[state.porte])}<small>porte ${PORTES[state.porte].label.toLowerCase()}</small></div></div>
+        <p>${s.desc}</p>
+        <div class="svc-foot"><span class="dur">⏱ ${s.extraOnly ? "+" : "cerca de "}${durLabel(s.dur[state.porte])}</span>
+        <button type="button" data-book="${s.id}">${s.extraOnly ? "Adicionar ao banho" : "Agendar"}</button></div>
+      </div>
+    </article>`).join("");
+  $$("#servicesGrid [data-book]").forEach(b => b.addEventListener("click", () => {
+    const s = svcById(b.dataset.book);
+    if (s.extraOnly) { state.extras.add("hidratacao"); if (!state.service) state.service = "banho"; }
+    else state.service = s.id;
+    if (s.id === "felino") setEspecie("Gato");
+    renderBookingServices(); renderBookingExtras(); updateSummary();
+    document.querySelector("#agendar").scrollIntoView({behavior:"smooth"});
+  }));
+}
+function renderPackages(){
+  $("#packsGrid").innerHTML = PACKAGES.map(p => `
+    <article class="pack ${p.featured?"featured":""}">
+      ${p.featured ? '<span class="flag">Mais escolhido</span>' : ""}
+      <h3>${p.name}</h3><p class="sub">${p.sub}</p>
+      <div class="amount">${money(p.price[state.porte])} <small>/mês · porte ${PORTES[state.porte].label.toLowerCase()}</small></div>
+      <p class="save">Você economiza ${money(p.was[state.porte]-p.price[state.porte])} em relação ao avulso</p>
+      <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
+      <a class="btn ${p.featured?"":"dark"}" target="_blank" rel="noopener" href="${waLink(`Olá! Quero saber mais sobre o pacote ${p.name} (${money(p.price[state.porte])}/mês) para meu pet de porte ${PORTES[state.porte].label.toLowerCase()} (${PORTES[state.porte].kg}). Pode me passar os dias disponíveis?`)}">Quero esse pacote</a>
+    </article>`).join("");
+}
+
+/* booking step 1 */
+function renderBookingServices(){
+  const list = SERVICES.filter(s => !s.extraOnly);
+  $("#bookingServices").innerHTML = list.map(s => `
+    <button type="button" class="pick ${state.service===s.id?"sel":""}" data-svc="${s.id}" aria-pressed="${state.service===s.id}">
+      <span class="box">${state.service===s.id?"✓":""}</span>
+      <span><b>${s.name}</b><small>${durLabel(s.dur[state.porte])} · porte ${PORTES[state.porte].label.toLowerCase()}</small></span>
+      <span class="pp">${money(s.price[state.porte])}</span>
+    </button>`).join("");
+  $$("#bookingServices .pick").forEach(b => b.addEventListener("click", () => {
+    state.service = b.dataset.svc;
+    if (state.service === "felino") setEspecie("Gato");
+    renderBookingServices(); updateSummary();
+  }));
+  $("#toStep2").disabled = !state.service;
+}
+function renderBookingExtras(){
+  $("#bookingExtras").innerHTML = EXTRAS.map(e => `
+    <button type="button" class="pick square ${state.extras.has(e.id)?"sel":""}" data-extra="${e.id}" aria-pressed="${state.extras.has(e.id)}">
+      <span class="box">${state.extras.has(e.id)?"✓":""}</span>
+      <span><b>${e.name}</b><small>${e.desc} · +${durLabel(e.dur)}</small></span>
+      <span class="pp">${e.from?"a partir de ":""}+ ${money(e.price[state.porte])}</span>
+    </button>`).join("");
+  $$("#bookingExtras .pick").forEach(b => b.addEventListener("click", () => {
+    state.extras.has(b.dataset.extra) ? state.extras.delete(b.dataset.extra) : state.extras.add(b.dataset.extra);
+    renderBookingExtras(); updateSummary();
+  }));
+}
+/* booking step 2 */
+function renderBookingPortes(){
+  $("#bookingPortes").innerHTML = Object.entries(PORTES).map(([k,p]) => `
+    <button type="button" class="pick ${state.porte===k?"sel":""}" data-bporte="${k}" aria-pressed="${state.porte===k}">
+      <span class="box">${state.porte===k?"✓":""}</span>
+      <span><b>${p.label} · ${p.kg}</b><small>${p.ex}</small></span>
+      ${state.service ? `<span class="pp">${money(svcById(state.service).price[k])}<small>${durLabel(svcById(state.service).dur[k])}</small></span>` : ""}
+    </button>`).join("");
+  $$("#bookingPortes .pick").forEach(b => b.addEventListener("click", () => setPorte(b.dataset.bporte)));
+}
+function setEspecie(v){
+  state.especie = v;
+  $$("#especieChips .chip").forEach(c => c.classList.toggle("sel", c.dataset.especie === v));
+  updateSummary();
+}
+$$("#especieChips .chip").forEach(c => c.addEventListener("click", () => setEspecie(c.dataset.especie)));
+$$("#tempChips .chip").forEach(c => c.addEventListener("click", () => {
+  state.temperamento = c.dataset.temp;
+  $$("#tempChips .chip").forEach(x => x.classList.toggle("sel", x === c));
+  updateSummary();
+}));
+function renderTaxi(){
+  $("#taxiPick").innerHTML = TAXI.map(t => `
+    <button type="button" class="pick ${state.taxi===t.id?"sel":""}" data-taxi="${t.id}" aria-pressed="${state.taxi===t.id}">
+      <span class="box">${state.taxi===t.id?"✓":""}</span>
+      <span><b>${t.name}</b><small>${t.desc}</small></span>
+      <span class="pp">${t.price ? "+ " + money(t.price) : "grátis"}</span>
+    </button>`).join("");
+  $$("#taxiPick .pick").forEach(b => b.addEventListener("click", () => {
+    state.taxi = b.dataset.taxi;
+    $("#fieldBairro").style.display = state.taxi === "nao" ? "none" : "block";
+    renderTaxi(); updateSummary();
+  }));
+}
+/* booking step 3: calendar */
+let calOffset = 0;
+const today = new Date(); today.setHours(0,0,0,0);
+const maxDate = new Date(today); maxDate.setDate(maxDate.getDate() + 60);
+const sameDay = (a,b) => a && b && a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+function renderCalendar(){
+  const base = new Date(today.getFullYear(), today.getMonth() + calOffset, 1);
+  $("#calTitle").textContent = base.toLocaleDateString("pt-BR",{month:"long", year:"numeric"});
+  $("#calPrev").disabled = calOffset === 0;
+  $("#calNext").disabled = calOffset >= 2;
+  const firstDow = base.getDay();
+  const daysInMonth = new Date(base.getFullYear(), base.getMonth()+1, 0).getDate();
+  let html = ["dom","seg","ter","qua","qui","sex","sáb"].map(d => `<div class="dow">${d}</div>`).join("");
+  html += "<div></div>".repeat(firstDow);
+  for (let d = 1; d <= daysInMonth; d++){
+    const date = new Date(base.getFullYear(), base.getMonth(), d);
+    const disabled = date < today || date > maxDate || date.getDay() === 0;
+    html += `<button type="button" class="day ${sameDay(date,state.date)?"sel":""} ${sameDay(date,today)?"today":""}" data-date="${date.toISOString()}" ${disabled?"disabled":""} aria-label="${date.toLocaleDateString("pt-BR")}">${d}</button>`;
+  }
+  $("#calGrid").innerHTML = html;
+  $$("#calGrid .day:not(:disabled)").forEach(b => b.addEventListener("click", () => {
+    state.date = new Date(b.dataset.date); state.time = null;
+    renderCalendar(); renderTimes(); updateSummary();
+  }));
+}
+function occupied(date, hour){
+  const seed = date.getFullYear()*372 + (date.getMonth()+1)*31 + date.getDate();
+  return (seed * 7 + hour * 13) % 5 === 0;
+}
+function renderTimes(){
+  const area = $("#timesArea");
+  if (!state.date){ area.innerHTML = '<p class="empty-msg" style="margin-top:20px">Escolha um dia no calendário para ver os horários livres.</p>'; return; }
+  const sat = state.date.getDay() === 6;
+  const hours = [];
+  for (let h = 8; h <= (sat ? 15 : 17); h++) hours.push(h);
+  const now = new Date();
+  const anyFree = hours.some(h => !(sameDay(state.date, today) && h <= now.getHours()) && !occupied(state.date, h));
+  area.innerHTML = `<p class="times-title">Horários de ${state.date.toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"})}</p>
+    ${anyFree ? "" : '<p class="empty-msg" style="margin-bottom:14px">Os horários deste dia já fecharam. Escolha outro dia no calendário — amanhã costuma ter vaga de manhã.</p>'}
+    <div class="times">${hours.map(h => {
+      const past = sameDay(state.date, today) && h <= now.getHours();
+      const busy = occupied(state.date, h);
+      const label = String(h).padStart(2,"0") + ":00";
+      return `<button type="button" class="time ${state.time===label?"sel":""}" data-time="${label}" ${past||busy?"disabled":""}>${label}</button>`;
+    }).join("")}</div>
+    <p class="note">Horário de chegada do pet. O tempo de banho/tosa aparece no resumo; avisamos quando estiver pronto.</p>`;
+  $$("#timesArea .time:not(:disabled)").forEach(b => b.addEventListener("click", () => {
+    state.time = b.dataset.time; renderTimes(); updateSummary();
+  }));
+}
+$("#calPrev").addEventListener("click", () => { if (calOffset > 0){ calOffset--; renderCalendar(); } });
+$("#calNext").addEventListener("click", () => { if (calOffset < 2){ calOffset++; renderCalendar(); } });
+
+/* steps navigation + validation */
+function goStep(n){
+  state.step = n;
+  $$(".step").forEach(s => s.classList.toggle("active", +s.dataset.step === n));
+  $$(".step-dot").forEach(d => {
+    const k = +d.dataset.dot;
+    d.classList.toggle("on", k === n);
+    d.classList.toggle("done", k < n);
+  });
+  if (n === 5) renderFinal();
+  updateSummary();
+}
+$$("[data-back]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.back)));
+$("#toStep2").addEventListener("click", () => state.service && goStep(2));
+$("#toStep3").addEventListener("click", () => {
+  state.raca = $("#inputRaca").value.trim();
+  state.pelagem = $("#selectPelagem").value;
+  state.bairro = $("#inputBairro").value.trim();
+  const okRaca = state.raca.length >= 2;
+  const okBairro = state.taxi === "nao" || state.bairro.length >= 2;
+  $("#fieldRaca").classList.toggle("invalid", !okRaca);
+  $("#fieldBairro").classList.toggle("invalid", !okBairro);
+  if (okRaca && okBairro) goStep(3);
+});
+$("#toStep4").addEventListener("click", () => state.date && state.time && goStep(4));
+$("#toStep5").addEventListener("click", () => {
+  state.pet = $("#inputPet").value.trim();
+  state.tutor = $("#inputTutor").value.trim();
+  state.phone = $("#inputPhone").value.trim();
+  state.obs = $("#inputObs").value.trim();
+  const okPet = state.pet.length >= 2, okTutor = state.tutor.length >= 2;
+  const okPhone = state.phone.replace(/\D/g,"").length >= 10;
+  $("#fieldPet").classList.toggle("invalid", !okPet);
+  $("#fieldTutor").classList.toggle("invalid", !okTutor);
+  $("#fieldPhone").classList.toggle("invalid", !okPhone);
+  if (okPet && okTutor && okPhone) goStep(5);
+});
+$("#restartBtn").addEventListener("click", () => {
+  Object.assign(state, {service:null, especie:"Cachorro", raca:"", pelagem:"Curta", temperamento:"Tranquilo",
+    taxi:"nao", bairro:"", date:null, time:null, pet:"", tutor:"", phone:"", obs:""});
+  state.extras.clear();
+  ["inputRaca","inputBairro","inputPet","inputTutor","inputPhone","inputObs"].forEach(id => $("#"+id).value = "");
+  $("#selectPelagem").value = "Curta";
+  $("#fieldBairro").style.display = "none";
+  setEspecie("Cachorro");
+  $$("#tempChips .chip").forEach((c,i) => c.classList.toggle("sel", i === 0));
+  renderBookingServices(); renderBookingExtras(); renderBookingPortes(); renderTaxi(); renderCalendar(); renderTimes();
+  goStep(1);
+});
+
+/* totals, summary, final, whatsapp */
+function totals(){
+  let price = 0, dur = 0;
+  if (state.service){ const s = svcById(state.service); price += s.price[state.porte]; dur += s.dur[state.porte]; }
+  state.extras.forEach(id => { const e = extraById(id); price += e.price[state.porte]; dur += e.dur; });
+  price += taxiById(state.taxi).price;
+  return {price, dur};
+}
+function isComplete(){
+  return state.service && state.raca.length >= 2 && (state.taxi === "nao" || state.bairro.length >= 2)
+    && state.date && state.time && state.pet.length >= 2 && state.tutor.length >= 2
+    && state.phone.replace(/\D/g,"").length >= 10;
+}
+function bookingMessage(){
+  const s = svcById(state.service), t = totals();
+  const extras = [...state.extras].map(id => extraById(id).name).join(", ") || "nenhum";
+  const taxi = state.taxi === "nao" ? "não preciso (levo e busco)" : `${taxiById(state.taxi).name} — bairro ${state.bairro}`;
+  return [
+    "Olá! Quero agendar banho e tosa na Pata Serena 🐾",
+    "",
+    `Serviço: ${s.name} (${money(s.price[state.porte])})`,
+    `Adicionais: ${extras}`,
+    `Pet: ${state.pet} — ${state.especie}, ${state.raca}, porte ${PORTES[state.porte].label.toLowerCase()} (${PORTES[state.porte].kg}), pelagem ${state.pelagem.toLowerCase()}`,
+    `Comportamento: ${state.temperamento}`,
+    `Táxi pet: ${taxi}`,
+    `Data: ${state.date.toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"})} às ${state.time}`,
+    `Tempo estimado: ${durLabel(t.dur)}`,
+    `Total ilustrativo: ${money(t.price)}`,
+    `Tutor(a): ${state.tutor} — WhatsApp ${state.phone}`,
+    state.obs ? `Cuidado especial: ${state.obs}` : null,
+    "",
+    "Pode confirmar esse horário pra mim?"
+  ].filter(Boolean).join("\n");
+}
+function updateSummary(){
+  const s = state.service ? svcById(state.service) : null;
+  const t = totals();
+  $("#sumService").textContent = s ? s.name : "nenhum escolhido";
+  $("#sumExtras").textContent = state.extras.size ? [...state.extras].map(id => extraById(id).name).join(", ") : "—";
+  $("#sumPet").textContent = state.pet ? `${state.pet} (${state.especie.toLowerCase()})` : state.especie;
+  $("#sumPorte").textContent = `${PORTES[state.porte].label} (${PORTES[state.porte].kg})`;
+  $("#sumTaxi").textContent = state.taxi === "nao" ? "não precisa" : taxiById(state.taxi).name + (state.bairro ? ` · ${state.bairro}` : "");
+  $("#sumDate").textContent = state.date ? state.date.toLocaleDateString("pt-BR",{weekday:"short", day:"numeric", month:"short"}) : "—";
+  $("#sumTime").textContent = state.time || "—";
+  $("#sumDur").textContent = t.dur ? "cerca de " + durLabel(t.dur) : "—";
+  $("#sumTotal").textContent = money(t.price);
+  $("#toStep4").disabled = !(state.date && state.time);
+  const ok = isComplete();
+  const btn = $("#waConfirm");
+  btn.setAttribute("aria-disabled", String(!ok));
+  btn.href = ok ? waLink(bookingMessage()) : "#";
+  $("#waHint").textContent = ok
+    ? "Tudo pronto: toque para abrir o WhatsApp com a mensagem montada. Nenhum pagamento é feito por aqui."
+    : "Complete as etapas para liberar a confirmação. Nenhum pagamento é feito por aqui — você paga na loja ou no Pix.";
+}
+function renderFinal(){
+  const s = svcById(state.service), t = totals();
+  $("#finalBox").innerHTML = `<b>${state.pet} já tem dia e hora pra ficar cheiroso 🐾</b>
+    Confira o resumo ao lado e confirme pelo WhatsApp. Traga a carteira de vacinação e, se ele usa shampoo próprio, traz junto.
+    <ul>
+      <li>• ${s.name} — ${state.date.toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"})} às ${state.time}</li>
+      <li>• ${state.especie}, ${state.raca}, porte ${PORTES[state.porte].label.toLowerCase()}</li>
+      <li>• Táxi pet: ${state.taxi === "nao" ? "não precisa" : taxiById(state.taxi).name + " (" + state.bairro + ")"}</li>
+      <li>• Total ilustrativo: <b>${money(t.price)}</b> · tempo estimado de ${durLabel(t.dur)}</li>
+    </ul>`;
+}
+
+/* products + cart */
+function renderProducts(){
+  $("#productsGrid").innerHTML = PRODUCTS.map(p => `
+    <article class="prod">
+      <img src="${p.img}" alt="${p.alt}" loading="lazy">
+      <div class="prod-body">
+        <h3>${p.name}</h3><p>${p.desc}</p>
+        <div class="prod-foot"><span class="price">${money2(p.price)}</span>
+          <span class="qty">
+            <button type="button" data-dec="${p.id}" aria-label="Diminuir ${p.name}">−</button>
+            <b id="qty-${p.id}">${cart.get(p.id) || 0}</b>
+            <button type="button" data-inc="${p.id}" aria-label="Adicionar ${p.name}">+</button>
+          </span>
+        </div>
+      </div>
+    </article>`).join("");
+  $$("#productsGrid [data-inc]").forEach(b => b.addEventListener("click", () => changeQty(b.dataset.inc, 1)));
+  $$("#productsGrid [data-dec]").forEach(b => b.addEventListener("click", () => changeQty(b.dataset.dec, -1)));
+}
+function changeQty(id, delta){
+  const q = Math.max(0, (cart.get(id) || 0) + delta);
+  q ? cart.set(id, q) : cart.delete(id);
+  $("#qty-" + id).textContent = q;
+  updateCart();
+}
+function updateCart(){
+  const items = [...cart.entries()].map(([id,q]) => ({p:PRODUCTS.find(x => x.id === id), q}));
+  const subtotal = items.reduce((a,i) => a + i.p.price * i.q, 0);
+  const delivery = $("#deliverySelect").value === "entrega";
+  const fee = delivery && subtotal > 0 && subtotal < 150 ? 8 : 0;
+  const count = items.reduce((a,i) => a + i.q, 0);
+  $("#cartInfo").textContent = count
+    ? `${count} ${count === 1 ? "item" : "itens"} no pedido${delivery ? " · entrega no bairro" : " · retirada na loja"}`
+    : "Seu pedido está vazio — toque em + para adicionar.";
+  $("#cartTotal").textContent = money2(subtotal + fee);
+  $("#cartFee").textContent = !count ? "" : delivery
+    ? (fee ? "Entrega: R$ 8,00 (grátis acima de R$ 150)" : "Entrega grátis neste pedido 🎉")
+    : "Retirada na loja, sem taxa.";
+  const btn = $("#waOrder");
+  btn.setAttribute("aria-disabled", String(!count));
+  btn.href = count ? waLink([
+    "Olá! Quero fazer um pedido na Pata Serena 🐾", "",
+    ...items.map(i => `• ${i.q}x ${i.p.name} — ${money2(i.p.price * i.q)}`),
+    "",
+    delivery ? `Entrega no bairro${fee ? " (taxa de R$ 8,00)" : " (grátis)"}` : "Retirada na loja",
+    `Total ilustrativo: ${money2(subtotal + fee)}`,
+    "", "Pode confirmar a disponibilidade pra mim?"
+  ].join("\n")) : "#";
+}
+$("#deliverySelect").addEventListener("change", updateCart);
+
+/* gallery + lightbox */
+let lbIndex = 0;
+function renderGallery(){
+  $("#galleryGrid").innerHTML = GALLERY.map((g,i) =>
+    `<button type="button" data-lb="${i}" aria-label="Ampliar foto ${i+1}"><img src="${g.img}" alt="${g.alt}" loading="lazy"></button>`).join("");
+  $$("#galleryGrid [data-lb]").forEach(b => b.addEventListener("click", () => openLb(+b.dataset.lb)));
+}
+function openLb(i){
+  lbIndex = (i + GALLERY.length) % GALLERY.length;
+  $("#lbImg").src = GALLERY[lbIndex].img;
+  $("#lbImg").alt = GALLERY[lbIndex].alt;
+  $("#lightbox").classList.add("open");
+}
+$("#lbClose").addEventListener("click", () => $("#lightbox").classList.remove("open"));
+$("#lbPrev").addEventListener("click", () => openLb(lbIndex - 1));
+$("#lbNext").addEventListener("click", () => openLb(lbIndex + 1));
+$("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") e.currentTarget.classList.remove("open"); });
+addEventListener("keydown", e => {
+  if (!$("#lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") $("#lightbox").classList.remove("open");
+  if (e.key === "ArrowLeft") openLb(lbIndex - 1);
+  if (e.key === "ArrowRight") openLb(lbIndex + 1);
+});
+
+/* faq */
+function renderFaq(){
+  $("#faqList").innerHTML = FAQS.map(([q,a]) => `
+    <div class="faq-item"><button type="button" aria-expanded="false">${q}<span class="plus">+</span></button><div class="ans">${a}</div></div>`).join("");
+  $$("#faqList .faq-item > button").forEach(b => b.addEventListener("click", () => {
+    const item = b.parentElement, open = item.classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+    b.querySelector(".plus").textContent = open ? "−" : "+";
+  }));
+}
+
+/* whatsapp float/footer */
+const helloMsg = "Olá! Vim pelo site da Pata Serena e quero tirar uma dúvida sobre banho e tosa 🐾";
+$("#waFloat").href = waLink(helloMsg);
+$("#footWa").href = waLink(helloMsg);
+
+/* init */
+renderPorteBar(); renderServices(); renderPackages();
+renderBookingServices(); renderBookingExtras(); renderBookingPortes(); renderTaxi();
+renderCalendar(); renderTimes(); renderProducts(); updateCart(); renderGallery(); renderFaq();
+updateSummary();
+</script>
+</body>
+</html>

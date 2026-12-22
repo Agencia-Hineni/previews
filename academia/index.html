@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FORJA Academia — Planos, grade de aulas e aula experimental</title>
+<meta name="description" content="Conceito demonstrativo de site com planos, grade de aulas e agendamento de aula experimental para academia, criado pela Agência Hineni.">
+<style>
+:root{--bg:#f4f5f1;--surface:#ffffff;--ink:#12161a;--muted:#5c666e;--line:#e2e6df;--dark:#0d1114;--dark2:#161c20;--volt:#c8f04b;--volt2:#9fd41f;--ok:#1f7a4d;--radius:18px;--shadow:0 18px 45px rgba(10,20,10,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1240px,92%);margin:0 auto}
+h1,h2,h3{font-weight:850;letter-spacing:-.02em;text-transform:uppercase}
+.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:.72rem;font-weight:800;color:#6d8a12}
+section{padding:84px 0;scroll-margin-top:70px}
+.sec-head{max-width:760px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;margin:10px 0 12px}
+.sec-head p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--volt);color:#141a05;border:1px solid var(--volt);padding:14px 26px;border-radius:999px;font-weight:800;transition:.2s}
+.btn:hover{background:var(--volt2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:.25s}
+header.scrolled{background:rgba(13,17,20,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.logo{font-size:1.5rem;font-weight:900;letter-spacing:.14em;color:#fff;display:flex;align-items:center;gap:11px}
+.logo span{color:var(--volt)}
+.logo .logo-mark{width:38px;height:38px;background:var(--volt);color:#141a05;border-radius:10px;display:grid;place-items:center;font-size:1.15rem;font-weight:900}
+.menu{display:flex;gap:28px;align-items:center;color:#fff;font-weight:650;font-size:.95rem}
+.menu a:hover{color:var(--volt)}
+.nav-cta{padding:11px 22px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.burger i,.burger i::before,.burger i::after{content:"";display:block;width:26px;height:2px;background:#fff;position:absolute;left:9px;transition:.25s}
+.burger i{top:21px}.burger i::before{top:-8px;left:0}.burger i::after{top:8px;left:0}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;position:relative;padding:150px 0 70px;background:#0a0d0f}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 30%;opacity:.85}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,11,13,.9) 0%,rgba(8,11,13,.62) 55%,rgba(8,11,13,.2) 100%),linear-gradient(0deg,rgba(8,11,13,.85),transparent 48%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .eyebrow{color:var(--volt)}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.4rem);line-height:1.02;max-width:820px;margin:16px 0 18px}
+.hero h1 em{color:var(--volt);font-style:normal}
+.hero p.lead{max-width:580px;font-size:1.15rem;color:#e6eae2}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 38px}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);border-radius:999px;padding:9px 16px;font-size:.92rem}
+.pill b{color:var(--volt)}
+/* strip */
+.strip{background:var(--volt);color:#1a2206;padding:26px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;text-align:center}
+.strip .wrap>*{min-width:0}
+.strip b{display:block;font-size:1.45rem;font-weight:900;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:break-word}
+.strip span{font-size:.9rem;color:#3c4a12;font-weight:600}
+/* modalidades */
+.grid-mods{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.mod:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.mod img{height:200px;width:100%;object-fit:cover}
+.mod-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mod h3{font-size:1.25rem}
+.mod p{color:var(--muted);font-size:.95rem;flex:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:#eef3df;color:#4c6210;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:750}
+.mod-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.mod-foot small{color:var(--muted);font-weight:650}
+.mod-foot button{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 17px;font-weight:800}
+.mod-foot button:hover{background:var(--ink);color:var(--volt)}
+.note{margin-top:20px;color:var(--muted);font-size:.9rem}
+/* planos */
+#planos{background:var(--dark);color:#eef2ea}
+#planos .sec-head p{color:#a9b4ac}
+#planos .eyebrow{color:var(--volt)}
+.toggle{display:inline-flex;background:var(--dark2);border:1px solid #2b343a;border-radius:999px;padding:5px;margin-bottom:34px;flex-wrap:wrap}
+.toggle button{background:none;border:0;color:#c4cec6;border-radius:999px;padding:11px 22px;font-weight:800}
+.toggle button.active{background:var(--volt);color:#141a05}
+.toggle-note{color:#a9b4ac;font-size:.92rem;margin:-20px 0 30px}
+.grid-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:var(--dark2);border:1px solid #2b343a;border-radius:22px;padding:30px;display:flex;flex-direction:column;position:relative}
+.plan.featured{border-color:var(--volt);box-shadow:0 0 0 1px var(--volt)}
+.plan .badge{position:absolute;top:-14px;left:26px;background:var(--volt);color:#141a05;font-weight:900;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;padding:5px 14px}
+.plan h3{font-size:1.3rem}
+.plan .who{color:#a9b4ac;font-size:.94rem;margin:6px 0 20px}
+.plan .price{font-size:2.7rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+.plan .price small{font-size:1rem;font-weight:650;color:#a9b4ac;letter-spacing:0}
+.plan .cond{color:var(--volt);font-weight:700;font-size:.9rem;margin:8px 0 20px;min-height:1.4em}
+.plan ul{list-style:none;display:grid;gap:10px;margin-bottom:26px;flex:1}
+.plan li{padding-left:26px;position:relative;color:#d8dfd6;font-size:.96rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--volt);font-weight:900}
+.plan li.off{color:#78837b}.plan li.off::before{content:"—";color:#78837b}
+.plan .btn{justify-content:center;width:100%}
+.plan .alt{display:block;text-align:center;margin-top:13px;color:#c4cec6;font-weight:700;text-decoration:underline;text-underline-offset:4px;font-size:.93rem}
+.plan .alt:hover{color:var(--volt)}
+.compare-wrap{overflow-x:auto;margin-top:42px;border:1px solid #2b343a;border-radius:18px}
+table.compare{width:100%;border-collapse:collapse;min-width:640px;background:var(--dark2)}
+table.compare th,table.compare td{padding:15px 20px;text-align:left;border-bottom:1px solid #2b343a;font-size:.96rem}
+table.compare th{text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+table.compare td:not(:first-child),table.compare th:not(:first-child){text-align:center}
+table.compare .yes{color:var(--volt);font-weight:900}
+table.compare .no{color:#78837b}
+table.compare tr:last-child td{border-bottom:0}
+/* grade */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.filters .flabel{font-weight:850;text-transform:uppercase;font-size:.8rem;letter-spacing:.1em;color:var(--muted);margin-right:4px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-weight:700;color:var(--muted)}
+.chip.active{background:var(--dark);color:var(--volt);border-color:var(--dark)}
+.grade{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.grade-row{display:grid;grid-template-columns:130px 90px 1fr 1fr auto;gap:14px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.grade-row:last-child{border-bottom:0}
+.grade-row .gday{font-weight:900;text-transform:uppercase;font-size:.86rem;letter-spacing:.05em}
+.grade-row .gtime{font-weight:850;font-size:1.05rem}
+.grade-row .gmod{font-weight:750}
+.grade-row .gprof{color:var(--muted);font-size:.93rem}
+.grade-row button{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:800;white-space:nowrap}
+.grade-row button:hover{background:var(--ink);color:var(--volt)}
+.grade-empty{padding:28px 22px;color:var(--muted)}
+.free-row{background:#eef3df}
+/* professores / estrutura */
+#equipe{background:#e9ede3}
+.grid-pros{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center;padding-bottom:22px}
+.pro img{height:270px;width:100%;object-fit:cover;object-position:top}
+.pro h3{font-size:1.15rem;margin-top:18px}
+.pro p{color:#6d8a12;font-weight:750;font-size:.92rem}
+.pro small{color:var(--muted);display:block;padding:6px 18px 14px}
+.pro button{background:none;border:0;font-weight:850;text-decoration:underline;text-underline-offset:4px}
+.structure{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:44px;align-items:stretch}
+.structure img.main{border-radius:22px;height:100%;min-height:340px;width:100%;object-fit:cover}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:32px}
+.info-card h3{font-size:1.35rem;margin-bottom:16px}
+.info-card ul{list-style:none;display:grid;gap:11px}
+.info-card li{padding-left:26px;position:relative;color:#39424a}
+.info-card li::before{content:"✓";position:absolute;left:0;color:#6d8a12;font-weight:900}
+/* experimental */
+#experimental{background:var(--dark);color:#eef2ea}
+#experimental .sec-head p{color:#a9b4ac}
+#experimental .eyebrow{color:var(--volt)}
+.booking{display:grid;grid-template-columns:1.65fr 1fr;gap:28px;align-items:start}
+.panel{background:#fff;color:var(--ink);border-radius:22px;padding:30px}
+.steps-bar{display:flex;gap:6px;margin-bottom:26px;flex-wrap:wrap}
+.step-dot{flex:1;min-width:86px;text-align:center;font-size:.8rem;font-weight:800;color:var(--muted);padding-top:12px;position:relative}
+.step-dot::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:99px;background:var(--line)}
+.step-dot.on{color:#6d8a12}.step-dot.on::before{background:var(--volt2)}
+.step-dot.done{color:var(--ok)}.step-dot.done::before{background:var(--ok)}
+.step{display:none}.step.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.step h3{font-size:1.45rem;margin-bottom:6px}
+.step .hint{color:var(--muted);margin-bottom:20px;font-size:.95rem}
+.pick-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;width:100%}
+.pick:hover{border-color:var(--volt2)}
+.pick.sel{border-color:var(--volt2);background:#f4f9e2;box-shadow:0 0 0 1px var(--volt2)}
+.pick img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}
+.pick b{display:block}
+.pick small{color:var(--muted)}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:8px}
+.date-chip{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:10px 2px;text-align:center}
+.date-chip small{display:block;text-transform:uppercase;font-size:.7rem;font-weight:850;color:var(--muted);letter-spacing:.06em}
+.date-chip b{font-size:1.15rem}
+.date-chip:hover:not(:disabled){border-color:var(--volt2)}
+.date-chip.sel{background:var(--dark);color:var(--volt);border-color:var(--dark)}
+.date-chip.sel small{color:#c4cec6}
+.date-chip:disabled{opacity:.35;cursor:not-allowed}
+.times-title{font-weight:850;margin:22px 0 12px}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.time{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 4px;font-weight:800}
+.time small{display:block;font-weight:650;color:var(--muted);font-size:.74rem}
+.time:hover:not(:disabled){border-color:var(--volt2)}
+.time.sel{background:var(--dark);color:var(--volt);border-color:var(--dark)}
+.time.sel small{color:#c4cec6}
+.time:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.empty-msg{color:var(--muted);background:#f4f5f1;border:1px dashed var(--line);border-radius:12px;padding:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;margin-bottom:7px;font-size:.95rem}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;background:#fff}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--volt2);border-color:var(--volt2)}
+.field .err{display:none;color:#b3261e;font-size:.86rem;margin-top:6px;font-weight:650}
+.field.invalid input{border-color:#b3261e}.field.invalid .err{display:block}
+.step-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn-back{background:none;border:1px solid var(--line);border-radius:999px;padding:13px 24px;font-weight:800;color:var(--muted)}
+.summary{background:var(--dark2);border:1px solid #2b343a;border-radius:22px;padding:28px;position:sticky;top:96px}
+.summary h3{font-size:1.25rem;margin-bottom:18px;color:#fff}
+.sum-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #2b343a;font-size:.96rem}
+.sum-row span{color:#a9b4ac}.sum-row b{text-align:right;color:#fff;font-weight:650}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px}
+.sum-total span{color:#a9b4ac}.sum-total b{font-size:1.7rem;color:var(--volt);font-weight:900;text-transform:uppercase}
+.summary .btn{width:100%;justify-content:center;margin-top:18px;background:#22a35a;border-color:#22a35a;color:#fff}
+.summary .btn:hover{background:#1b8549}
+.summary small{display:block;color:#8b968e;margin-top:12px;font-size:.82rem;text-align:center}
+.final-box{background:#f0f7e0;border:1px solid #cfe3a0;border-radius:14px;padding:18px;margin-bottom:18px;color:#2c3d08}
+.final-box b{display:block;margin-bottom:6px}
+/* galeria */
+.grid-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-gallery button{border:0;padding:0;border-radius:16px;overflow:hidden;background:none}
+.grid-gallery img{height:260px;width:100%;object-fit:cover;transition:.35s}
+.grid-gallery button:hover img{transform:scale(1.05)}
+/* visite */
+.visit{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:stretch}
+.visit img.main{border-radius:22px;height:100%;min-height:360px;width:100%;object-fit:cover}
+.hours{width:100%;border-collapse:collapse;margin:8px 0 20px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:800}
+/* faq */
+.faq{max-width:820px}
+.faq-item{border:1px solid var(--line);background:var(--surface);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.faq-item button{width:100%;background:none;border:0;text-align:left;padding:19px 22px;font-weight:850;display:flex;justify-content:space-between;gap:16px}
+.faq-item .ans{display:none;padding:0 22px 20px;color:var(--muted)}
+.faq-item.open .ans{display:block}
+.faq-item .plus{color:#6d8a12;font-size:1.25rem;line-height:1}
+/* footer */
+footer.site{background:var(--dark);color:#a9b4ac;padding:56px 0 110px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:36px}
+footer.site h4{color:#fff;font-size:1.1rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em}
+footer.site a{display:block;padding:4px 0}footer.site a:hover{color:var(--volt)}
+.demo-note{border-top:1px solid #2b343a;padding-top:22px;font-size:.88rem;text-align:center}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;background:#22a35a;color:#fff;border-radius:999px;padding:15px 22px;font-weight:850;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;gap:9px;align-items:center}
+.wa-float:hover{background:#1b8549}
+.lightbox{position:fixed;inset:0;background:rgba(8,11,13,.94);z-index:100;display:none;place-items:center;padding:24px}
+.lightbox.open{display:grid}
+.lightbox img{max-height:84vh;max-width:min(1000px,94vw);border-radius:16px;object-fit:contain}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);width:50px;height:50px;border-radius:50%;font-size:1.35rem}
+.lb-close{top:20px;right:20px}.lb-prev{left:18px;top:50%}.lb-next{right:18px;top:50%}
+.reveal{opacity:0;transform:translateY(22px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){
+ .grid-mods,.grid-plans{grid-template-columns:repeat(2,1fr)}
+ .grid-pros,.grid-gallery{grid-template-columns:repeat(2,1fr)}
+ .booking,.visit,.structure{grid-template-columns:1fr}.summary{position:static}
+ .strip .wrap{grid-template-columns:repeat(2,1fr)}
+ .grade-row{grid-template-columns:96px 76px 1fr auto}
+ .grade-row .gprof{display:none}
+}
+@media(max-width:760px){
+ body{font-size:16px}section{padding:60px 0}
+ .menu{display:none;position:absolute;top:100%;left:4%;right:4%;background:var(--dark2);flex-direction:column;align-items:stretch;padding:18px;border-radius:16px;box-shadow:var(--shadow);gap:6px}
+ .menu.open{display:flex}.menu a{padding:11px 8px}.menu .btn{justify-content:center;margin-top:8px}
+ .burger{display:block}
+ .hero{padding-top:125px}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{justify-content:center;text-align:center}
+ .grid-mods,.grid-plans{grid-template-columns:1fr}
+ .pick-list{grid-template-columns:1fr}
+ .dates{grid-template-columns:repeat(7,1fr);gap:5px}
+ .date-chip b{font-size:1rem}
+ .times{grid-template-columns:repeat(3,1fr)}
+ .panel{padding:22px 18px}
+ footer.site .cols{grid-template-columns:1fr}
+ .wa-float{right:14px;bottom:14px;padding:14px 18px}
+ .step-dot{font-size:.7rem;min-width:58px}
+ .grade-row{grid-template-columns:74px 62px 1fr auto;padding:14px 14px;gap:9px}
+ .grade-row .gday{font-size:.74rem}
+ .grade-row button{padding:7px 11px;font-size:.85rem}
+}
+@media(max-width:480px){.grid-pros,.grid-gallery{grid-template-columns:1fr 1fr;gap:12px}.pro img{height:180px}.grid-gallery img{height:170px}.strip .wrap{gap:16px}.strip b{font-size:1.08rem}.times{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="FORJA Academia — início"><span class="logo-mark">F</span>FORJA<span>.</span></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i></button>
+    <nav class="menu" id="menu">
+      <a href="#modalidades">Modalidades</a>
+      <a href="#planos">Planos</a>
+      <a href="#grade">Grade de aulas</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#visite">Horários</a>
+      <a class="btn nav-cta" href="#experimental">Aula experimental grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- HERO -->
+<div class="hero">
+  <img class="hero-bg" src="assets/hero.jpg" alt="Aluno levantando barra em academia escura">
+  <div class="wrap">
+    <p class="eyebrow">Academia · musculação e aulas coletivas</p>
+    <h1>Comece janeiro <em>treinando</em>, não prometendo.</h1>
+    <p class="lead">Primeira aula grátis, planos com preço na frente e grade de aulas sem foto borrada no story. Escolha a modalidade, o dia e o horário — a confirmação vai direto pro seu WhatsApp.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#experimental">Agendar aula experimental →</a>
+      <a class="btn ghost" href="#planos">Ver planos e preços</a>
+    </div>
+    <div class="hero-meta">
+      <span class="pill"><b>1ª aula grátis</b> · sem compromisso*</span>
+      <span class="pill">Seg a sex · <b>5h30 às 22h30</b></span>
+      <span class="pill"><b>Sem fidelidade</b> no plano mensal*</span>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><div class="wrap">
+  <div><b>6 modalidades</b><span>musculação, funcional, bike, dança, pilates e boxe</span></div>
+  <div><b>Professor na sala</b><span>treino orientado, não só aparelho liberado</span></div>
+  <div><b>Preço aberto</b><span>plano e fidelidade explicados antes de fechar</span></div>
+  <div><b>Experimental online</b><span>dia e horário da grade, em menos de 1 minuto</span></div>
+</div></div>
+
+<!-- MODALIDADES -->
+<section id="modalidades"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Modalidades</p>
+    <h2>Um treino pra cada objetivo — e pra cada agenda</h2>
+    <p>Todas as aulas coletivas estão inclusas nos planos Completo e Total. Toque em uma modalidade para já agendar a experimental nela.</p>
+  </div>
+  <div class="grid-mods" id="modsGrid"></div>
+  <p class="note">* Modalidades, horários e condições ilustrativos desta demonstração.</p>
+</div></section>
+
+<!-- PLANOS -->
+<section id="planos"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Planos</p>
+    <h2>Preço na frente, sem precisar chamar no WhatsApp</h2>
+    <p>Compare o que entra em cada plano e escolha: mensal sem fidelidade para testar, ou anual com desconto para quem já decidiu. Valores ilustrativos.</p>
+  </div>
+  <div class="toggle" role="tablist" aria-label="Período do plano">
+    <button type="button" id="tgMensal" class="active">Mensal · sem fidelidade</button>
+    <button type="button" id="tgAnual">Anual · 12 meses</button>
+  </div>
+  <p class="toggle-note" id="toggleNote">Mensal: cancele quando quiser, sem multa. Taxa de matrícula ilustrativa de R$ 49, uma única vez.</p>
+  <div class="grid-plans" id="plansGrid"></div>
+  <div class="compare-wrap reveal">
+    <table class="compare" id="compareTable" aria-label="Comparativo de benefícios dos planos"></table>
+  </div>
+  <p class="note" style="color:#8b968e">Campanha de janeiro ilustrativa: taxa de matrícula zerada nos planos Completo e Total. Congelamento e cancelamento explicados no FAQ abaixo — sem letra miúda escondida.</p>
+</div></section>
+
+<!-- GRADE -->
+<section id="grade"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Grade de aulas</p>
+    <h2>Que dia tem a aula que você quer?</h2>
+    <p>Filtre por dia ou modalidade e já reserve a experimental no horário certo da grade.</p>
+  </div>
+  <div class="filters" id="dayFilters"><span class="flabel">Dia</span></div>
+  <div class="filters" id="modFilters"><span class="flabel">Modalidade</span></div>
+  <div class="grade" id="gradeList"></div>
+  <p class="note">Musculação livre todos os dias de funcionamento, com professor na sala. Aulas coletivas com vagas limitadas por turma.</p>
+</div></section>
+
+<!-- EQUIPE + ESTRUTURA -->
+<section id="equipe"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Equipe e estrutura</p>
+    <h2>Quem vai te acompanhar no treino</h2>
+    <p>Professores fictícios desta demonstração. No site real, entram as fotos e especialidades da sua equipe.</p>
+  </div>
+  <div class="grid-pros" id="prosGrid"></div>
+  <div class="structure">
+    <img class="main reveal" src="assets/estrutura.jpg" alt="Área de cardio e musculação da academia">
+    <div class="info-card reveal">
+      <h3>Estrutura da casa*</h3>
+      <ul>
+        <li>Área de musculação e peso livre completa</li>
+        <li>Sala de aulas coletivas climatizada</li>
+        <li>Espaço funcional com cordas, boxes e kettlebells</li>
+        <li>Cardio com esteiras, bikes e elípticos</li>
+        <li>Vestiários com chuveiro e armários rotativos</li>
+        <li>Avaliação física inicial inclusa nos planos Completo e Total</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- EXPERIMENTAL -->
+<section id="experimental"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Aula experimental gratuita</p>
+    <h2>Conheça treinando, não só olhando</h2>
+    <p>Modalidade, dia e horário da grade real, nome e WhatsApp — no fim, o resumo vai prontinho para a recepção confirmar. Sem cartão, sem compromisso.</p>
+  </div>
+  <div class="booking">
+    <div class="panel">
+      <div class="steps-bar">
+        <div class="step-dot on" data-dot="1">1 · Modalidade</div>
+        <div class="step-dot" data-dot="2">2 · Dia e hora</div>
+        <div class="step-dot" data-dot="3">3 · Seus dados</div>
+        <div class="step-dot" data-dot="4">4 · Confirmar</div>
+      </div>
+
+      <div class="step active" data-step="1">
+        <h3>O que você quer experimentar?</h3>
+        <p class="hint">Vale uma experimental gratuita por pessoa. Na dúvida, musculação com professor é o melhor começo.</p>
+        <div class="pick-list" id="bookingMods"></div>
+        <div class="step-actions"><span></span><button type="button" class="btn dark" id="toStep2" disabled>Ver dias e horários →</button></div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h3>Escolha o dia e o horário</h3>
+        <p class="hint" id="step2Hint">Horários da grade nos próximos 14 dias. Domingo a experimental não acontece.</p>
+        <div class="dates" id="datesGrid"></div>
+        <div id="timesArea"></div>
+        <div class="step-actions"><button type="button" class="btn-back" data-back="1">← Voltar</button><button type="button" class="btn dark" id="toStep3" disabled>Continuar →</button></div>
+      </div>
+
+      <div class="step" data-step="3">
+        <h3>Seus dados para a confirmação</h3>
+        <p class="hint">Só nome e WhatsApp — sem cadastro, sem senha, sem cartão.</p>
+        <div class="field" id="fieldName">
+          <label for="inputName">Nome</label>
+          <input id="inputName" type="text" autocomplete="name" placeholder="Ex.: Maria Silva">
+          <p class="err">Conta pra gente seu nome (mínimo 2 letras).</p>
+        </div>
+        <div class="field" id="fieldPhone">
+          <label for="inputPhone">WhatsApp (com DDD)</label>
+          <input id="inputPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(51) 99999-9999">
+          <p class="err">Confira o número: precisa do DDD + 8 ou 9 dígitos.</p>
+        </div>
+        <div class="field">
+          <label for="inputGoal">Seu objetivo principal</label>
+          <select id="inputGoal">
+            <option value="">Prefiro conversar na aula</option>
+            <option>Emagrecer</option>
+            <option>Ganhar massa muscular</option>
+            <option>Condicionamento e saúde</option>
+            <option>Voltar a treinar depois de um tempo parado(a)</option>
+            <option>Performance esportiva</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inputObs">Algo que o professor deva saber? (opcional)</label>
+          <textarea id="inputObs" rows="3" placeholder="Ex.: tenho dor no joelho, nunca treinei, quero treinar de manhã"></textarea>
+        </div>
+        <div class="step-actions"><button type="button" class="btn-back" data-back="2">← Voltar</button><button type="button" class="btn dark" id="toStep4">Revisar agendamento →</button></div>
+      </div>
+
+      <div class="step" data-step="4">
+        <h3>Confira e confirme</h3>
+        <p class="hint">Está tudo certo? Toque no botão verde ao lado do resumo para enviar ao WhatsApp da academia.</p>
+        <div class="final-box" id="finalBox"></div>
+        <div class="step-actions">
+          <button type="button" class="btn-back" data-back="3">← Voltar e ajustar</button>
+          <button type="button" class="btn-back" id="restartBtn">Começar de novo</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="summary" aria-live="polite">
+      <h3>Sua aula experimental</h3>
+      <div class="sum-row"><span>Modalidade</span><b id="sumMod">nenhuma escolhida</b></div>
+      <div class="sum-row"><span>Professor(a)</span><b id="sumProf">—</b></div>
+      <div class="sum-row"><span>Data</span><b id="sumDate">—</b></div>
+      <div class="sum-row"><span>Horário</span><b id="sumTime">—</b></div>
+      <div class="sum-row"><span>Duração</span><b id="sumDur">—</b></div>
+      <div class="sum-total"><span>Valor</span><b>Grátis</b></div>
+      <a class="btn" id="waConfirm" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar pelo WhatsApp</a>
+      <small id="waHint">Complete as etapas para liberar a confirmação. Nenhum pagamento é feito por aqui.</small>
+    </aside>
+  </div>
+</div></section>
+
+<!-- GALERIA -->
+<section id="galeria"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Galeria</p>
+    <h2>Por dentro da FORJA</h2>
+    <p>Fotos livres ilustrativas. Toque para ampliar.</p>
+  </div>
+  <div class="grid-gallery" id="galleryGrid"></div>
+</div></section>
+
+<!-- VISITE -->
+<section id="visite" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Visite</p>
+    <h2>Onde e quando</h2>
+    <p>Endereço e horários fictícios desta demonstração.</p>
+  </div>
+  <div class="visit">
+    <img class="main reveal" src="assets/visite.jpg" alt="Área de peso livre da academia">
+    <div class="info-card reveal">
+      <h3>FORJA Academia</h3>
+      <p>Av. do Esporte, 456 — Centro<br>Cidade/RS · CEP 00000-000</p>
+      <table class="hours">
+        <tr><td>Segunda a sexta</td><td>5h30 às 22h30</td></tr>
+        <tr><td>Sábado</td><td>8h às 14h</td></tr>
+        <tr><td>Domingo e feriados</td><td>9h às 12h</td></tr>
+        <tr><td>Aula experimental</td><td>seg a sáb, pela grade</td></tr>
+      </table>
+      <p style="color:var(--muted);margin-bottom:20px">Primeira vez? Chegue 10 minutos antes da experimental com roupa de treino, tênis e uma garrafa de água. O resto a gente resolve aqui.</p>
+      <a class="btn dark" href="#experimental">Agendar minha experimental</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><p class="eyebrow">Dúvidas frequentes</p><h2>Antes de matricular</h2></div>
+  <div class="faq" id="faq">
+    <div class="faq-item"><button type="button">A aula experimental é grátis mesmo? Preciso levar cartão?<span class="plus">+</span></button><div class="ans">É grátis e sem compromisso — uma por pessoa. Você agenda por aqui, a recepção confirma no WhatsApp e você só aparece com roupa de treino. Nenhum cartão é pedido.</div></div>
+    <div class="faq-item"><button type="button">Qual a diferença entre mensal e anual?<span class="plus">+</span></button><div class="ans">O mensal não tem fidelidade: você cancela quando quiser, sem multa. O anual tem fidelidade de 12 meses e, em troca, a mensalidade sai mais barata. Os benefícios de cada plano são os mesmos nos dois períodos.</div></div>
+    <div class="faq-item"><button type="button">E se eu precisar pausar por viagem ou lesão?<span class="plus">+</span></button><div class="ans">Planos com fidelidade podem ser congelados: 15 dias no semestral e 30 dias no anual, sem perder o tempo pago. É só avisar a recepção pelo WhatsApp.</div></div>
+    <div class="faq-item"><button type="button">Nunca treinei. Por onde começo?<span class="plus">+</span></button><div class="ans">Pela experimental de musculação com professor: ele monta seu primeiro treino, corrige a execução e indica a melhor modalidade para o seu objetivo. A avaliação física inicial está inclusa nos planos Completo e Total.</div></div>
+    <div class="faq-item"><button type="button">Posso levar um amigo para conhecer?<span class="plus">+</span></button><div class="ans">No plano Total, você pode trazer um convidado uma vez por mês. Nos demais planos, seu amigo pode agendar a própria aula experimental gratuita por aqui.</div></div>
+    <div class="faq-item"><button type="button">Como cancelo se não me adaptar?<span class="plus">+</span></button><div class="ans">No mensal, é só avisar a recepção — sem multa e sem burocracia. No anual, o cancelamento antecipado segue a condição combinada na matrícula, explicada antes de você assinar.</div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h4>FORJA Academia</h4>
+      <p>Musculação e aulas coletivas com professor na sala, preço aberto e primeira aula grátis.</p>
+    </div>
+    <div>
+      <h4>Navegue</h4>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#planos">Planos e preços</a>
+      <a href="#grade">Grade de aulas</a>
+      <a href="#experimental">Aula experimental</a>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp da academia</a>
+      <a href="#visite">Endereço e horários</a>
+      <a href="#equipe">Equipe e estrutura</a>
+    </div>
+  </div>
+  <p class="demo-note">Conceito demonstrativo criado pela Agência Hineni — nome, fotos e valores ilustrativos.</p>
+</div></footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+  WhatsApp
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada">
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Fechar">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+  <img id="lbImg" src="" alt="Foto da galeria ampliada">
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Próxima foto">›</button>
+</div>
+
+<script>
+"use strict";
+const WA_NUMBER = "5551999999999";
+const waLink = msg => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+const money = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const $ = id => document.getElementById(id);
+
+const MODS = [
+ {id:"musculacao", name:"Musculação orientada", desc:"Treino de força com ficha montada pelo professor e correção de execução na sala — o melhor começo para quem está voltando ou começando do zero.", dur:60, level:"Todos os níveis", img:"assets/mod-musculacao.jpg"},
+ {id:"funcional", name:"Funcional", desc:"Circuito com cordas, boxes e peso do corpo para condicionamento e gasto calórico em turma reduzida.", dur:45, level:"Moderado a alto", img:"assets/mod-funcional.jpg"},
+ {id:"bike", name:"Bike indoor", desc:"Pedal ritmado com música e variação de carga. Suor garantido, impacto nas articulações, não.", dur:45, level:"Moderado a alto", img:"assets/mod-bike.jpg"},
+ {id:"danca", name:"Dança e ritmos", desc:"Coreografias simples e muita energia para quem treina melhor se divertindo.", dur:50, level:"Todos os níveis", img:"assets/mod-danca.jpg"},
+ {id:"pilates", name:"Pilates solo", desc:"Força do centro do corpo, postura e mobilidade com atenção individual em cada movimento.", dur:50, level:"Leve a moderado", img:"assets/mod-pilates.jpg"},
+ {id:"boxe", name:"Boxe", desc:"Técnica, saco de pancada e condicionamento de lutador — sem precisar lutar com ninguém.", dur:60, level:"Moderado a alto", img:"assets/mod-boxe.jpg"}
+];
+const PROS = [
+ {id:"diego", name:"Diego Ramos", role:"Musculação e força", bio:"Monta sua ficha e acompanha a evolução carga a carga.", img:"assets/prof-1.jpg", mod:"musculacao"},
+ {id:"larissa", name:"Larissa Mendes", role:"Funcional e bike", bio:"Turma reduzida, energia alta e correção em cada estação.", img:"assets/prof-2.jpg", mod:"funcional"},
+ {id:"beatriz", name:"Beatriz Lima", role:"Pilates e dança", bio:"Postura, mobilidade e ritmo — do alongamento à coreografia.", img:"assets/prof-3.jpg", mod:"pilates"},
+ {id:"andre", name:"André Santos", role:"Boxe e condicionamento", bio:"Técnica de luta adaptada para quem quer condicionamento.", img:"assets/prof-4.jpg", mod:"boxe"}
+];
+/* grade semanal: day 1=seg ... 6=sáb */
+const SCHEDULE = [
+ {mod:"funcional", days:[1,3,5], time:"06:30", prof:"Larissa Mendes"},
+ {mod:"pilates",   days:[1,3,5], time:"07:30", prof:"Beatriz Lima"},
+ {mod:"boxe",      days:[2,4],   time:"06:30", prof:"André Santos"},
+ {mod:"bike",      days:[2,4],   time:"07:00", prof:"Larissa Mendes"},
+ {mod:"pilates",   days:[2,4],   time:"08:00", prof:"Beatriz Lima"},
+ {mod:"funcional", days:[2,4],   time:"12:15", prof:"Larissa Mendes"},
+ {mod:"pilates",   days:[2,4],   time:"17:30", prof:"Beatriz Lima"},
+ {mod:"funcional", days:[1,3,5], time:"18:30", prof:"Larissa Mendes"},
+ {mod:"danca",     days:[5],     time:"18:00", prof:"Beatriz Lima"},
+ {mod:"bike",      days:[2,4],   time:"19:00", prof:"Larissa Mendes"},
+ {mod:"danca",     days:[1,3],   time:"19:30", prof:"Beatriz Lima"},
+ {mod:"boxe",      days:[1,3,5], time:"20:00", prof:"André Santos"},
+ {mod:"bike",      days:[6],     time:"09:00", prof:"Larissa Mendes"},
+ {mod:"danca",     days:[6],     time:"10:00", prof:"Beatriz Lima"},
+ {mod:"funcional", days:[6],     time:"11:00", prof:"Larissa Mendes"}
+];
+const MUSC_SLOTS = {weekday:["06:00","07:00","12:00","17:00","18:00","19:00","20:00"], saturday:["08:00","09:00","10:00","11:00"]};
+const DAY_NAMES = {1:"Segunda",2:"Terça",3:"Quarta",4:"Quinta",5:"Sexta",6:"Sábado"};
+const modById = id => MODS.find(m => m.id === id);
+const GALLERY = ["assets/gal-1.jpg","assets/gal-2.jpg","assets/gal-3.jpg","assets/gal-4.jpg","assets/gal-5.jpg","assets/gal-6.jpg","assets/gal-7.jpg","assets/estrutura.jpg"];
+
+/* ---------- header / menu ---------- */
+const header = $("header");
+addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 40), {passive:true});
+const burger = $("burger"), menu = $("menu");
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+
+const genericMsg = "Olá! Vim pelo site da FORJA Academia e quero saber mais sobre planos e a aula experimental.";
+$("waFloat").href = waLink(genericMsg);
+$("footWa").href = waLink(genericMsg);
+
+/* ---------- modalidades ---------- */
+$("modsGrid").innerHTML = MODS.map(m => `
+  <article class="mod reveal">
+    <img src="${m.img}" alt="${m.name}" loading="lazy">
+    <div class="mod-body">
+      <h3>${m.name}</h3><p>${m.desc}</p>
+      <div class="tags"><span class="tag">◷ ${m.dur} min</span><span class="tag">${m.level}</span></div>
+      <div class="mod-foot"><small>1ª aula grátis*</small>
+        <button type="button" data-book-mod="${m.id}">Experimentar</button></div>
+    </div>
+  </article>`).join("");
+
+/* ---------- professores ---------- */
+$("prosGrid").innerHTML = PROS.map(p => `
+  <article class="pro reveal">
+    <img src="${p.img}" alt="Foto ilustrativa de ${p.name}" loading="lazy">
+    <h3>${p.name}</h3><p>${p.role}</p><small>${p.bio}</small>
+    <button type="button" data-book-mod="${p.mod}">Experimental com ${p.name.split(" ")[0]}</button>
+  </article>`).join("");
+
+/* ---------- planos ---------- */
+const PLANS = [
+ {id:"essencial", name:"Essencial", who:"Para quem treina musculação no seu horário.", mensal:119, anual:99,
+  feats:["Musculação e peso livre","Área de cardio","Professor na sala","Vestiários e armários"]},
+ {id:"completo", name:"Completo", who:"O queridinho de janeiro: tudo que a maioria precisa.", mensal:149, anual:129, featured:true,
+  feats:["Tudo do Essencial","Todas as aulas coletivas","Avaliação física inicial","Ficha de treino atualizada","Congelamento no plano anual"]},
+ {id:"total", name:"Total", who:"Para quem quer acompanhamento de perto.", mensal:189, anual:159,
+  feats:["Tudo do Completo","Reavaliação a cada 3 meses","1 convidado por mês","Prioridade na grade de aulas","Congelamento estendido"]}
+];
+const COMPARE = [
+ ["Musculação, peso livre e cardio", true, true, true],
+ ["Professor na sala", true, true, true],
+ ["Aulas coletivas (funcional, bike, dança, pilates, boxe)", false, true, true],
+ ["Avaliação física inicial", false, true, true],
+ ["Ficha de treino atualizada pelo professor", false, true, true],
+ ["Reavaliação periódica", false, false, true],
+ ["Convidado 1x por mês", false, false, true],
+ ["Prioridade para reservar aula coletiva", false, false, true]
+];
+let period = "mensal";
+function renderPlans(){
+  $("plansGrid").innerHTML = PLANS.map(p => {
+    const price = period === "mensal" ? p.mensal : p.anual;
+    const cond = period === "mensal" ? "sem fidelidade · cancele quando quiser" : "fidelidade de 12 meses · 12x no cartão";
+    const msg = "Olá! Vim pelo site da FORJA Academia e tenho interesse no plano " + p.name +
+      " (" + (period === "mensal" ? "mensal, sem fidelidade" : "anual, 12 meses") + ") de " + money(price) +
+      "/mês (valor ilustrativo do site). Podem me passar os próximos passos para matricular?";
+    return `<article class="plan ${p.featured ? "featured" : ""}">
+      ${p.featured ? '<span class="badge">Mais escolhido</span>' : ""}
+      <h3>${p.name}</h3><p class="who">${p.who}</p>
+      <div class="price">${money(price)}<small>/mês*</small></div>
+      <p class="cond">${cond}</p>
+      <ul>${p.feats.map(f => `<li>${f}</li>`).join("")}</ul>
+      <a class="btn ${p.featured ? "" : "ghost"}" href="${waLink(msg)}" target="_blank" rel="noopener">Quero o plano ${p.name}</a>
+      <a class="alt" href="#experimental">Antes, quero a aula experimental grátis</a>
+    </article>`;
+  }).join("");
+  $("tgMensal").classList.toggle("active", period === "mensal");
+  $("tgAnual").classList.toggle("active", period === "anual");
+  $("toggleNote").textContent = period === "mensal"
+    ? "Mensal: cancele quando quiser, sem multa. Taxa de matrícula ilustrativa de R$ 49, uma única vez."
+    : "Anual: fidelidade de 12 meses em troca da mensalidade menor, com congelamento incluso nos planos Completo e Total.";
+}
+$("tgMensal").addEventListener("click", () => { period = "mensal"; renderPlans(); });
+$("tgAnual").addEventListener("click", () => { period = "anual"; renderPlans(); });
+renderPlans();
+$("compareTable").innerHTML =
+  "<tr><th>Benefício</th>" + PLANS.map(p => `<th>${p.name}</th>`).join("") + "</tr>" +
+  COMPARE.map(r => "<tr><td>" + r[0] + "</td>" + r.slice(1).map(v =>
+    `<td class="${v ? "yes" : "no"}">${v ? "✓" : "—"}</td>`).join("") + "</tr>").join("");
+
+/* ---------- grade filtrável ---------- */
+let gradeDay = 0, gradeMod = "todas";
+function chipRow(el, items, current, onPick){
+  el.querySelectorAll(".chip").forEach(c => c.remove());
+  items.forEach(([val,label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (String(val) === String(current) ? " active" : ""); b.textContent = label;
+    b.addEventListener("click", () => onPick(val));
+    el.appendChild(b);
+  });
+}
+function renderGradeFilters(){
+  chipRow($("dayFilters"), [[0,"Todos"],[1,"Seg"],[2,"Ter"],[3,"Qua"],[4,"Qui"],[5,"Sex"],[6,"Sáb"]], gradeDay,
+    v => { gradeDay = v; renderGradeFilters(); renderGrade(); });
+  chipRow($("modFilters"), [["todas","Todas"], ...MODS.map(m => [m.id, m.name.split(" ")[0]])], gradeMod,
+    v => { gradeMod = v; renderGradeFilters(); renderGrade(); });
+}
+function renderGrade(){
+  const rows = [];
+  if (gradeMod === "todas" || gradeMod === "musculacao"){
+    [1,2,3,4,5,6].filter(d => !gradeDay || d === gradeDay).forEach(d =>
+      rows.push({day:d, time:d === 6 ? "08h–14h" : "5h30–22h30", mod:"musculacao", prof:"Professor na sala · horário livre", free:true, sort:"00:00"}));
+  }
+  SCHEDULE.forEach(s => s.days.forEach(d => {
+    if (gradeDay && d !== gradeDay) return;
+    if (gradeMod !== "todas" && s.mod !== gradeMod) return;
+    rows.push({day:d, time:s.time, mod:s.mod, prof:"com " + s.prof + " · " + modById(s.mod).dur + " min", sort:s.time});
+  }));
+  rows.sort((a,b) => a.day - b.day || a.sort.localeCompare(b.sort));
+  $("gradeList").innerHTML = rows.length ? rows.map(r => `
+    <div class="grade-row ${r.free ? "free-row" : ""}">
+      <span class="gday">${DAY_NAMES[r.day]}</span>
+      <span class="gtime">${r.time}</span>
+      <span class="gmod">${modById(r.mod).name}</span>
+      <span class="gprof">${r.prof}</span>
+      <button type="button" data-grade-book="${r.mod}|${r.day}|${r.free ? "" : r.time}">Experimental</button>
+    </div>`).join("")
+    : `<div class="grade-empty">Nenhuma aula nesse filtro. Tente outro dia — ou agende a experimental de musculação, que acontece em horário livre.</div>`;
+  $("gradeList").querySelectorAll("[data-grade-book]").forEach(b => b.addEventListener("click", () => {
+    const [mod, day, time] = b.dataset.gradeBook.split("|");
+    bookFromGrade(mod, +day, time || null);
+  }));
+}
+renderGradeFilters(); renderGrade();
+
+/* ---------- galeria + lightbox ---------- */
+$("galleryGrid").innerHTML = GALLERY.map((src,i) =>
+  `<button type="button" data-lb="${i}" aria-label="Ampliar foto ${i+1}"><img src="${src}" alt="Foto ilustrativa da academia ${i+1}" loading="lazy"></button>`).join("");
+const lightbox = $("lightbox"), lbImg = $("lbImg");
+let lbIndex = 0;
+function openLb(i){ lbIndex = (i + GALLERY.length) % GALLERY.length; lbImg.src = GALLERY[lbIndex]; lightbox.classList.add("open"); }
+$("galleryGrid").querySelectorAll("[data-lb]").forEach(b => b.addEventListener("click", () => openLb(+b.dataset.lb)));
+$("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
+$("lbPrev").addEventListener("click", () => openLb(lbIndex - 1));
+$("lbNext").addEventListener("click", () => openLb(lbIndex + 1));
+lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+addEventListener("keydown", e => {
+  if (!lightbox.classList.contains("open")) return;
+  if (e.key === "Escape") lightbox.classList.remove("open");
+  if (e.key === "ArrowLeft") openLb(lbIndex - 1);
+  if (e.key === "ArrowRight") openLb(lbIndex + 1);
+});
+
+/* ---------- faq ---------- */
+document.querySelectorAll(".faq-item > button").forEach(btn => btn.addEventListener("click", () => {
+  const item = btn.parentElement, wasOpen = item.classList.contains("open");
+  document.querySelectorAll(".faq-item").forEach(i => { i.classList.remove("open"); i.querySelector(".plus").textContent = "+"; });
+  if (!wasOpen){ item.classList.add("open"); btn.querySelector(".plus").textContent = "−"; }
+}));
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.05,rootMargin:"0px 0px 60px 0px"});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ================= EXPERIMENTAL ================= */
+const state = { mod:null, date:null, time:null, prof:null, step:1 };
+const today = new Date(); today.setHours(0,0,0,0);
+const fmtDate = d => d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+function hashCode(str){ let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return Math.abs(h); }
+
+/* horários de uma modalidade numa data */
+function slotsFor(modId, date){
+  const dow = date.getDay();
+  if (dow === 0) return [];
+  if (modId === "musculacao")
+    return (dow === 6 ? MUSC_SLOTS.saturday : MUSC_SLOTS.weekday).map(t => ({time:t, prof:"Diego Ramos"}));
+  return SCHEDULE.filter(s => s.mod === modId && s.days.includes(dow))
+                 .map(s => ({time:s.time, prof:s.prof}))
+                 .sort((a,b) => a.time.localeCompare(b.time));
+}
+function slotState(modId, date, time){
+  const now = new Date();
+  const [h,m] = time.split(":").map(Number);
+  const when = new Date(date); when.setHours(h,m,0,0);
+  if (when.getTime() < now.getTime() + 2*60*60*1000) return {disabled:true, label:"já passou"};
+  const seed = modId + date.toDateString() + time;
+  if (hashCode(seed) % 10 < 2) return {disabled:true, label:"turma cheia"};
+  return {disabled:false, label:(2 + hashCode(seed + "v") % 8) + " vagas"};
+}
+
+/* etapa 1 */
+function syncBookingMods(){
+  $("bookingMods").innerHTML = MODS.map(m => `
+    <button type="button" class="pick ${state.mod === m.id ? "sel" : ""}" data-mod="${m.id}" aria-pressed="${state.mod === m.id}">
+      <img src="${m.img}" alt="">
+      <span><b>${m.name}</b><small>${m.dur} min · ${m.level.toLowerCase()}</small></span>
+    </button>`).join("");
+  $("bookingMods").querySelectorAll("[data-mod]").forEach(b => b.addEventListener("click", () => selectMod(b.dataset.mod)));
+  $("toStep2").disabled = !state.mod;
+}
+function selectMod(modId){
+  if (state.mod !== modId){ state.mod = modId; state.date = null; state.time = null; state.prof = null; }
+  syncBookingMods(); renderDates(); renderTimes(); updateSummary();
+}
+document.querySelectorAll("[data-book-mod]").forEach(b => b.addEventListener("click", () => {
+  selectMod(b.dataset.bookMod);
+  goStep(2);
+  $("experimental").scrollIntoView({behavior:"smooth"});
+}));
+
+/* etapa 2: datas (14 dias) + horários */
+function renderDates(){
+  const grid = $("datesGrid");
+  if (!state.mod){ grid.innerHTML = ""; return; }
+  let html = "";
+  for (let i = 0; i < 14; i++){
+    const d = new Date(today); d.setDate(d.getDate() + i);
+    const has = slotsFor(state.mod, d).length > 0;
+    const sel = state.date && d.getTime() === state.date.getTime();
+    const dow = d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","");
+    html += `<button type="button" class="date-chip ${sel ? "sel" : ""}" data-date="${i}" ${has ? "" : "disabled"}
+      aria-label="${fmtDate(d)}${has ? "" : " — sem aula desta modalidade"}">
+      <small>${i === 0 ? "hoje" : dow}</small><b>${d.getDate()}</b>
+      <small>${d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</small></button>`;
+  }
+  grid.innerHTML = html;
+  grid.querySelectorAll("[data-date]:not(:disabled)").forEach(b => b.addEventListener("click", () => {
+    state.date = new Date(today); state.date.setDate(state.date.getDate() + (+b.dataset.date));
+    state.time = null; state.prof = null;
+    renderDates(); renderTimes(); updateSummary();
+  }));
+  $("step2Hint").textContent = "Horários de " + modById(state.mod).name + " nos próximos 14 dias. Dias apagados não têm essa aula na grade.";
+}
+function renderTimes(){
+  const area = $("timesArea");
+  if (!state.mod || !state.date){
+    area.innerHTML = `<p class="times-title">Horários</p><div class="empty-msg">${state.mod ? "Escolha um dia acima para ver os horários da grade." : "Escolha a modalidade na etapa anterior."}</div>`;
+    $("toStep3").disabled = true; return;
+  }
+  const slots = slotsFor(state.mod, state.date);
+  let free = 0;
+  const buttons = slots.map(s => {
+    const st = slotState(state.mod, state.date, s.time);
+    if (!st.disabled) free++;
+    return `<button type="button" class="time ${state.time === s.time ? "sel" : ""}" data-time="${s.time}" data-prof="${s.prof}" ${st.disabled ? "disabled" : ""}>${s.time}<small>${st.disabled ? st.label : st.label + " · " + s.prof.split(" ")[0]}</small></button>`;
+  }).join("");
+  area.innerHTML = `<p class="times-title">Horários de ${fmtDate(state.date)}</p>` +
+    (free ? `<div class="times">${buttons}</div>`
+          : `<div class="empty-msg">Os horários desse dia já passaram ou lotaram. Escolha outro dia acima — turma de janeiro enche rápido.</div>`);
+  area.querySelectorAll("[data-time]:not(:disabled)").forEach(b => b.addEventListener("click", () => {
+    state.time = b.dataset.time; state.prof = b.dataset.prof;
+    renderTimes(); updateSummary();
+  }));
+  $("toStep3").disabled = !state.time;
+}
+/* vindo da grade: modalidade + próximo dia da semana + horário */
+function bookFromGrade(modId, weekday, time){
+  selectMod(modId);
+  for (let i = 0; i < 14; i++){
+    const d = new Date(today); d.setDate(d.getDate() + i);
+    if (d.getDay() !== weekday) continue;
+    const slots = slotsFor(modId, d);
+    if (!slots.length) continue;
+    if (time){
+      const s = slots.find(x => x.time === time);
+      if (s && !slotState(modId, d, time).disabled){
+        state.date = d; state.time = time; state.prof = s.prof; break;
+      }
+      if (i > 6) { state.date = d; break; }
+      continue;
+    }
+    state.date = d; break;
+  }
+  renderDates(); renderTimes(); updateSummary();
+  goStep(state.time ? 3 : 2);
+  $("experimental").scrollIntoView({behavior:"smooth"});
+}
+
+/* navegação */
+function goStep(n){
+  state.step = n;
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("active", +s.dataset.step === n));
+  document.querySelectorAll(".step-dot").forEach(d => {
+    const i = +d.dataset.dot;
+    d.classList.toggle("on", i === n);
+    d.classList.toggle("done", i < n);
+  });
+  if (n === 4) renderFinal();
+  updateSummary();
+}
+document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.back)));
+$("toStep2").addEventListener("click", () => goStep(2));
+$("toStep3").addEventListener("click", () => goStep(3));
+$("restartBtn").addEventListener("click", () => {
+  state.mod = null; state.date = null; state.time = null; state.prof = null;
+  $("inputName").value = ""; $("inputPhone").value = ""; $("inputObs").value = ""; $("inputGoal").value = "";
+  syncBookingMods(); renderDates(); renderTimes(); goStep(1);
+});
+
+/* etapa 3: validação */
+$("inputPhone").addEventListener("input", e => {
+  let v = e.target.value.replace(/\D/g,"").slice(0,11);
+  if (v.length > 6) v = "(" + v.slice(0,2) + ") " + v.slice(2, v.length - 4) + "-" + v.slice(-4);
+  else if (v.length > 2) v = "(" + v.slice(0,2) + ") " + v.slice(2);
+  else if (v.length > 0) v = "(" + v;
+  e.target.value = v;
+});
+function validateData(){
+  const nameOk = $("inputName").value.trim().length >= 2;
+  const phoneOk = $("inputPhone").value.replace(/\D/g,"").length >= 10;
+  $("fieldName").classList.toggle("invalid", !nameOk);
+  $("fieldPhone").classList.toggle("invalid", !phoneOk);
+  return nameOk && phoneOk;
+}
+$("toStep4").addEventListener("click", () => { if (validateData()) goStep(4); });
+["inputName","inputPhone"].forEach(id => $(id).addEventListener("input", updateSummary));
+
+/* resumo + mensagem */
+function bookingComplete(){
+  return state.mod && state.date && state.time &&
+         $("inputName").value.trim().length >= 2 &&
+         $("inputPhone").value.replace(/\D/g,"").length >= 10;
+}
+function waMessage(){
+  const m = modById(state.mod);
+  const lines = [
+    "Olá! Quero agendar minha aula experimental gratuita na FORJA Academia.",
+    "",
+    "Nome: " + $("inputName").value.trim(),
+    "WhatsApp: " + $("inputPhone").value.trim(),
+    "Modalidade: " + m.name,
+    "Professor(a): " + (state.prof || "a confirmar"),
+    "Data: " + fmtDate(state.date),
+    "Horário: " + state.time + " (" + m.dur + " min)"
+  ];
+  const goal = $("inputGoal").value;
+  if (goal) lines.push("Objetivo: " + goal);
+  const obs = $("inputObs").value.trim();
+  if (obs) lines.push("Observação: " + obs);
+  lines.push("", "Podem confirmar minha vaga, por favor?");
+  return lines.join("\n");
+}
+function renderFinal(){
+  const m = modById(state.mod);
+  $("finalBox").innerHTML = `<b>${$("inputName").value.trim()}, quase lá!</b>
+    Aula experimental de ${m.name.toLowerCase()} com ${(state.prof || "nosso professor")},
+    ${fmtDate(state.date)} às ${state.time} (${m.dur} min), gratuita.
+    Toque em <b>“Confirmar pelo WhatsApp”</b> no resumo para enviar — a mensagem já vai preenchida com tudo isso.`;
+}
+function updateSummary(){
+  $("sumMod").textContent = state.mod ? modById(state.mod).name : "nenhuma escolhida";
+  $("sumProf").textContent = state.prof || "—";
+  $("sumDate").textContent = state.date ? fmtDate(state.date) : "—";
+  $("sumTime").textContent = state.time || "—";
+  $("sumDur").textContent = state.mod ? modById(state.mod).dur + " min" : "—";
+  const btn = $("waConfirm"), ok = bookingComplete();
+  btn.href = ok ? waLink(waMessage()) : "#experimental";
+  btn.setAttribute("aria-disabled", String(!ok));
+  btn.style.opacity = ok ? "1" : ".5";
+  $("waHint").textContent = ok
+    ? "Tudo pronto: a mensagem abre preenchida no WhatsApp. É só enviar."
+    : "Complete as etapas para liberar a confirmação. Nenhum pagamento é feito por aqui.";
+}
+$("waConfirm").addEventListener("click", e => { if (!bookingComplete()){ e.preventDefault(); goStep(state.mod ? (state.date && state.time ? 3 : 2) : 1); } });
+
+/* init */
+syncBookingMods(); renderDates(); renderTimes(); updateSummary();
+</script>
+</body>
+</html>
