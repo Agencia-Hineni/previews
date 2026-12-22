@@ -1,4 +1,4 @@
 :HL["/previews/site-novo/_next/static/chunks/3bewy8d7sekb0.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"6qDpvNrgJ2Ioqol7jdNI9","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"dU4kj_c9ASUZTvHY1D4yW","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
