@@ -1,5 +1,0 @@
-User-Agent: *
-Disallow: /
-
-Host: https://hineni.agency
-Sitemap: https://hineni.agency/sitemap.xml
