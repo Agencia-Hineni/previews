@@ -1,627 +1,773 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Cristal Prime Vidros — Vidraçaria sob medida (conceito demonstrativo)</title>
-<meta name="description" content="Box, espelhos, sacadas, guarda-corpo e portas de vidro temperado sob medida. Peça orçamento guiado pelo WhatsApp. Conceito demonstrativo.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISMA — Vidro Arquitetônico | Box, Sacadas, Espelhos e Fachadas sob medida</title>
+<meta name="description" content="Vidraçaria de alto padrão: box, envidraçamento de sacada, espelhos, fachadas e guarda-corpo sob medida. Simule medidas e faixa de investimento online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d1f26;--ink2:#14313c;--teal:#0e7c86;--teal2:#12a5b4;--gold:#c9a45c;--bg:#f5f8f8;--card:#fff;--mut:#5b7078;--line:#dde8ea;--wa:#1faa55;--err:#c0392b;--radius:18px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
-.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700;color:var(--teal)}
-.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:.85rem 1.5rem;transition:.2s}
-.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#178a44}
-.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}.btn-ghost:hover{border-color:#fff}
-.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:#0a626b}
-.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn-line:hover{border-color:var(--teal);color:var(--teal)}
-/* header */
-header{position:sticky;top:0;z-index:50;background:rgba(13,31,38,.94);backdrop-filter:blur(8px);color:#fff}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
-.logo{display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.08rem}
-.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--teal2),var(--ink2));border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:1.05rem;color:#dff6f8}
-.logo small{display:block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#9fc6cc;font-weight:600}
-.menu{display:flex;gap:1.6rem;font-size:.94rem}
-.menu a{opacity:.88}.menu a:hover{opacity:1;color:#bfe9ee}
-.nav .btn{padding:.6rem 1.15rem}
-.burger{display:none;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
-/* hero */
-.hero{position:relative;color:#fff;background:var(--ink)}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,26,33,.94) 30%,rgba(10,26,33,.45) 75%,rgba(10,26,33,.25))}
-.hero-in{position:relative;padding:5.2rem 20px 4.6rem;max-width:720px}
-.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);margin:.7rem 0 1rem}
-.hero h1 em{font-style:normal;color:#7fd6de}
-.hero p{font-size:1.08rem;color:#d7e6e9;max-width:540px}
-.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
-.hero-points{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2.4rem;font-size:.9rem;color:#cfe2e6}
-.hero-points b{color:#fff;display:block;font-size:1.02rem}
-/* sections */
-section{padding:4.4rem 0}
-.sec-head{max-width:640px;margin-bottom:2.2rem}
-.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin:.5rem 0 .6rem}
-.sec-head p{color:var(--mut)}
-.grid{display:grid;gap:1.2rem}
-.services{grid-template-columns:repeat(3,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.card img{height:190px;width:100%;object-fit:cover}
-.card-body{padding:1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
-.card h3{font-size:1.12rem}
-.card p{color:var(--mut);font-size:.94rem;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem}
-.tag{font-size:.74rem;font-weight:600;background:#e8f4f5;color:var(--teal);border-radius:999px;padding:.22rem .65rem}
-.card .btn{align-self:flex-start;padding:.6rem 1.1rem;font-size:.92rem}
-/* gallery */
-.filters{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.4rem}
-.filters button{font:inherit;font-weight:600;font-size:.9rem;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1.05rem;cursor:pointer}
-.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.gallery{grid-template-columns:repeat(3,1fr)}
-.g-item{position:relative;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;border:0;padding:0;background:none;text-align:left}
-.g-item img{height:260px;width:100%;object-fit:cover;transition:transform .35s}
-.g-item:hover img{transform:scale(1.04)}
-.g-item span{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .85rem;color:#fff;font-weight:700;font-size:.95rem;background:linear-gradient(transparent,rgba(8,22,28,.82))}
-.g-item small{display:block;font-weight:500;font-size:.8rem;color:#cfe2e6}
-.g-note{color:var(--mut);font-size:.85rem;margin-top:1rem}
-/* how */
-.how{background:var(--ink);color:#fff}
-.how .sec-head p{color:#b9cfd4}
-.steps{grid-template-columns:repeat(4,1fr)}
-.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.5rem}
-.step .num{width:42px;height:42px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-weight:800;margin-bottom:1rem}
-.step h3{margin-bottom:.5rem;font-size:1.05rem}
-.step p{color:#c3d6db;font-size:.93rem}
-/* quote form */
-.quote-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:2.6rem;align-items:start}
-.quote-side h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin:.5rem 0 .8rem}
-.quote-side p{color:var(--mut);margin-bottom:1.2rem}
-.quote-side ul{list-style:none;display:grid;gap:.7rem;font-size:.96rem}
-.quote-side li::before{content:"✓ ";color:var(--teal);font-weight:800}
-.form-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.7rem;box-shadow:0 18px 44px rgba(13,31,38,.09)}
-.progress{display:flex;gap:.45rem;margin-bottom:.6rem}
-.progress i{flex:1;height:6px;border-radius:99px;background:var(--line)}
-.progress i.on{background:var(--teal)}
-.step-label{font-size:.82rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.1rem}
-.fstep{display:none}.fstep.on{display:block}
-.fstep h3{font-size:1.18rem;margin-bottom:1rem}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.opt{border:1.5px solid var(--line);border-radius:14px;padding:.9rem 1rem;cursor:pointer;font-weight:600;font-size:.95rem;background:#fff;text-align:left;font-family:inherit;width:100%}
-.opt small{display:block;font-weight:500;color:var(--mut);font-size:.8rem;margin-top:.15rem}
-.opt.sel{border-color:var(--teal);background:#eaf6f7;box-shadow:0 0 0 2px rgba(14,124,134,.18)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:.95rem}
-.field{display:flex;flex-direction:column;gap:.35rem}
-.field.full{grid-column:1/-1}
-.field label{font-weight:700;font-size:.88rem}
-.field .hint{font-size:.78rem;color:var(--mut);font-weight:500}
-.field input,.field select,.field textarea{font:inherit;padding:.75rem .85rem;border:1.5px solid var(--line);border-radius:12px;background:#fbfdfd;width:100%}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(14,124,134,.35);border-color:var(--teal)}
-.field.bad input,.field.bad select{border-color:var(--err)}
-.area-box{margin-top:1rem;background:#eaf6f7;border-radius:12px;padding:.85rem 1rem;font-size:.93rem;display:none}
-.area-box b{color:var(--teal)}
-.err{display:none;color:var(--err);font-size:.88rem;font-weight:600;margin-top:.9rem}
-.err.on{display:block}
-.form-nav{display:flex;justify-content:space-between;gap:.8rem;margin-top:1.5rem}
-.summary{background:#f5f9f9;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;display:grid;gap:.5rem;font-size:.95rem}
-.summary div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line);padding-bottom:.45rem}
-.summary div:last-child{border:0;padding:0}
-.summary span{color:var(--mut)}
-.summary b{text-align:right}
-.wa-final{width:100%;justify-content:center;font-size:1.02rem;margin-top:1.2rem;padding:1rem}
-.photo-tip{font-size:.86rem;color:var(--mut);margin-top:.8rem;text-align:center}
-/* testimonials / area / faq */
-.testis{grid-template-columns:repeat(3,1fr)}
-.testi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
-.stars{color:var(--gold);letter-spacing:.15em;margin-bottom:.7rem}
-.testi p{font-size:.96rem}
-.testi footer{margin-top:1rem;font-size:.87rem;color:var(--mut)}
-.testi footer b{color:var(--ink);display:block}
-.area{background:#eaf2f3}
-.chips{display:flex;flex-wrap:wrap;gap:.55rem}
-.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-weight:600;font-size:.9rem}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.25rem;margin-bottom:.7rem}
-.faq summary{font-weight:700;cursor:pointer}
-.faq p{color:var(--mut);margin-top:.6rem;font-size:.95rem}
-/* footer + float */
-footer.site{background:var(--ink);color:#c3d6db;padding:3rem 0 2rem;font-size:.93rem}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
-footer.site h4{color:#fff;margin-bottom:.8rem}
-footer.site a{display:block;padding:.2rem 0;opacity:.9}
-footer.site a:hover{opacity:1;color:#bfe9ee}
-.demo-note{border-top:1px solid rgba(255,255,255,.14);padding-top:1.2rem;font-size:.82rem;color:#8fa9b0;text-align:center}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--wa);color:#fff;font-weight:800;border-radius:999px;padding:.85rem 1.3rem;box-shadow:0 12px 28px rgba(0,0,0,.28);display:flex;gap:.5rem;align-items:center}
-.wa-float:hover{background:#178a44}
-/* lightbox */
-.lightbox{position:fixed;inset:0;z-index:80;background:rgba(6,16,20,.92);display:none;place-items:center;padding:20px}
-.lightbox.on{display:grid}
-.lightbox figure{max-width:920px;width:100%}
-.lightbox img{width:100%;max-height:78vh;object-fit:contain;border-radius:14px}
-.lightbox figcaption{color:#fff;text-align:center;margin-top:.9rem;font-weight:600}
-.lb-close{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer;line-height:1}
-@media(max-width:900px){
- .services,.gallery,.testis{grid-template-columns:1fr 1fr}
- .steps{grid-template-columns:1fr 1fr}
- .quote-grid{grid-template-columns:1fr}
- .foot-grid{grid-template-columns:1fr 1fr}
- .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);flex-direction:column;padding:1rem 20px 1.3rem;gap:.9rem}
- .menu.open{display:flex}
- .burger{display:block}
- .nav .btn{display:none}
+:root{
+  --paper:#fbfcfc; --ice:#eef2f4; --ice2:#e4ebee;
+  --ink:#13202b; --ink2:#46586a; --muted:#71808e;
+  --line:#d3dde2; --line2:#b9c8d0;
+  --accent:#0d7ea6; --accent-d:#0a6484;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Archivo',Helvetica,Arial,sans-serif;
 }
-@media(max-width:560px){
- section{padding:3rem 0}
- .services,.gallery,.testis,.steps,.opts,.fields,.foot-grid{grid-template-columns:1fr}
- .hero-in{padding:3.6rem 20px 3.2rem}
- .g-item img{height:220px}
- .form-card{padding:1.25rem}
- .wa-float{right:12px;bottom:12px;padding:.75rem 1.05rem;font-size:.92rem}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4.5vw,72px);position:relative}
+.gridlines{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(19,32,43,.045) 1px,transparent 1px);background-size:calc(100%/12) 100%}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-d);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+h2{font-size:clamp(34px,4.6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:.98}
+section{position:relative}
+.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:clamp(56px,7vw,104px) 0 40px}
+.sec-head .idx{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.15em;text-align:right;line-height:1.9}
+.sec-head p.lead{margin-top:18px;font-size:17px;line-height:1.55;color:var(--ink2);max-width:560px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(251,252,252,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-mark{width:30px;height:30px;border:1.5px solid var(--ink);position:relative;flex:none}
+.logo-mark::before{content:"";position:absolute;inset:5px;background:linear-gradient(135deg,rgba(13,126,166,.55),rgba(13,126,166,.08) 60%);border:1px solid rgba(13,126,166,.5)}
+.logo-mark::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:1px;background:var(--ink);opacity:.55}
+.logo b{font-size:20px;font-weight:900;letter-spacing:.14em}
+.logo span{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--muted);display:block;margin-top:1px;white-space:nowrap}
+nav.main{display:flex;align-items:center;gap:34px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+nav.main a{position:relative;padding:6px 0;color:var(--ink2);transition:color .25s}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+nav.main a:hover{color:var(--ink)} nav.main a:hover::after{transform:scaleX(1)}
+.hcta{display:flex;align-items:center;gap:14px}
+.hcta .tel{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:14px 22px;border:1px solid var(--ink);transition:all .3s;white-space:nowrap}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn .arr{transition:transform .3s}.btn:hover .arr{transform:translateX(4px)}
+.hero{padding-top:64px;background:linear-gradient(var(--paper),var(--ice) 130%)}
+.hero-top{display:flex;justify-content:space-between;gap:20px;padding:26px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-top b{color:var(--accent-d);font-weight:600}
+.hero h1{font-size:clamp(52px,9.2vw,142px);font-weight:900;letter-spacing:-.035em;line-height:.92;text-transform:uppercase;padding:clamp(28px,4vw,56px) 0 0;position:relative;z-index:2}
+.hero h1 .thin{display:block;font-weight:400;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero h1 .dot{color:var(--accent)}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(28px,3.5vw,52px);align-items:start}
+.hero-copy{grid-column:1/5;padding-top:8px}
+.hero-copy p{font-size:17.5px;line-height:1.6;color:var(--ink2);max-width:420px}
+.hero-copy p b{color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.spec-ledger{margin-top:40px;border-top:1px solid var(--line2)}
+.spec-ledger div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.spec-ledger span{color:var(--muted);text-transform:uppercase}
+.spec-ledger b{font-weight:600;text-align:right}
+.hero-fig{grid-column:5/13;position:relative}
+.fig-frame{position:relative;border:1px solid var(--line2);padding:10px;background:#fff}
+.fig-frame img{width:100%;height:clamp(320px,44vw,600px);object-fit:cover}
+.fig-frame::before,.fig-frame::after{content:"+";position:absolute;font-family:var(--mono);color:var(--accent);font-size:16px;line-height:1}
+.fig-frame::before{top:-9px;left:-5px}.fig-frame::after{bottom:-9px;right:-5px}
+.cota{position:absolute;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink);background:rgba(251,252,252,.88);backdrop-filter:blur(6px);padding:5px 9px;border:1px solid var(--line2)}
+.cota.tl{top:26px;left:26px}.cota.br{bottom:26px;right:26px}
+.cota b{color:var(--accent-d)}
+.fig-cap{display:flex;justify-content:space-between;gap:16px;padding:12px 2px 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.glass-chip{position:absolute;left:-34px;bottom:64px;background:rgba(255,255,255,.55);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 44px rgba(19,32,43,.14);padding:18px 20px;max-width:270px;z-index:3}
+.glass-chip .n{font-size:38px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.glass-chip .n small{font-size:16px;color:var(--accent-d);font-weight:700}
+.glass-chip p{font-size:12.5px;line-height:1.5;color:var(--ink2);margin-top:7px}
+.ticker{margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);overflow:hidden;background:var(--paper)}
+.ticker-track{display:flex;width:max-content;animation:tick 34s linear infinite}
+.ticker span{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:15px 0;white-space:nowrap;color:var(--ink2)}
+.ticker b{color:var(--accent);font-weight:600}
+@keyframes tick{to{transform:translateX(-50%)}}
+.svc-list{border-top:1px solid var(--ink)}
+.svc{display:grid;grid-template-columns:56px 1.05fr .95fr 290px 110px;gap:28px;align-items:center;padding:26px 10px;border-bottom:1px solid var(--line);transition:background .35s;text-align:left;width:100%}
+.svc .svc-head .spec{display:block;margin-top:14px}
+.svc:hover{background:var(--ice)}
+.svc .num{font-family:var(--mono);font-size:13px;color:var(--accent-d);letter-spacing:.1em}
+.svc h3{font-size:clamp(24px,2.6vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.02}
+.svc p{font-size:14.5px;line-height:1.55;color:var(--ink2);max-width:380px}
+.svc .spec{font-family:var(--mono);font-size:11.5px;line-height:2;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.svc .spec b{color:var(--ink);font-weight:600}
+.svc .thumb{width:300px;height:150px;overflow:hidden;border:1px solid var(--line2)}
+.svc .thumb img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.svc:hover .thumb img{transform:scale(1)}
+.svc .go{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-d);display:flex;align-items:center;gap:8px;justify-self:end}
+.svc .go i{font-style:normal;transition:transform .3s}.svc:hover .go i{transform:translateX(5px)}
+.sim-sec{background:var(--ink);color:#eef3f6;margin-top:clamp(64px,8vw,120px)}
+.sim-sec .eyebrow{color:#7fc6de}.sim-sec .eyebrow::before{background:#7fc6de}
+.sim-sec .sec-head p.lead{color:#a9bcc9}
+.sim-sec .sec-head .idx{color:#6d8496}
+.sim{display:grid;grid-template-columns:1fr 1.08fr;border:1px solid #2b3d4c;margin-bottom:clamp(56px,7vw,96px);background:#16242f}
+.sim-controls{padding:clamp(24px,3vw,44px);border-right:1px solid #2b3d4c}
+.ctl-label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7fc6de;margin:30px 0 14px;display:flex;justify-content:space-between;gap:12px}
+.ctl-label:first-child{margin-top:0}
+.ctl-label span{color:#5f7484}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #33485a}
+.seg button{padding:15px 6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#a9bcc9;border-right:1px solid #33485a;transition:all .25s;line-height:1.5}
+.seg button:last-child{border-right:none}
+.seg button small{display:block;font-size:9.5px;color:#5f7484;letter-spacing:.14em}
+.seg button.on{background:#eef3f6;color:var(--ink);font-weight:600}
+.seg button.on small{color:var(--accent-d)}
+.seg button:not(.on):hover{background:#1d2f3e;color:#fff}
+.dim-row{display:grid;grid-template-columns:1fr 118px;gap:20px;align-items:center;margin-bottom:6px}
+.dim-name{font-size:15px;font-weight:600}
+.dim-name small{display:block;font-family:var(--mono);font-size:10.5px;color:#5f7484;letter-spacing:.12em;text-transform:uppercase;margin-top:3px;font-weight:400}
+.dim-input{display:flex;align-items:center;border:1px solid #33485a;background:#101c25}
+.dim-input input{width:100%;background:none;border:none;color:#fff;font-family:var(--mono);font-size:17px;font-weight:600;padding:11px 4px 11px 14px;outline:none;-moz-appearance:textfield;appearance:textfield}
+.dim-input input::-webkit-outer-spin-button,.dim-input input::-webkit-inner-spin-button{-webkit-appearance:none}
+.dim-input em{font-family:var(--mono);font-style:normal;font-size:11px;color:#5f7484;padding-right:12px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;margin:2px 0 14px}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:linear-gradient(to right,var(--accent) var(--fill,50%),#33485a var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-8px;background:#eef3f6;border:2px solid var(--accent);border-radius:0;transform:rotate(45deg)}
+input[type=range]::-moz-range-track{height:1px;background:#33485a}
+input[type=range]::-moz-range-progress{height:1px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;background:#eef3f6;border:2px solid var(--accent);border-radius:0;transform:rotate(45deg)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:10px 15px;border:1px solid #33485a;color:#a9bcc9;transition:all .25s;display:inline-flex;align-items:center;gap:9px}
+.pills button .sw{width:13px;height:13px;border:1px solid rgba(255,255,255,.35);flex:none}
+.pills button.on{background:#eef3f6;color:var(--ink);border-color:#eef3f6;font-weight:600}
+.pills button:not(.on):hover{border-color:#7fc6de;color:#fff}
+.sim-draw{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;background:linear-gradient(rgba(127,198,222,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(127,198,222,.05) 1px,transparent 1px),#13202b;background-size:26px 26px}
+.draw-head{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5f7484;margin-bottom:8px}
+.draw-head b{color:#7fc6de;font-weight:600}
+#drawing{flex:1;display:flex;align-items:center;justify-content:center;min-height:340px}
+#drawing svg{width:100%;height:auto;max-height:470px}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #2b3d4c;margin-top:8px}
+.readout div{padding:16px 14px 4px 0}
+.readout span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5f7484;display:block}
+.readout b{font-size:clamp(19px,2vw,27px);font-weight:800;letter-spacing:-.02em;display:block;margin-top:5px;font-variant-numeric:tabular-nums}
+.readout b small{font-size:12px;color:#7fc6de;font-weight:600}
+.price-box{margin-top:22px;border:1px solid #33485a;padding:20px 22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:rgba(13,126,166,.08)}
+.price-box .pl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7fc6de}
+.price-box .pv{font-size:clamp(24px,2.6vw,36px);font-weight:900;letter-spacing:-.025em;margin-top:6px;font-variant-numeric:tabular-nums}
+.price-box .pn{font-size:12px;color:#8ba1b1;margin-top:5px;max-width:340px;line-height:1.5}
+.btn.wa{background:#1fae55;border-color:#1fae55;color:#fff;padding:17px 24px}
+.btn.wa:hover{background:#178a43;border-color:#178a43}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.step{padding:30px 26px 40px 0;border-right:1px solid var(--line);margin-right:26px}
+.step:last-child{border-right:none;margin-right:0;padding-right:0}
+.step .n{font-family:var(--mono);font-size:13px;color:var(--accent-d);letter-spacing:.14em}
+.step h3{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:52px 0 12px;line-height:1.1}
+.step p{font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.step .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:18px;display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.filters button{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:11px 18px;border:1px solid var(--line2);color:var(--ink2);transition:all .25s}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters button:not(.on):hover{border-color:var(--ink);color:var(--ink)}
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.work .ph{border:1px solid var(--line2);background:#fff;padding:8px}
+.work .ph .in{overflow:hidden}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.work:hover img{transform:scale(1.045)}
+.work figcaption{display:flex;justify-content:space-between;gap:14px;padding:11px 2px 0;font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.work figcaption b{color:var(--ink);font-weight:600}
+.w-a{grid-column:1/8}.w-a .in{height:460px}
+.w-b{grid-column:8/13}.w-b .in{height:460px}
+.w-c{grid-column:1/5}.w-c .in{height:380px}
+.w-d{grid-column:5/9}.w-d .in{height:380px}
+.w-e{grid-column:9/13}.w-e .in{height:380px}
+.w-f{grid-column:1/13}.w-f .in{height:420px}
+.work.hide{display:none}
+.works.filtered .work{grid-column:span 6}
+.works.filtered .work .in{height:400px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,88px);align-items:start}
+.specs .fig-frame img{height:520px}
+table.spec-t{width:100%;border-collapse:collapse;border-top:1px solid var(--ink)}
+table.spec-t th,table.spec-t td{text-align:left;padding:15px 12px 15px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.spec-t th{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+table.spec-t td{font-size:15px;line-height:1.45}
+table.spec-t td.m{font-family:var(--mono);font-size:12.5px;color:var(--accent-d);white-space:nowrap}
+.faq{border-top:1px solid var(--ink);max-width:920px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;text-align:left;padding:24px 4px;font-size:clamp(17px,2vw,21px);font-weight:700;letter-spacing:-.015em}
+.faq-item .pm{font-family:var(--mono);font-weight:400;color:var(--accent-d);font-size:20px;transition:transform .35s;flex:none}
+.faq-item.open .pm{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.faq-a p{padding:0 4px 26px;font-size:15.5px;line-height:1.65;color:var(--ink2);max-width:760px}
+.cta{margin-top:clamp(72px,9vw,130px);background:var(--ice);border-top:1px solid var(--line2);overflow:hidden}
+.cta h2{font-size:clamp(44px,7.4vw,108px);text-transform:uppercase;line-height:.94}
+.cta h2 .thin{font-weight:400;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:36px 0 clamp(52px,6vw,84px)}
+.cta .mono-note{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+footer{background:var(--ink);color:#a9bcc9}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:64px 0 44px}
+.foot .logo b{color:#fff}.foot .logo-mark{border-color:#fff}
+.foot h4{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7fc6de;margin-bottom:18px;font-weight:600}
+.foot p,.foot a{font-size:14.5px;line-height:2;color:#a9bcc9;display:block}
+.foot a:hover{color:#fff}
+.foot-bottom{border-top:1px solid #2b3d4c;padding:20px 0 28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#5f7484}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:55;display:flex;align-items:center;gap:11px;background:rgba(19,32,43,.88);backdrop-filter:blur(12px);color:#fff;padding:14px 19px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.18);box-shadow:0 16px 40px rgba(19,32,43,.28);transition:all .3s}
+.wa-float:hover{background:#178a43}
+.wa-float .pulse{width:8px;height:8px;border-radius:50%;background:#2fe07a;animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,224,122,0)}100%{box-shadow:0 0 0 0 rgba(47,224,122,0)}}
+@media(max-width:1100px){
+  nav.main{display:none}
+  .svc{grid-template-columns:52px 1fr 240px}
+  .svc .thumb{width:240px;height:150px;grid-row:1/4;grid-column:3}
+  .svc p{grid-column:2}.svc .go{grid-column:2;justify-self:start}
+  .sim{grid-template-columns:1fr}.sim-controls{border-right:none;border-bottom:1px solid #2b3d4c}
+  .steps{grid-template-columns:1fr 1fr}
+  .specs{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .hcta .tel{display:none}.hcta .btn{padding:11px 12px;font-size:10.5px}
+  .logo>span:last-child span{display:none}
+  .logo{gap:10px}.logo b{font-size:17px}
+  .hero-top span:nth-child(2){display:none}
+  .hero-copy{grid-column:1/13}.hero-fig{grid-column:1/13}
+  .glass-chip{left:14px;bottom:52px;max-width:230px;padding:14px 16px}
+  .glass-chip .n{font-size:30px}
+  .svc{grid-template-columns:40px 1fr;padding:20px 2px}
+  .svc .thumb{grid-column:1/3;grid-row:auto;width:100%;height:190px}
+  .svc p,.svc .go{grid-column:2}
+  .seg{grid-template-columns:repeat(2,1fr)}
+  .seg button:nth-child(2){border-right:none}
+  .seg button:nth-child(1),.seg button:nth-child(2){border-bottom:1px solid #33485a}
+  .readout{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}.step{border-right:none;margin-right:0;padding-right:0}
+  .step h3{margin-top:26px}
+  .w-a,.w-b,.w-c,.w-d,.w-e,.w-f,.works.filtered .work{grid-column:1/13}
+  .works.filtered .work .in{height:300px}
+  .w-a .in,.w-b .in,.w-c .in,.w-d .in,.w-e .in,.w-f .in{height:300px}
+  .sec-head{grid-template-columns:1fr}.sec-head .idx{text-align:left}
+  .specs .fig-frame img{height:340px}
+  .foot{grid-template-columns:1fr}
+  .wa-float{right:14px;bottom:14px;padding:13px 16px}
+  .dim-row{grid-template-columns:1fr 104px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}.ticker-track{animation:none}
 }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="wrap nav">
-    <a class="logo" href="#top"><span class="logo-mark">◆</span><span>Cristal Prime<small>Vidros sob medida</small></span></a>
-    <nav class="menu" id="menu">
-      <a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#como-funciona">Como funciona</a><a href="#orcamento">Orçamento</a><a href="#duvidas">Dúvidas</a>
+  <div class="wrap hbar">
+    <a class="logo" href="#topo" aria-label="PRISMA Vidro Arquitetônico">
+      <span class="logo-mark"></span>
+      <span><b>PRISMA</b><span>VIDRO ARQUITETÔNICO</span></span>
+    </a>
+    <nav class="main">
+      <a href="#servicos">Serviços</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#obras">Obras</a>
+      <a href="#processo">Processo</a>
+      <a href="#faq">Dúvidas</a>
     </nav>
-    <a class="btn btn-wa" href="#orcamento">Pedir orçamento</a>
-    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+    <div class="hcta">
+      <span class="tel">(51) 99999-9999</span>
+      <a class="btn solid" href="#simulador">Simular projeto <span class="arr">→</span></a>
+    </div>
   </div>
 </header>
 
-<div class="hero" id="top">
-  <img class="bg" src="assets/9324244e8a07.jpg" alt="Banheiro com box de vidro">
-  <div class="shade"></div>
-  <div class="wrap hero-in">
-    <span class="eyebrow" style="color:#7fd6de">Vidraçaria · medição, produção e instalação</span>
-    <h1>Vidro sob medida, <em>sem dor de cabeça</em> na obra.</h1>
-    <p>Box, espelhos, sacadas, guarda-corpo e portas de vidro temperado. Você manda as medidas e uma foto do local — a gente devolve o orçamento e cuida do resto.</p>
-    <div class="hero-cta">
-      <a class="btn btn-wa" href="#orcamento">Montar meu orçamento →</a>
-      <a class="btn btn-ghost" href="#obras">Ver obras</a>
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div class="gridlines"></div>
+    <div class="hero-top">
+      <span>Vidraçaria &amp; esquadrias — <b>alto padrão</b></span>
+      <span>Medição · Produção · Instalação própria</span>
+      <span>RS — Região Metropolitana</span>
     </div>
-    <div class="hero-points">
-      <div><b>Medição no local</b>antes de produzir</div>
-      <div><b>Vidro de segurança</b>temperado e laminado</div>
-      <div><b>Orçamento por escrito</b>sem surpresa depois</div>
+    <h1 class="rv">O vidro some.<span class="thin">A vista fica<span class="dot">.</span></span></h1>
+    <div class="hero-grid">
+      <div class="hero-copy rv">
+        <p>Box, sacadas, espelhos e fachadas <b>sob medida, com perfil mínimo e acabamento de arquitetura</b> — não de obra comum. Você simula as medidas aqui, recebe a faixa de investimento na hora e a gente confere tudo no local antes de produzir.</p>
+        <div class="hero-actions">
+          <a class="btn solid" href="#simulador">Simular meu projeto <span class="arr">→</span></a>
+          <a class="btn ghost" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20vidro%20sob%20medida." target="_blank" rel="noopener">WhatsApp direto</a>
+        </div>
+        <div class="spec-ledger">
+          <div><span>Perfil visível</span><b>a partir de 20 mm</b></div>
+          <div><span>Vidro temperado</span><b>8 · 10 · 12 mm</b></div>
+          <div><span>Medição no local</span><b>gratuita</b></div>
+          <div><span>Garantia</span><b>5 anos — instalação</b></div>
+        </div>
+      </div>
+      <figure class="hero-fig rv">
+        <div class="fig-frame">
+          <img src="assets/hero.jpg" alt="Casa contemporânea com grandes painéis de vidro de correr integrando sala e piscina">
+          <span class="cota tl">VÃO LIVRE <b>6,00 m</b></span>
+          <span class="cota br">PERFIL <b>20 mm</b> · TEMPERADO <b>10 mm</b></span>
+        </div>
+        <div class="glass-chip">
+          <div class="n">−78<small>%</small></div>
+          <p>de perfil aparente em relação à esquadria comum. O que aparece é a paisagem — não a moldura.</p>
+        </div>
+        <figcaption class="fig-cap"><span>Fig. 00 — Fachada residencial, painéis de correr</span><span>Esc. gráfica</span></figcaption>
+      </figure>
     </div>
   </div>
-</div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+</section>
 
 <section id="servicos">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Serviços</span>
-      <h2>O que a gente faz</h2>
-      <p>Cada peça é cortada para o seu vão. Escolha o serviço e já comece o pedido com o assunto certo.</p>
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">01 — Serviços</p>
+        <h2 style="margin-top:16px">Seis sistemas.<br>Um padrão: invisível.</h2>
+        <p class="lead">Toque num serviço para abrir o simulador já configurado para ele — medidas, vidro e acabamento do seu jeito.</p>
+      </div>
+      <div class="idx">ÍNDICE<br>01 / 06 SISTEMAS<br>CLIQUE P/ SIMULAR</div>
     </div>
-    <div class="grid services" id="serviceCards"></div>
+    <div class="svc-list" id="svcList"></div>
   </div>
 </section>
 
-<section id="obras" style="background:#fff">
+<section class="sim-sec" id="simulador">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Galeria de obras</span>
-      <h2>Trabalhos que falam por nós</h2>
-      <p>Ambientes com vidro bem instalado mudam a casa inteira. Toque numa foto para ampliar.</p>
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">02 — Simulador de projeto</p>
+        <h2 style="margin-top:16px">Desenhe o vão.<br>Veja o investimento.</h2>
+        <p class="lead">Arraste as medidas e o desenho técnico acompanha em tempo real — com área, peso do vidro e faixa de preço ilustrativa. O valor fechado sai depois da medição no local, por escrito.</p>
+      </div>
+      <div class="idx">PRANCHA A-01<br>DESENHO AO VIVO<br>SEM CADASTRO</div>
+    </div>
+
+    <div class="sim rv">
+      <div class="sim-controls">
+        <p class="ctl-label">Sistema <span>passo 1/4</span></p>
+        <div class="seg" id="segService" role="tablist" aria-label="Tipo de serviço"></div>
+
+        <p class="ctl-label">Medidas do vão <span>passo 2/4</span></p>
+        <div class="dim-row">
+          <label class="dim-name" for="inW">Largura<small>horizontal do vão</small></label>
+          <div class="dim-input"><input id="inW" type="number" min="40" max="800" step="1" value="180" aria-label="Largura em centímetros"><em>cm</em></div>
+        </div>
+        <input id="rgW" type="range" min="40" max="800" step="1" value="180" aria-label="Ajustar largura">
+        <div class="dim-row">
+          <label class="dim-name" for="inH">Altura<small>vertical do vão</small></label>
+          <div class="dim-input"><input id="inH" type="number" min="40" max="450" step="1" value="210" aria-label="Altura em centímetros"><em>cm</em></div>
+        </div>
+        <input id="rgH" type="range" min="40" max="450" step="1" value="210" aria-label="Ajustar altura">
+
+        <p class="ctl-label">Vidro <span>passo 3/4</span></p>
+        <div class="pills" id="pillsGlass"></div>
+        <p class="ctl-label">Espessura</p>
+        <div class="pills" id="pillsThick"></div>
+
+        <p class="ctl-label">Acabamento do perfil <span>passo 4/4</span></p>
+        <div class="pills" id="pillsFinish"></div>
+
+        <p style="margin-top:30px;font-size:13px;line-height:1.6;color:#8ba1b1">Medida aproximada já serve para a faixa. <b style="color:#eef3f6">Vidro temperado não aceita corte depois de pronto</b> — por isso a medida final é sempre conferida no local, sem custo.</p>
+      </div>
+
+      <div class="sim-draw">
+        <div class="draw-head"><span>Elevação — <b id="drawTitle">Box de banheiro</b></span><span id="drawCode">PRJ-0001 · REV. A</span></div>
+        <div id="drawing" aria-label="Desenho técnico do painel de vidro com as medidas escolhidas"></div>
+        <div class="readout">
+          <div><span>Área de vidro</span><b id="roArea">—</b></div>
+          <div><span>Perímetro</span><b id="roPerim">—</b></div>
+          <div><span>Peso estimado</span><b id="roWeight">—</b></div>
+          <div><span>Prazo típico</span><b id="roLead">—</b></div>
+        </div>
+        <div class="price-box">
+          <div>
+            <p class="pl">Faixa de investimento ilustrativa</p>
+            <p class="pv" id="priceRange">—</p>
+            <p class="pn" id="priceNote">Inclui vidro, perfil, ferragens e instalação. Valor final por escrito após medição.</p>
+          </div>
+          <a class="btn wa" id="waSend" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">03 — Processo</p>
+        <h2 style="margin-top:16px">Do vão à vista,<br>em quatro medidas.</h2>
+      </div>
+      <div class="idx">MÉTODO<br>04 ETAPAS<br>EQUIPE PRÓPRIA</div>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="n">/ 01</span><h3>Foto + medida no WhatsApp</h3><p>Você manda uma foto do local e a largura × altura aproximada do vão. Com isso já devolvemos a faixa de investimento — sem visita e sem compromisso.</p><span class="tag">Resposta no mesmo dia útil</span></div>
+      <div class="step rv"><span class="n">/ 02</span><h3>Medição técnica no local</h3><p>Conferimos prumo, nível e esquadro com trena a laser. É essa medida que vai para a produção — vidro temperado não se corta depois.</p><span class="tag">Gratuita · agendada</span></div>
+      <div class="step rv"><span class="n">/ 03</span><h3>Orçamento fechado, por escrito</h3><p>Vidro, espessura, perfil, ferragens, prazo e garantia — tudo discriminado antes de você aprovar. Sem surpresa no meio da obra.</p><span class="tag">Validade de 15 dias</span></div>
+      <div class="step rv"><span class="n">/ 04</span><h3>Produção e instalação limpa</h3><p>Equipe própria, proteção do piso e dos móveis, vedação completa e teste de abertura na sua frente. Obra entregue limpa, no prazo combinado.</p><span class="tag">Garantia de 5 anos</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="obras">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">04 — Obras &amp; ambientes</p>
+        <h2 style="margin-top:16px">Transparência<br>que se fotografa.</h2>
+        <p class="lead">Ambientes de referência do padrão de acabamento que entregamos. Filtre pelo tipo de projeto.</p>
+      </div>
+      <div class="idx">ARQUIVO VISUAL<br>FIG. 01 — 06</div>
     </div>
     <div class="filters" id="filters">
       <button class="on" data-f="todos">Todos</button>
-      <button data-f="banheiro">Banheiros</button>
-      <button data-f="sacada">Sacadas e varandas</button>
-      <button data-f="ambiente">Ambientes</button>
+      <button data-f="residencial">Residencial</button>
+      <button data-f="banho">Banho &amp; espelhos</button>
+      <button data-f="fachada">Fachadas</button>
     </div>
-    <div class="grid gallery" id="gallery"></div>
-    <p class="g-note">Fotos ilustrativas nesta demonstração — numa página real entram as obras da própria vidraçaria.</p>
+    <div class="works" id="works"></div>
   </div>
 </section>
 
-<section class="how" id="como-funciona">
+<section id="especificacoes">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" style="color:#7fd6de">Como funciona</span>
-      <h2>Da medida à instalação</h2>
-      <p>Vidro temperado não pode ser cortado depois de pronto — por isso a medida certa vem antes de tudo.</p>
-    </div>
-    <div class="grid steps">
-      <div class="step"><div class="num">1</div><h3>Você pede</h3><p>Preenche o pedido aqui embaixo com medidas aproximadas e envia pelo WhatsApp, junto com uma foto do local.</p></div>
-      <div class="step"><div class="num">2</div><h3>Medição no local</h3><p>Conferimos o vão, o prumo e o nível, e mostramos opções de vidro e acabamento.</p></div>
-      <div class="step"><div class="num">3</div><h3>Orçamento fechado</h3><p>Vidro, espessura, ferragem, valor e prazo por escrito. Só produzimos depois da sua aprovação.</p></div>
-      <div class="step"><div class="num">4</div><h3>Instalação e garantia</h3><p>Instalamos, vedamos, testamos e deixamos limpo. Garantia do serviço por escrito.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="orcamento">
-  <div class="wrap quote-grid">
-    <div class="quote-side">
-      <span class="eyebrow">Pedido de orçamento</span>
-      <h2>Monte seu pedido em 1 minuto</h2>
-      <p>Responda 4 passos rápidos. No final, a mensagem chega pronta no WhatsApp da vidraçaria — é só anexar a foto do local e enviar.</p>
-      <ul>
-        <li>Sem compromisso: orçamento gratuito</li>
-        <li>Medida aproximada já adianta a estimativa</li>
-        <li>A medida exata é conferida na visita</li>
-        <li>Resposta em horário comercial</li>
-      </ul>
-    </div>
-
-    <form class="form-card" id="quoteForm" novalidate>
-      <div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i></div>
-      <div class="step-label" id="stepLabel">Passo 1 de 4 · Serviço</div>
-
-      <!-- Passo 1 -->
-      <div class="fstep on" data-step="1">
-        <h3>O que você precisa?</h3>
-        <div class="opts" id="serviceOpts"></div>
-        <div class="fields" style="margin-top:1rem">
-          <div class="field full">
-            <label for="modelo">Modelo / abertura <span class="hint">(se já souber)</span></label>
-            <select id="modelo">
-              <option value="">Ainda não sei — quero sugestão</option>
-              <option>De correr</option><option>De abrir / pivotante</option>
-              <option>De canto</option><option>Articulado</option>
-              <option>Fixo</option><option>Piso ao teto</option>
-              <option>Cortina de vidro retrátil</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Passo 2 -->
-      <div class="fstep" data-step="2">
-        <h3>Medidas e vidro</h3>
-        <div class="fields">
-          <div class="field" id="f-largura">
-            <label for="largura">Largura do vão (cm)</label>
-            <input id="largura" type="number" inputmode="decimal" min="10" max="3000" placeholder="Ex.: 120">
-            <span class="hint">Medida aproximada, de parede a parede.</span>
-          </div>
-          <div class="field" id="f-altura">
-            <label for="altura">Altura do vão (cm)</label>
-            <input id="altura" type="number" inputmode="decimal" min="10" max="3000" placeholder="Ex.: 190">
-            <span class="hint">Do piso (ou peitoril) até onde o vidro vai.</span>
-          </div>
-          <div class="field">
-            <label for="qtd">Quantidade de peças</label>
-            <input id="qtd" type="number" inputmode="numeric" min="1" max="50" value="1">
-          </div>
-          <div class="field">
-            <label for="prazo">Quando pretende fazer?</label>
-            <select id="prazo">
-              <option value="">Sem pressa definida</option>
-              <option>O quanto antes</option><option>Nas próximas semanas</option>
-              <option>Daqui a 1–2 meses</option><option>Só pesquisando por enquanto</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="vidro">Tipo / cor do vidro</label>
-            <select id="vidro">
-              <option value="">Quero sugestão</option>
-              <option>Temperado incolor</option><option>Temperado fumê</option>
-              <option>Temperado bronze</option><option>Temperado jateado</option>
-              <option>Laminado de segurança</option><option>Espelho comum</option>
-              <option>Espelho com LED</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="perfil">Acabamento do perfil/ferragem</label>
-            <select id="perfil">
-              <option value="">Quero sugestão</option>
-              <option>Alumínio natural / cromado</option><option>Preto fosco</option>
-              <option>Branco</option><option>Inox</option><option>Sem perfil aparente</option>
-            </select>
-          </div>
-        </div>
-        <div class="area-box" id="areaBox"></div>
-      </div>
-
-      <!-- Passo 3 -->
-      <div class="fstep" data-step="3">
-        <h3>Onde é e quem pede</h3>
-        <div class="fields">
-          <div class="field" id="f-cidade">
-            <label for="cidade">Cidade</label>
-            <input id="cidade" type="text" placeholder="Ex.: Cidade Exemplo" autocomplete="address-level2">
-          </div>
-          <div class="field" id="f-bairro">
-            <label for="bairro">Bairro</label>
-            <input id="bairro" type="text" placeholder="Ex.: Centro" autocomplete="address-level3">
-          </div>
-          <div class="field" id="f-nome">
-            <label for="nome">Seu nome</label>
-            <input id="nome" type="text" placeholder="Como podemos te chamar?" autocomplete="name">
-          </div>
-          <div class="field" id="f-fone">
-            <label for="fone">Seu WhatsApp (com DDD)</label>
-            <input id="fone" type="tel" inputmode="tel" placeholder="(51) 99999-9999" autocomplete="tel">
-          </div>
-          <div class="field full">
-            <label for="obs">Observações <span class="hint">(opcional)</span></label>
-            <textarea id="obs" rows="3" placeholder="Ex.: apartamento no 5º andar, condomínio já tem padrão de sacada, tem box antigo para retirar…"></textarea>
-          </div>
-          <div class="field full">
-            <label for="foto">Você tem foto do local para anexar no WhatsApp?</label>
-            <select id="foto">
-              <option value="Sim, vou anexar a foto do local">Sim, vou anexar</option>
-              <option value="Ainda não tenho foto do local">Ainda não tenho</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Passo 4 -->
-      <div class="fstep" data-step="4">
-        <h3>Confira seu pedido</h3>
-        <div class="summary" id="summary"></div>
-        <a class="btn btn-wa wa-final" id="waSend" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp →</a>
-        <p class="photo-tip">Ao abrir o WhatsApp, anexe a foto do local — com ela a estimativa sai bem mais precisa.</p>
-      </div>
-
-      <p class="err" id="err"></p>
-      <div class="form-nav">
-        <button type="button" class="btn btn-line" id="backBtn" style="visibility:hidden">← Voltar</button>
-        <button type="button" class="btn btn-teal" id="nextBtn">Continuar →</button>
-      </div>
-    </form>
-  </div>
-</section>
-
-<section style="background:#fff;padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Depoimentos</span>
-      <h2>Quem já instalou, recomenda</h2>
-      <p>Depoimentos ilustrativos nesta demonstração.</p>
-    </div>
-    <div class="grid testis">
-      <article class="testi"><div class="stars">★★★★★</div><p>“Mandei a foto e a medida do banheiro de manhã e à tarde já tinha o orçamento fechado. Box instalado sem sujeira e sem vazamento.”</p><footer><b>Cliente ilustrativa</b>Box de banheiro · Bairro Exemplo</footer></article>
-      <article class="testi"><div class="stars">★★★★★</div><p>“Fecharam nossa sacada no padrão do condomínio e ganhamos uma sala a mais. Mediram, explicaram o vidro e cumpriram o prazo.”</p><footer><b>Cliente ilustrativo</b>Envidraçamento de sacada · Centro</footer></article>
-      <article class="testi"><div class="stars">★★★★★</div><p>“O espelho com LED mudou o banheiro. Acabamento impecável e preço exatamente o que estava no orçamento por escrito.”</p><footer><b>Cliente ilustrativa</b>Espelho sob medida · Zona Norte</footer></article>
-    </div>
-  </div>
-</section>
-
-<section class="area">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Área de atendimento</span>
-      <h2>Onde a gente instala</h2>
-      <p>Área fictícia para esta demonstração — na página real entram a cidade e os bairros atendidos pela vidraçaria.</p>
-    </div>
-    <div class="chips">
-      <span>Cidade Exemplo — Centro</span><span>Zona Norte</span><span>Zona Sul</span><span>Bairro das Flores</span><span>Jardim do Vale</span><span>Vila Nova</span><span>Cidades vizinhas sob consulta</span>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="duvidas">
-  <div class="wrap" style="max-width:820px">
-    <div class="sec-head">
-      <span class="eyebrow">Dúvidas frequentes</span>
-      <h2>Antes de pedir</h2>
-    </div>
-    <details><summary>O orçamento é gratuito?</summary><p>Sim, sem compromisso. Com a medida aproximada e uma foto do local pelo WhatsApp já passamos uma estimativa; o valor fechado sai depois da medição.</p></details>
-    <details><summary>Por que não tem tabela de preço?</summary><p>Porque cada peça é sob medida: o valor muda com o tamanho do vão, a espessura e o tipo do vidro, o modelo de abertura e a ferragem. Orçamento fechado e por escrito evita surpresa na instalação.</p></details>
-    <details><summary>Preciso medir com precisão?</summary><p>Não. Para a estimativa basta a medida aproximada (largura × altura). A medida exata é conferida na visita, antes da produção — vidro temperado não aceita corte depois de pronto.</p></details>
-    <details><summary>Moro em apartamento. Tem regra do condomínio?</summary><p>Em sacadas, sim: cor do vidro, perfil e sistema de abertura costumam seguir o padrão aprovado pelo condomínio. Conte isso nas observações do pedido que a gente já orça no padrão certo.</p></details>
-    <details><summary>Qual vidro vai em cada serviço?</summary><p>Box e portas usam vidro temperado de segurança; guarda-corpo e sacadas podem pedir laminado, que retém os fragmentos em caso de quebra. A indicação final vai no orçamento, conforme o uso e as normas aplicáveis.</p></details>
-  </div>
-</section>
-
-<footer class="site">
-  <div class="wrap">
-    <div class="foot-grid">
+    <div class="sec-head rv">
       <div>
-        <a class="logo" href="#top" style="margin-bottom:.8rem"><span class="logo-mark">◆</span><span>Cristal Prime<small>Vidros sob medida</small></span></a>
-        <p>Box, espelhos, sacadas, guarda-corpo e portas de vidro temperado — medidos, produzidos e instalados sob medida.</p>
+        <p class="eyebrow">05 — Especificação</p>
+        <h2 style="margin-top:16px">Norma, espessura<br>e critério.</h2>
+        <p class="lead">Vidro de segurança não é opinião: é norma ABNT, cálculo de vão e ferragem dimensionada. É assim que especificamos cada projeto.</p>
+      </div>
+      <div class="idx">FICHA TÉCNICA<br>ABNT NBR</div>
+    </div>
+    <div class="specs">
+      <figure class="rv">
+        <div class="fig-frame">
+          <img src="assets/fachada-interna.jpg" alt="Sala integrada com parede de vidro do piso ao teto e escada ao fundo">
+          <span class="cota tl">PÉ-DIREITO <b>2,90 m</b></span>
+          <span class="cota br">PAINEL FIXO + CORRER</span>
+        </div>
+        <figcaption class="fig-cap"><span>Fig. 07 — Integração sala / área externa</span><span>Temperado 10 mm</span></figcaption>
+      </figure>
+      <div class="rv">
+        <table class="spec-t">
+          <tr><th>Sistema</th><th>Norma de referência</th><th>Vidro típico</th></tr>
+          <tr><td><b>Box de banheiro</b></td><td class="m">NBR 14207</td><td>Temperado 8 mm (10 mm em vãos amplos)</td></tr>
+          <tr><td><b>Envidraçamento de sacada</b></td><td class="m">NBR 16259</td><td>Temperado 8–10 mm, padrão do condomínio</td></tr>
+          <tr><td><b>Guarda-corpo</b></td><td class="m">NBR 14718</td><td>Temperado/laminado de segurança 10–12 mm</td></tr>
+          <tr><td><b>Fachadas e grandes vãos</b></td><td class="m">NBR 7199</td><td>Temperado ou laminado, cálculo por vão e vento</td></tr>
+          <tr><td><b>Espelhos</b></td><td class="m">NBR 15198</td><td>4–6 mm, lapidação ou bisotê, LED opcional</td></tr>
+          <tr><td><b>Esquadrias de alumínio</b></td><td class="m">NBR 10821</td><td>Perfil slim, vedação dupla, trilho embutido</td></tr>
+        </table>
+        <p style="margin-top:22px;font-size:14.5px;line-height:1.65;color:var(--ink2)">Em apartamento, o padrão do condomínio (cor do vidro e do perfil), o horário de obra e o tamanho do elevador entram no projeto desde o orçamento — para a instalação não virar problema com a síndica nem com o vizinho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">06 — Dúvidas frequentes</p>
+        <h2 style="margin-top:16px">Antes de medir,<br>pergunte.</h2>
+      </div>
+      <div class="idx">FAQ<br>05 RESPOSTAS</div>
+    </div>
+    <div class="faq rv" id="faqList"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="gridlines"></div>
+    <div style="padding-top:clamp(56px,7vw,96px)" class="rv">
+      <p class="eyebrow">Próxima medida</p>
+      <h2 style="margin-top:18px">Manda a foto<br><span class="thin">do seu vão.</span></h2>
+      <div class="cta-row">
+        <a class="btn solid" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Vou%20mandar%20a%20foto%20e%20as%20medidas%20do%20meu%20v%C3%A3o%20para%20or%C3%A7amento." target="_blank" rel="noopener" style="padding:18px 28px">Chamar no WhatsApp <span class="arr">→</span></a>
+        <a class="btn ghost" href="#simulador" style="padding:18px 28px">Voltar ao simulador</a>
+        <span class="mono-note">Seg–Sex 8h–18h · Sáb 8h–12h · Medição gratuita</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#topo"><span class="logo-mark"></span><span><b>PRISMA</b><span>VIDRO ARQUITETÔNICO</span></span></a>
+        <p style="margin-top:20px;max-width:320px;line-height:1.7">Vidraçaria e esquadrias de alto padrão. Mede, produz e instala — com equipe própria e garantia por escrito.</p>
       </div>
       <div>
-        <h4>Serviços</h4>
-        <a href="#servicos">Box para banheiro</a><a href="#servicos">Espelhos sob medida</a><a href="#servicos">Envidraçamento de sacada</a><a href="#servicos">Guarda-corpo de vidro</a><a href="#servicos">Portas e janelas</a>
+        <h4>Sistemas</h4>
+        <a href="#servicos">Box de banheiro</a><a href="#servicos">Sacadas</a><a href="#servicos">Espelhos</a><a href="#servicos">Fachadas</a><a href="#servicos">Guarda-corpo</a>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <p>Porto Alegre e Região Metropolitana<br>Vale do Sinos · Serra Gaúcha<br>Seg–Sex 8h–18h · Sáb 8h–12h</p>
       </div>
       <div>
         <h4>Contato</h4>
-        <a href="#orcamento">Pedir orçamento</a>
         <a href="https://wa.me/5551999999999" target="_blank" rel="noopener">WhatsApp (51) 99999-9999</a>
-        <p style="padding-top:.2rem">Seg a sex, 8h–18h · Sáb, 8h–12h<br>Endereço ilustrativo nesta demonstração</p>
+        <a href="#simulador">Simulador de projeto</a>
+        <a href="#faq">Dúvidas frequentes</a>
       </div>
     </div>
-    <p class="demo-note">Conceito demonstrativo criado pela Agência Hineni — nome, fotos e valores ilustrativos.</p>
+    <div class="foot-bottom">
+      <span>© PRISMA VIDRO ARQUITETÔNICO — EMPRESA FICTÍCIA</span>
+      <span>PRÉVIA DEMONSTRATIVA · AGÊNCIA HINENI</span>
+      <span>FOTOS: UNSPLASH</span>
+    </div>
   </div>
 </footer>
 
-<a class="wa-float" href="#orcamento" aria-label="Pedir orçamento pelo WhatsApp">💬 Pedir orçamento</a>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada">
-  <button class="lb-close" id="lbClose" aria-label="Fechar">×</button>
-  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
-</div>
+<a class="wa-float" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20vidro%20sob%20medida." target="_blank" rel="noopener"><span class="pulse"></span>Orçamento no WhatsApp</a>
 
 <script>
-const WA = "5551999999999";
-const SERVICES = [
- {id:"box", name:"Box para banheiro", desc:"Vidro temperado sob medida, com vedação bem resolvida e ferragem que não enferruja no vapor do banho.", tags:["De correr","De canto","Piso ao teto"], img:"photo-1584622650111-993a426fbf0a"},
- {id:"espelho", name:"Espelhos sob medida", desc:"Para banheiro, quarto e sala, com lapidação, bisotê e opção de iluminação LED embutida.", tags:["Com LED","Bisotado","Corpo inteiro"], img:"photo-1552321554-5fefe8c9ef14"},
- {id:"sacada", name:"Envidraçamento de sacada", desc:"Cortina de vidro que protege do vento e da chuva sem fechar a vista — no padrão do seu condomínio.", tags:["Cortina de vidro","Retrátil","Área gourmet"], img:"photo-1600210492486-724fe5c67fb0"},
- {id:"guarda-corpo", name:"Guarda-corpo de vidro", desc:"Segurança com leveza visual para escadas, sacadas, mezaninos e piscinas, em vidro de segurança.", tags:["Escadas","Sacadas","Piscinas"], img:"photo-1600585154340-be6161a56a0c"},
- {id:"portas-janelas", name:"Portas e janelas de vidro", desc:"Portas de correr, de abrir e pivotantes e janelas em vidro temperado com esquadria de alumínio.", tags:["De correr","Pivotante","Esquadrias"], img:"photo-1600607687939-ce8a6c25118c"},
- {id:"divisorias", name:"Divisórias e coberturas", desc:"Divisórias de ambiente, fachadas, coberturas e tampos de vidro para casa, loja e escritório.", tags:["Divisórias","Fachadas","Coberturas"], img:"photo-1618221195710-dd6b41faaea6"}
+const WA='5551999999999';
+const fmtBRL=v=>'R$ '+(Math.round(v/10)*10).toLocaleString('pt-BR');
+const fmtNum=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ---------- ticker ---------- */
+const tickItems=['Box de banheiro','Envidraçamento de sacada','Espelhos sob medida','Fachadas de vidro','Guarda-corpo','Divisórias','Esquadrias slim'];
+const tickHTML=tickItems.map((t,i)=>`<span>&nbsp;&nbsp;<b>0${i+1}</b>&nbsp;&nbsp;${t}&nbsp;&nbsp;·</span>`).join('');
+document.getElementById('ticker').innerHTML=tickHTML+tickHTML;
+
+/* ---------- serviços ---------- */
+const SERVICES=[
+ {n:'01',name:'Box de banheiro',sim:'box',img:'assets/box.jpg',alt:'Box de vidro temperado transparente em banheiro contemporâneo',
+  desc:'Frontal, de canto ou piso-ao-teto, com roldanas aparentes ou perfil slim. Vedação completa: a água fica dentro, o banheiro seco fora.',
+  spec:'Temperado <b>8–10 mm</b><br>Correr · abrir · articulado<br>NBR <b>14207</b>'},
+ {n:'02',name:'Sacada envidraçada',sim:'sacada',img:'assets/sacada.jpg',alt:'Sala ampla com grandes janelas de vidro e vista aberta',
+  desc:'Cortina de vidro retrátil que abre a sacada inteira ou fecha contra chuva, vento e barulho — no padrão exigido pelo seu condomínio.',
+  spec:'Retrátil <b>sem perfil vertical</b><br>Vedação acústica<br>NBR <b>16259</b>'},
+ {n:'03',name:'Espelhos sob medida',sim:'espelho',img:'assets/espelho.jpg',alt:'Banheiro claro com espelho amplo sobre a bancada e banheira',
+  desc:'Do lavabo ao closet de corpo inteiro: lapidação, bisotê, LED embutido e antiembaçante. Cortado no milímetro do seu móvel.',
+  spec:'Lapidação · bisotê · <b>LED</b><br>Antiembaçante opcional<br>Até <b>3,00 m</b> peça única'},
+ {n:'04',name:'Fachadas & grandes vãos',sim:'fachada',img:'assets/casa-entardecer.jpg',alt:'Casa moderna ao entardecer com fachada envidraçada iluminada',
+  desc:'Pele de vidro, painéis fixos e portas de correr de grande formato para integrar dentro e fora sem moldura pesando na arquitetura.',
+  spec:'Vão livre até <b>6,00 m</b><br>Controle solar opcional<br>NBR <b>7199</b>'},
+ {n:'05',name:'Guarda-corpo de vidro',sim:'fachada',img:'assets/guarda-corpo.jpg',alt:'Piscina com guarda-corpo de vidro transparente e casa ao fundo',
+  desc:'Proteção que não vira grade: escadas, mezaninos, sacadas e piscinas com vidro de segurança e fixação pontual ou perfil embutido.',
+  spec:'Laminado/temperado <b>10–12 mm</b><br>Fixação pontual inox<br>NBR <b>14718</b>'},
+ {n:'06',name:'Divisórias & portas',sim:'fachada',img:'assets/divisoria.jpg',alt:'Sala de jantar separada por divisória de vidro com perfil preto',
+  desc:'Home office, closet e ambientes integrados com divisória de vidro e perfil preto fosco — luz atravessa, o ruído não.',
+  spec:'Perfil <b>preto fosco</b> slim<br>Porta de correr ou pivotante<br>Jateado p/ privacidade'},
 ];
-const GALLERY = [
- {cat:"banheiro", title:"Box de vidro temperado", sub:"Banheiro sob medida", img:"photo-1620626011761-996317b8d101"},
- {cat:"banheiro", title:"Espelho e box combinando", sub:"Acabamento cromado", img:"photo-1600566753086-00f18fb6b3ea"},
- {cat:"sacada", title:"Varanda envidraçada", sub:"Vista livre, proteção total", img:"photo-1512917774080-9991f1c4c750"},
- {cat:"sacada", title:"Fechamento de área externa", sub:"Vidro temperado", img:"photo-1600047509807-ba8f99d2cdde"},
- {cat:"ambiente", title:"Divisória de vidro", sub:"Ambientes integrados", img:"photo-1616486338812-3dadae4b4ace"},
- {cat:"ambiente", title:"Portas e painéis de vidro", sub:"Luz natural o dia todo", img:"photo-1600607687920-4e2a09cf159d"}
+document.getElementById('svcList').innerHTML=SERVICES.map(s=>`
+ <button class="svc rv" data-sim="${s.sim}" aria-label="Simular ${s.name}">
+   <span class="num">/${s.n}</span>
+   <span class="svc-head"><h3>${s.name}</h3><span class="spec">${s.spec}</span></span>
+   <p>${s.desc}</p>
+   <span class="thumb"><img src="${s.img}" alt="${s.alt}" loading="lazy"></span>
+   <span class="go">Simular <i>→</i></span>
+ </button>`).join('');
+
+/* ---------- obras ---------- */
+const WORKS=[
+ {cls:'w-a',cat:'residencial',img:'assets/living.jpg',alt:'Living amplo com parede de vidro e vista para o jardim',t:'Living integrado',s:'Painéis de correr · 10 mm'},
+ {cls:'w-b',cat:'banho',img:'assets/box.jpg',alt:'Box de vidro em banheiro com bancada dupla',t:'Box piso-ao-teto',s:'Temperado 8 mm · perfil preto'},
+ {cls:'w-c',cat:'banho',img:'assets/espelho-redondo.jpg',alt:'Sala de jantar com espelho redondo grande na parede',t:'Espelho redondo',s:'Ø 1,40 m · lapidação'},
+ {cls:'w-d',cat:'residencial',img:'assets/esquadria-quarto.jpg',alt:'Quarto com esquadria preta de vidro do piso ao teto',t:'Esquadria slim',s:'Perfil preto · trilho embutido'},
+ {cls:'w-e',cat:'fachada',img:'assets/fachada.jpg',alt:'Edifício contemporâneo com fachada de vidro',t:'Fachada corporativa',s:'Pele de vidro · controle solar'},
+ {cls:'w-f',cat:'fachada',img:'assets/arquitetura.jpg',alt:'Torres de vidro vistas de baixo contra o céu',t:'Grandes vãos urbanos',s:'Cálculo de vento · NBR 7199'},
 ];
-const imgUrl = (id,w)=>`assets/${id}.jpg`;
-const $ = s=>document.querySelector(s);
-
-/* menu mobile */
-$("#burger").addEventListener("click",()=>$("#menu").classList.toggle("open"));
-document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>$("#menu").classList.remove("open")));
-
-/* cards de serviço */
-$("#serviceCards").innerHTML = SERVICES.map(s=>`
- <article class="card">
-   <img src="${imgUrl(s.img,900)}" alt="${s.name}" loading="lazy">
-   <div class="card-body">
-     <h3>${s.name}</h3><p>${s.desc}</p>
-     <div class="tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
-     <button class="btn btn-teal" data-service="${s.id}">Pedir orçamento</button>
-   </div>
- </article>`).join("");
-
-/* opções do passo 1 */
-$("#serviceOpts").innerHTML = SERVICES.map(s=>`
- <button type="button" class="opt" data-service="${s.id}">${s.name}<small>${s.tags.join(" · ")}</small></button>`).join("");
-
-let selectedService = "";
-function selectService(id){
-  selectedService = id;
-  document.querySelectorAll("#serviceOpts .opt").forEach(o=>o.classList.toggle("sel",o.dataset.service===id));
-  hideErr();
-}
-document.querySelectorAll("#serviceOpts .opt").forEach(o=>o.addEventListener("click",()=>selectService(o.dataset.service)));
-document.querySelectorAll("#serviceCards [data-service]").forEach(b=>b.addEventListener("click",()=>{
-  selectService(b.dataset.service); goStep(1);
-  document.getElementById("orcamento").scrollIntoView?.({behavior:"smooth"});
-}));
-
-/* galeria + filtro + lightbox */
-function renderGallery(f){
-  $("#gallery").innerHTML = GALLERY.filter(g=>f==="todos"||g.cat===f).map(g=>`
-   <button class="g-item" data-img="${imgUrl(g.img,1400)}" data-cap="${g.title} — ${g.sub}">
-     <img src="${imgUrl(g.img,900)}" alt="${g.title}" loading="lazy">
-     <span>${g.title}<small>${g.sub}</small></span>
-   </button>`).join("");
-  document.querySelectorAll(".g-item").forEach(el=>el.addEventListener("click",()=>{
-    $("#lbImg").src = el.dataset.img; $("#lbImg").alt = el.dataset.cap;
-    $("#lbCap").textContent = el.dataset.cap;
-    $("#lightbox").classList.add("on");
-  }));
-}
-renderGallery("todos");
-$("#filters").addEventListener("click",e=>{
-  const b = e.target.closest("button"); if(!b) return;
-  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
-  renderGallery(b.dataset.f);
+document.getElementById('works').innerHTML=WORKS.map((w,i)=>`
+ <figure class="work ${w.cls} rv" data-cat="${w.cat}">
+   <div class="ph"><div class="in"><img src="${w.img}" alt="${w.alt}" loading="lazy"></div></div>
+   <figcaption><span><b>Fig. 0${i+1}</b> — ${w.t}</span><span>${w.s}</span></figcaption>
+ </figure>`).join('');
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  document.getElementById('works').classList.toggle('filtered',f!=='todos');
+  document.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide',f!=='todos'&&w.dataset.cat!==f));
 });
-const closeLb = ()=>$("#lightbox").classList.remove("on");
-$("#lbClose").addEventListener("click",closeLb);
-$("#lightbox").addEventListener("click",e=>{ if(e.target.id==="lightbox") closeLb(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeLb(); });
 
-/* área calculada */
-function areaM2(){
-  const l=parseFloat($("#largura").value), a=parseFloat($("#altura").value), q=parseInt($("#qtd").value)||1;
-  if(!(l>0&&a>0)) return null;
-  return (l/100)*(a/100)*q;
-}
-function refreshArea(){
-  const area = areaM2(), box = $("#areaBox");
-  if(area){ box.style.display="block"; box.innerHTML=`Área aproximada de vidro: <b>${area.toFixed(2).replace(".",",")} m²</b> — isso já ajuda a vidraçaria a estimar seu orçamento.`; }
-  else box.style.display="none";
-}
-["largura","altura","qtd"].forEach(id=>$("#"+id).addEventListener("input",refreshArea));
+/* ---------- FAQ ---------- */
+const FAQ=[
+ ['O orçamento é gratuito? Preciso receber visita para saber o preço?',
+  'A faixa de investimento sai aqui no simulador ou pelo WhatsApp, só com foto e medida aproximada — sem visita. A medição no local, que fecha o valor exato, também é gratuita e agendada no seu horário.'],
+ ['Por que vocês medem de novo se eu já passei a medida?',
+  'Porque vidro temperado não pode ser cortado, furado ou lixado depois de pronto. Um centímetro de diferença no prumo da parede inviabiliza a peça. A medição técnica confere prumo, nível e esquadro para a produção sair exata.'],
+ ['Qual espessura de vidro eu preciso?',
+  'Box e sacada usam temperado de 8 mm na maioria dos vãos (10 mm quando o vão é amplo). Guarda-corpo pede 10–12 mm laminado/temperado. Fachadas são calculadas pelo tamanho do vão e pela pressão do vento, conforme a NBR 7199. No simulador você pode comparar o impacto de cada espessura.'],
+ ['Moro em apartamento. O condomínio pode barrar?',
+  'Sacada envidraçada segue a NBR 16259 e o padrão definido pelo condomínio (cor do vidro e do perfil). A gente verifica esse padrão antes de orçar e considera horário de obra e tamanho do elevador no projeto — para não ter retrabalho nem notificação.'],
+ ['Qual o prazo e a garantia?',
+  'Box e espelhos: 7 a 10 dias úteis após a medição. Sacadas e fachadas: 15 a 25 dias úteis, conforme o tamanho. Instalação com garantia de 5 anos por escrito, incluindo vedação e regulagem das ferragens.'],
+];
+document.getElementById('faqList').innerHTML=FAQ.map(([q,a])=>`
+ <div class="faq-item"><button aria-expanded="false">${q}<span class="pm">+</span></button>
+ <div class="faq-a"><p>${a}</p></div></div>`).join('');
+document.getElementById('faqList').addEventListener('click',e=>{
+  const btn=e.target.closest('button'); if(!btn)return;
+  const item=btn.parentElement, ans=item.querySelector('.faq-a'), open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=0;x.querySelector('button').setAttribute('aria-expanded','false')});
+  if(!open){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';btn.setAttribute('aria-expanded','true')}
+});
 
-/* wizard */
-const LABELS = ["Passo 1 de 4 · Serviço","Passo 2 de 4 · Medidas e vidro","Passo 3 de 4 · Local e contato","Passo 4 de 4 · Conferir e enviar"];
-let step = 1;
-function showErr(msg){ const e=$("#err"); e.textContent=msg; e.classList.add("on"); }
-function hideErr(){ $("#err").classList.remove("on"); }
-function goStep(n){
-  step = n; hideErr();
-  document.querySelectorAll(".fstep").forEach(s=>s.classList.toggle("on",+s.dataset.step===n));
-  document.querySelectorAll("#progress i").forEach((bar,i)=>bar.classList.toggle("on",i<n));
-  $("#stepLabel").textContent = LABELS[n-1];
-  $("#backBtn").style.visibility = n===1 ? "hidden" : "visible";
-  $("#nextBtn").style.display = n===4 ? "none" : "";
-  if(n===4) buildSummary();
-}
-function markBad(id,bad){ $("#f-"+id).classList.toggle("bad",bad); return !bad; }
-function validate(n){
-  if(n===1){
-    if(!selectedService){ showErr("Escolha o serviço para continuar — é rapidinho."); return false; }
-  }
-  if(n===2){
-    const l=parseFloat($("#largura").value), a=parseFloat($("#altura").value);
-    let ok = markBad("largura",!(l>=10&&l<=3000));
-    ok = markBad("altura",!(a>=10&&a<=3000)) && ok;
-    if(!ok){ showErr("Informe a largura e a altura aproximadas do vão, em centímetros (ex.: 120 × 190). Sem medida não dá para estimar."); return false; }
-  }
-  if(n===3){
-    let ok = markBad("cidade",!$("#cidade").value.trim());
-    ok = markBad("bairro",!$("#bairro").value.trim()) && ok;
-    ok = markBad("nome",$("#nome").value.trim().length<2) && ok;
-    const digits = $("#fone").value.replace(/\D/g,"");
-    ok = markBad("fone",!(digits.length>=10&&digits.length<=13)) && ok;
-    if(!ok){ showErr("Confira cidade, bairro, seu nome e um WhatsApp válido com DDD — é por ele que o orçamento volta."); return false; }
-  }
-  return true;
-}
-$("#nextBtn").addEventListener("click",()=>{ if(validate(step)) goStep(step+1); });
-$("#backBtn").addEventListener("click",()=>goStep(step-1));
+/* ---------- simulador ---------- */
+const SIM={
+ box:    {label:'Box',full:'Box de banheiro',base:890,min:1200,lead:'7–10 <small>dias úteis</small>',w:[60,300],h:[150,270],preset:[120,195]},
+ sacada: {label:'Sacada',full:'Envidraçamento de sacada',base:1080,min:2800,lead:'15–20 <small>dias úteis</small>',w:[150,800],h:[170,330],preset:[420,240]},
+ espelho:{label:'Espelho',full:'Espelho sob medida',base:640,min:650,lead:'5–8 <small>dias úteis</small>',w:[40,320],h:[50,300],preset:[150,100]},
+ fachada:{label:'Fachada',full:'Fachada / grande vão',base:1620,min:6000,lead:'20–25 <small>dias úteis</small>',w:[200,800],h:[200,450],preset:[500,300]},
+};
+const GLASS=[
+ {id:'incolor',label:'Incolor',mult:1,fill:'rgba(127,198,222,.16)',sw:'linear-gradient(135deg,#cfe9f2,#8fc3d8)'},
+ {id:'extra',label:'Extra-clear',mult:1.18,fill:'rgba(235,248,252,.10)',sw:'linear-gradient(135deg,#ffffff,#dff2f8)'},
+ {id:'fume',label:'Fumê',mult:1.08,fill:'rgba(52,64,76,.55)',sw:'#3c4854'},
+ {id:'bronze',label:'Bronze',mult:1.08,fill:'rgba(176,116,62,.42)',sw:'#a8743e'},
+ {id:'jateado',label:'Jateado',mult:1.12,fill:'rgba(226,236,240,.82)',sw:'#e2ecf0'},
+];
+const THICK=[{v:8,mult:1},{v:10,mult:1.14},{v:12,mult:1.30}];
+const FINISH=[
+ {id:'preto',label:'Preto fosco',add:0,stroke:'#0a1219',sw:'#10181f'},
+ {id:'branco',label:'Branco',add:0,stroke:'#e6edf0',sw:'#eef3f5'},
+ {id:'cromado',label:'Cromado',add:90,stroke:'#a9bfca',sw:'linear-gradient(135deg,#e8f0f3,#8fa8b5)'},
+ {id:'bronze',label:'Bronze escovado',add:140,stroke:'#b0824f',sw:'#a97c50'},
+];
+const state={service:'box',w:120,h:195,glass:'incolor',thick:8,finish:'preto'};
+const $=id=>document.getElementById(id);
 
-function collect(){
-  const s = SERVICES.find(x=>x.id===selectedService);
-  const area = areaM2();
-  return {
-    servico: s ? s.name : "",
-    modelo: $("#modelo").value || "Quero sugestão",
-    largura: $("#largura").value, altura: $("#altura").value,
-    qtd: $("#qtd").value || "1",
-    area: area ? area.toFixed(2).replace(".",",")+" m²" : "",
-    vidro: $("#vidro").value || "Quero sugestão",
-    perfil: $("#perfil").value || "Quero sugestão",
-    prazo: $("#prazo").value || "Sem pressa definida",
-    cidade: $("#cidade").value.trim(), bairro: $("#bairro").value.trim(),
-    nome: $("#nome").value.trim(), fone: $("#fone").value.trim(),
-    obs: $("#obs").value.trim(), foto: $("#foto").value
+$('segService').innerHTML=Object.entries(SIM).map(([k,v])=>`<button data-v="${k}" class="${k===state.service?'on':''}"><small>Sistema</small>${v.label}</button>`).join('');
+$('pillsGlass').innerHTML=GLASS.map(g=>`<button data-v="${g.id}" class="${g.id===state.glass?'on':''}"><span class="sw" style="background:${g.sw}"></span>${g.label}</button>`).join('');
+$('pillsThick').innerHTML=THICK.map(t=>`<button data-v="${t.v}" class="${t.v===state.thick?'on':''}">${t.v} mm</button>`).join('');
+$('pillsFinish').innerHTML=FINISH.map(f=>`<button data-v="${f.id}" class="${f.id===state.finish?'on':''}"><span class="sw" style="background:${f.sw}"></span>${f.label}</button>`).join('');
+
+function setRangeFill(r){const p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--fill',p+'%')}
+function syncDimUI(){
+  const s=SIM[state.service];
+  for(const [rg,inp,lim,val] of [['rgW','inW',s.w,state.w],['rgH','inH',s.h,state.h]]){
+    const r=$(rg); r.min=lim[0]; r.max=lim[1]; r.value=val; setRangeFill(r);
+    const i=$(inp); i.min=lim[0]; i.max=lim[1]; i.value=val;
+  }
+}
+function bindPills(id,key,parse=v=>v){
+  $(id).addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    state[key]=parse(b.dataset.v);
+    $(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    update();
+  });
+}
+bindPills('pillsGlass','glass'); bindPills('pillsFinish','finish');
+bindPills('pillsThick','thick',Number);
+$('segService').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  selectService(b.dataset.v,true);
+});
+function selectService(key,preset){
+  state.service=key;
+  document.querySelectorAll('#segService button').forEach(x=>x.classList.toggle('on',x.dataset.v===key));
+  if(preset){state.w=SIM[key].preset[0];state.h=SIM[key].preset[1];}
+  syncDimUI(); update();
+}
+document.querySelectorAll('.svc').forEach(el=>el.addEventListener('click',()=>{
+  selectService(el.dataset.sim,true);
+  document.getElementById('simulador').scrollIntoView({behavior:'smooth'});
+}));
+for(const [rg,inp,key] of [['rgW','inW','w'],['rgH','inH','h']]){
+  $(rg).addEventListener('input',e=>{state[key]=+e.target.value;$(inp).value=state[key];setRangeFill(e.target);update()});
+  $(inp).addEventListener('change',e=>{
+    const lim=SIM[state.service][key];
+    state[key]=Math.min(lim[1],Math.max(lim[0],+e.target.value||lim[0]));
+    syncDimUI(); update();
+  });
+}
+
+/* desenho técnico animado */
+let cur={w:state.w,h:state.h}, raf=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){
+  const {service,w,h}=state;
+  const glass=GLASS.find(g=>g.id===state.glass), fin=FINISH.find(f=>f.id===state.finish);
+  const dw=reduced?w:cur.w, dh=reduced?h:cur.h;
+  const AW=520,AH=318,scale=Math.min(AW/dw,AH/dh);
+  const pw=dw*scale, ph=dh*scale, x=(720-pw)/2, y=92+(AH-ph)/2;
+  const ink='#c7d6df', dim='#7fc6de', faint='#4d6373';
+  let inner='';
+  const panel=(px,py,pwid,phei,extra='')=>`<rect x="${px}" y="${py}" width="${pwid}" height="${phei}" fill="${glass.fill}" stroke="${fin.stroke}" stroke-width="3" ${extra}/>`;
+  if(service==='box'){
+    const fw=pw*0.46;
+    inner=panel(x,y,fw,ph)+panel(x+fw,y,pw-fw,ph)
+      +`<line x1="${x-8}" y1="${y-9}" x2="${x+pw+8}" y2="${y-9}" stroke="${fin.stroke}" stroke-width="3"/>`
+      +`<circle cx="${x+fw+14}" cy="${y+ph/2-26}" r="3.5" fill="${dim}"/><circle cx="${x+fw+14}" cy="${y+ph/2+26}" r="3.5" fill="${dim}"/>`
+      +`<line x1="${x+fw+14}" y1="${y+ph/2-26}" x2="${x+fw+14}" y2="${y+ph/2+26}" stroke="${dim}" stroke-width="2.5"/>`
+      +`<text x="${x+fw/2}" y="${y+ph-14}" fill="${faint}" font-family="IBM Plex Mono" font-size="10" letter-spacing="2" text-anchor="middle">FIXO</text>`
+      +`<text x="${x+fw+(pw-fw)/2}" y="${y+ph-14}" fill="${faint}" font-family="IBM Plex Mono" font-size="10" letter-spacing="2" text-anchor="middle">PORTA</text>`;
+  }else if(service==='sacada'){
+    const n=Math.max(2,Math.min(6,Math.round(w/90))), step=pw/n;
+    for(let i=0;i<n;i++) inner+=panel(x+i*step,y,step,ph);
+    inner+=`<line x1="${x-10}" y1="${y-10}" x2="${x+pw+10}" y2="${y-10}" stroke="${fin.stroke}" stroke-width="3"/><line x1="${x-10}" y1="${y+ph+10}" x2="${x+pw+10}" y2="${y+ph+10}" stroke="${fin.stroke}" stroke-width="3"/>`
+      +`<text x="${x+pw/2}" y="${y+ph+34}" fill="${faint}" font-family="IBM Plex Mono" font-size="10" letter-spacing="2" text-anchor="middle">${n} FOLHAS RETRÁTEIS</text>`;
+  }else if(service==='espelho'){
+    inner=panel(x,y,pw,ph)
+      +`<rect x="${x+13}" y="${y+13}" width="${pw-26}" height="${ph-26}" fill="none" stroke="${dim}" stroke-width="1.6" stroke-dasharray="5 5"/>`
+      +`<text x="${x+pw/2}" y="${y+ph/2+4}" fill="${faint}" font-family="IBM Plex Mono" font-size="10" letter-spacing="3" text-anchor="middle">LED PERIMETRAL</text>`;
+  }else{
+    const cols=Math.max(2,Math.min(6,Math.round(w/130))), rows=h>260?2:1;
+    for(let c=0;c<cols;c++)for(let r=0;r<rows;r++) inner+=panel(x+c*pw/cols,y+r*ph/rows,pw/cols,ph/rows);
+    inner+=`<text x="${x+pw/2}" y="${y+ph+34}" fill="${faint}" font-family="IBM Plex Mono" font-size="10" letter-spacing="2" text-anchor="middle">MALHA ${cols} × ${rows} · PELE DE VIDRO</text>`;
+  }
+  const shine=`<clipPath id="clip"><rect x="${x}" y="${y}" width="${pw}" height="${ph}"/></clipPath>
+    <g clip-path="url(#clip)"><polygon points="${x+pw*0.18},${y+ph} ${x+pw*0.52},${y} ${x+pw*0.66},${y} ${x+pw*0.32},${y+ph}" fill="rgba(255,255,255,.07)"/></g>`;
+  const cotaTop=`<g stroke="${dim}" stroke-width="1">
+      <line x1="${x}" y1="${y-30}" x2="${x+pw}" y2="${y-30}"/>
+      <line x1="${x}" y1="${y-38}" x2="${x}" y2="${y-22}"/><line x1="${x+pw}" y1="${y-38}" x2="${x+pw}" y2="${y-22}"/>
+      <line x1="${x}" y1="${y-22}" x2="${x}" y2="${y-4}" stroke="${faint}" stroke-dasharray="3 4"/>
+      <line x1="${x+pw}" y1="${y-22}" x2="${x+pw}" y2="${y-4}" stroke="${faint}" stroke-dasharray="3 4"/></g>
+    <rect x="${x+pw/2-52}" y="${y-44}" width="104" height="26" fill="#13202b"/>
+    <text x="${x+pw/2}" y="${y-26}" fill="${dim}" font-family="IBM Plex Mono" font-size="15" font-weight="600" text-anchor="middle">${(w*10).toLocaleString('pt-BR')} mm</text>`;
+  const cotaSide=`<g stroke="${dim}" stroke-width="1">
+      <line x1="${x+pw+34}" y1="${y}" x2="${x+pw+34}" y2="${y+ph}"/>
+      <line x1="${x+pw+26}" y1="${y}" x2="${x+pw+42}" y2="${y}"/><line x1="${x+pw+26}" y1="${y+ph}" x2="${x+pw+42}" y2="${y+ph}"/>
+      <line x1="${x+pw+4}" y1="${y}" x2="${x+pw+26}" y2="${y}" stroke="${faint}" stroke-dasharray="3 4"/>
+      <line x1="${x+pw+4}" y1="${y+ph}" x2="${x+pw+26}" y2="${y+ph}" stroke="${faint}" stroke-dasharray="3 4"/></g>
+    <text transform="rotate(-90 ${x+pw+56} ${y+ph/2})" x="${x+pw+56}" y="${y+ph/2}" fill="${dim}" font-family="IBM Plex Mono" font-size="15" font-weight="600" text-anchor="middle">${(h*10).toLocaleString('pt-BR')} mm</text>`;
+  $('drawing').innerHTML=`<svg viewBox="0 0 720 500" role="img" aria-label="Elevação de ${SIM[service].full}, ${w} por ${h} centímetros">
+    <text x="26" y="34" fill="${faint}" font-family="IBM Plex Mono" font-size="11" letter-spacing="2">TEMPERADO ${state.thick} MM · ${glass.label.toUpperCase()}</text>
+    <text x="694" y="34" fill="${faint}" font-family="IBM Plex Mono" font-size="11" letter-spacing="2" text-anchor="end">PERFIL ${fin.label.toUpperCase()}</text>
+    <line x1="26" y1="462" x2="694" y2="462" stroke="${faint}" stroke-width="1"/>
+    ${Array.from({length:22},(_,i)=>`<line x1="${34+i*30}" y1="462" x2="${24+i*30}" y2="474" stroke="${faint}" stroke-width="1"/>`).join('')}
+    ${cotaTop}${inner}${shine}${cotaSide}
+  </svg>`;
+}
+function animateDraw(){
+  if(reduced){draw();return}
+  cancelAnimationFrame(raf);
+  const step=()=>{
+    cur.w+=(state.w-cur.w)*0.16; cur.h+=(state.h-cur.h)*0.16;
+    if(Math.abs(state.w-cur.w)<0.6&&Math.abs(state.h-cur.h)<0.6){cur={w:state.w,h:state.h};draw();return}
+    draw(); raf=requestAnimationFrame(step);
   };
+  raf=requestAnimationFrame(step);
 }
-function buildSummary(){
-  const d = collect();
-  const rows = [
-    ["Serviço", d.servico],["Modelo / abertura", d.modelo],
-    ["Medidas aprox.", `${d.largura} × ${d.altura} cm`],
-    ["Quantidade", d.qtd + (d.qtd==="1"?" peça":" peças")],
-    ["Área de vidro", d.area],["Vidro", d.vidro],["Perfil / ferragem", d.perfil],
-    ["Prazo desejado", d.prazo],["Local", `${d.bairro} — ${d.cidade}`],
-    ["Nome", d.nome],["WhatsApp", d.fone],
-    ["Foto do local", d.foto.startsWith("Sim") ? "Vou anexar no WhatsApp" : "Ainda não tenho"]
-  ];
-  if(d.obs) rows.push(["Observações", d.obs]);
-  $("#summary").innerHTML = rows.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("");
-  const lines = [
-    "Olá, Cristal Prime Vidros! Quero um orçamento.",
-    "",
-    `• Serviço: ${d.servico}`,
-    `• Modelo/abertura: ${d.modelo}`,
-    `• Medidas aproximadas do vão: ${d.largura} × ${d.altura} cm`,
-    `• Quantidade: ${d.qtd} peça(s) — área aprox. de vidro: ${d.area}`,
-    `• Tipo/cor do vidro: ${d.vidro}`,
-    `• Perfil/ferragem: ${d.perfil}`,
-    `• Prazo desejado: ${d.prazo}`,
-    `• Local: ${d.bairro} — ${d.cidade}`,
-    `• Nome: ${d.nome}`,
-    `• Meu WhatsApp: ${d.fone}`,
-    `• Foto do local: ${d.foto}`
-  ];
-  if(d.obs) lines.push(`• Observações: ${d.obs}`);
-  lines.push("","Podem me passar a estimativa e agendar a medição? Obrigado!");
-  $("#waSend").href = `https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+function update(){
+  const s=SIM[state.service];
+  const glass=GLASS.find(g=>g.id===state.glass), fin=FINISH.find(f=>f.id===state.finish);
+  const thick=THICK.find(t=>t.v===state.thick);
+  const area=state.w*state.h/10000, perim=2*(state.w+state.h)/100;
+  const weight=area*state.thick*2.5;
+  let price=Math.max(s.min, area*s.base*glass.mult*thick.mult + area*fin.add);
+  const lo=price*0.92, hi=price*1.14;
+  $('drawTitle').textContent=s.full;
+  $('roArea').innerHTML=fmtNum(area)+' <small>m²</small>';
+  $('roPerim').innerHTML=fmtNum(perim)+' <small>m</small>';
+  $('roWeight').innerHTML=fmtNum(weight,0)+' <small>kg</small>';
+  $('roLead').innerHTML=s.lead;
+  $('priceRange').textContent=fmtBRL(lo)+' – '+fmtBRL(hi);
+  $('priceNote').textContent=`${s.full} · ${state.w} × ${state.h} cm · vidro ${glass.label.toLowerCase()} ${state.thick} mm · perfil ${fin.label.toLowerCase()}. Inclui instalação; valor final por escrito após medição gratuita.`;
+  const msg=`Olá! Simulei um projeto no site da PRISMA:\n\n• Sistema: ${s.full}\n• Medidas do vão: ${state.w} × ${state.h} cm (${fmtNum(area)} m²)\n• Vidro: ${glass.label}, ${state.thick} mm\n• Acabamento do perfil: ${fin.label}\n• Faixa ilustrativa: ${fmtBRL(lo)} – ${fmtBRL(hi)}\n\nPodem agendar a medição gratuita? Vou anexar uma foto do local.`;
+  $('waSend').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  animateDraw();
 }
-$("#quoteForm").addEventListener("submit",e=>e.preventDefault());
+syncDimUI(); update();
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>

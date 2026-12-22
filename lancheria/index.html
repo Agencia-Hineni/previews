@@ -161,11 +161,11 @@
   .section-title{font-size:16.5px;font-weight:800;margin:22px 0 12px}
   .section-title:first-child{margin-top:2px}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .seg label{cursor:pointer}
+  .seg label{cursor:pointer;min-width:0}
   .seg input{position:absolute;opacity:0;pointer-events:none}
-  .seg .seg-card{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;text-align:center;transition:all .15s}
+  .seg .seg-card{display:block;height:100%;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;text-align:center;transition:all .15s}
   .seg .seg-card b{display:block;font-size:15.5px}
-  .seg .seg-card small{color:var(--muted);font-size:12.5px}
+  .seg .seg-card small{display:block;margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.35}
   .seg input:checked + .seg-card{border-color:var(--brand);background:#fdf1ea;box-shadow:0 4px 14px rgba(179,58,18,.14)}
   .seg input:focus-visible + .seg-card{outline:2px solid var(--accent);outline-offset:2px}
   .field{margin-bottom:12px}
