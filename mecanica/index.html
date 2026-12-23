@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>APEX — Mecânica &amp; Diagnóstico | Revisão, Freios, Suspensão e Orçamento Online</title>
+<meta name="description" content="Oficina mecânica com diagnóstico computadorizado, revisão completa, freios e suspensão. Monte seu pedido de orçamento online e receba a resposta no WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0d0f; --bg2:#121317; --panel:#17181d; --panel2:#1d1f26;
+  --ink:#f4f2ec; --ink2:#c8c5bc; --muted:#8f8c84;
+  --line:rgba(244,242,236,.12); --line2:rgba(244,242,236,.22);
+  --acc:#ff6a00; --acc-d:#e05a00; --ok:#25d366;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Archivo',Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--acc);color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4.5vw,64px);position:relative}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
+h2{font-size:clamp(32px,4.4vw,58px);font-weight:900;letter-spacing:-.03em;line-height:.98;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--acc)}
+section{position:relative}
+.sec-head{padding:clamp(64px,8vw,110px) 0 40px}
+.sec-head p.lead{margin-top:18px;font-size:17px;line-height:1.6;color:var(--ink2);max-width:600px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marquee-track{animation:none!important}html{scroll-behavior:auto}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(12,13,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.06em;font-size:20px}
+.logo-mark{width:34px;height:34px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.logo small{display:block;font-family:var(--mono);font-weight:500;font-size:9px;letter-spacing:.28em;color:var(--muted)}
+nav{display:flex;gap:30px;font-size:14px;font-weight:600;color:var(--ink2)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;padding:14px 26px;border-radius:4px;transition:background .25s,transform .25s}
+.btn:hover{background:var(--acc-d);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn.wa{background:var(--ok);color:#062b16}
+.btn.wa:hover{background:#1fb857}
+.hbar .btn{padding:11px 20px;font-size:14px}
+@media(max-width:860px){nav{display:none}}
+
+/* hero */
+.hero{padding:150px 0 0;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(44px,6.2vw,88px);font-weight:900;line-height:.94;letter-spacing:-.035em;text-transform:uppercase;margin:22px 0 20px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.sub{font-size:18px;line-height:1.6;color:var(--ink2);max-width:520px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-proof{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-proof b{font-size:26px;font-weight:900;display:block}
+.hero-proof span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-img{position:relative}
+.hero-img img{width:100%;height:clamp(340px,52vh,560px);object-fit:cover;border-radius:6px}
+.hero-img::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line2)}
+.hero-tag{position:absolute;left:-14px;bottom:26px;background:var(--acc);color:#fff;padding:14px 18px;border-radius:4px;font-weight:800;font-size:14px;line-height:1.35;max-width:250px}
+.hero-tag small{display:block;font-weight:600;opacity:.85;font-size:12px}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:116px}.hero-tag{left:14px}}
+
+/* marquee */
+.marquee{margin-top:clamp(56px,7vw,90px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--bg2)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 58s linear infinite}
+.marquee-track span{font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:0 26px;white-space:nowrap}
+.marquee-track b{color:var(--acc);font-weight:600}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding-bottom:10px}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px;transition:border-color .25s,transform .25s;text-align:left;width:100%}
+.svc:hover{border-color:var(--acc);transform:translateY(-3px)}
+.svc .num{font-family:var(--mono);font-size:12px;color:var(--acc);letter-spacing:.18em}
+.svc h3{font-size:22px;font-weight:800;margin:14px 0 10px;letter-spacing:-.01em}
+.svc p{color:var(--ink2);line-height:1.55;font-size:15px}
+.svc .meta{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.svc .time{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
+.svc .go{font-weight:800;font-size:14px;color:var(--acc)}
+.svc.selected{border-color:var(--acc);background:var(--panel2);box-shadow:0 0 0 1px var(--acc) inset}
+
+/* symptom */
+.sym{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(64px,8vw,110px)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:8px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:12px 20px;font-size:15px;font-weight:600;color:var(--ink2);transition:all .2s}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sym-out{margin:26px 0 clamp(64px,8vw,100px);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:24px 26px;display:none}
+.sym-out.show{display:block}
+.sym-out b{font-size:18px}
+.sym-out p{color:var(--ink2);line-height:1.6;margin-top:8px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{padding:28px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.step .n{font-size:44px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--acc);line-height:1}
+.step h3{font-size:19px;font-weight:800;margin:16px 0 8px}
+.step p{color:var(--ink2);line-height:1.55;font-size:15px}
+
+/* gallery band */
+.band{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:clamp(64px,8vw,110px)}
+.band figure{position:relative;overflow:hidden;border-radius:8px}
+.band img{width:100%;height:100%;min-height:300px;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.band figure:hover img{transform:scale(1.04)}
+.band figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-weight:800;font-size:17px}
+.band figcaption small{display:block;font-weight:500;color:var(--ink2);font-size:13px;margin-top:4px}
+@media(max-width:860px){.band{grid-template-columns:1fr}}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.rev{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px}
+.rev .stars{color:var(--acc);letter-spacing:3px;font-size:15px}
+.rev p{line-height:1.65;color:var(--ink2);margin:16px 0 20px;font-size:15px}
+.rev b{display:block}
+.rev span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* quote form */
+.quote{margin-top:clamp(64px,8vw,110px);background:var(--bg2);border-top:1px solid var(--line)}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);padding-bottom:clamp(64px,8vw,100px)}
+@media(max-width:960px){.q-grid{grid-template-columns:1fr}}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:6px;color:var(--ink);font-family:inherit;font-size:16px;padding:14px 16px;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc)}
+.field textarea{resize:vertical;min-height:84px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.f-row{grid-template-columns:1fr}}
+.urg{display:flex;gap:10px}
+.urg button{flex:1;border:1px solid var(--line2);border-radius:6px;padding:13px 8px;font-weight:700;font-size:14px;color:var(--ink2);transition:all .2s}
+.urg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.preview{background:#0b141a;border:1px solid var(--line);border-radius:12px;padding:22px;align-self:start;position:sticky;top:92px}
+.preview .ph{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;justify-content:space-between}
+.bubble{background:#005c4b;color:#e7ffdb;border-radius:10px;border-top-right-radius:2px;padding:16px 18px;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.preview .btn{width:100%;justify-content:center;margin-top:18px;padding:16px;font-size:16px}
+.preview small{display:block;text-align:center;color:var(--muted);margin-top:12px;font-size:13px;line-height:1.5}
+@media(max-width:960px){.preview{position:static}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding-bottom:clamp(64px,8vw,100px)}
+.visit .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px}
+.visit h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.visit p{line-height:1.7;color:var(--ink2);font-size:15px}
+.visit b{color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:36px 0 110px;background:var(--bg2)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .demo{font-size:13px;color:var(--muted);line-height:1.6;max-width:640px}
+footer .demo b{color:var(--ink2)}
+
+/* floating wa */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;background:var(--ok);color:#062b16;font-weight:800;padding:15px 22px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.45);display:flex;gap:9px;align-items:center;font-size:15px;transition:transform .25s}
+.wa-float:hover{transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#"><span class="logo-mark">A</span><span>APEX<small>MECÂNICA &amp; DIAGNÓSTICO</small></span></a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#sintoma">Qual é o sintoma?</a>
+      <a href="#como">Como funciona</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#visite">Onde estamos</a>
+    </nav>
+    <a class="btn" href="#orcamento">Pedir orçamento</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Oficina mecânica · diagnóstico computadorizado</div>
+      <h1>Carro parado <em>não paga</em> boleto.</h1>
+      <p class="sub">Revisão, freios, suspensão e diagnóstico com scanner profissional. Você monta o pedido aqui no site, a gente responde no WhatsApp com prazo e valor — sem ficar ligando pra oficina.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#orcamento">Montar meu orçamento →</a>
+        <a class="btn ghost" href="#sintoma">Não sei o que é o barulho</a>
+      </div>
+      <div class="hero-proof">
+        <div><b>4,9 ★</b><span>avaliação dos clientes</span></div>
+        <div><b>12 meses</b><span>de garantia no serviço</span></div>
+        <div><b>Mesmo dia</b><span>revisão e troca de óleo</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/hero.jpg" alt="Oficina mecânica com carros elevados em elevadores automotivos" fetchpriority="high">
+      <div class="hero-tag">Orçamento sem compromisso<small>Resposta no WhatsApp em horário comercial</small></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="mq"></div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">01 · Serviços</div>
+      <h2 style="margin-top:16px">Escolhe o serviço,<br>a gente <em>resolve</em>.</h2>
+      <p class="lead">Toca num serviço pra já deixar ele selecionado no pedido de orçamento. Sem preço escondido: o valor fechado vem na resposta, com peça e mão de obra separados.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- SINTOMA -->
+<section class="sym" id="sintoma">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">02 · Diagnóstico rápido</div>
+      <h2 style="margin-top:16px">O que o carro<br>tá <em>fazendo</em>?</h2>
+      <p class="lead">Seleciona o sintoma que a gente te diz o que provavelmente é — e já leva isso pronto pro orçamento.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="sym-out" id="symOut" role="status"></div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">03 · Como funciona</div>
+      <h2 style="margin-top:16px">Sem enrolação,<br>em <em>4 passos</em>.</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><h3>Você monta o pedido</h3><p>Carro, ano, serviço e sintoma aqui no site, em menos de um minuto.</p></div>
+      <div class="step rv"><div class="n">2</div><h3>Chega pronto no WhatsApp</h3><p>Nada de explicar tudo de novo na conversa: a oficina já recebe o pedido organizado.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>Valor e prazo na resposta</h3><p>Peça e mão de obra separados, com o dia que o carro fica pronto. Você aprova antes.</p></div>
+      <div class="step rv"><div class="n">4</div><h3>Entrega com garantia</h3><p>Serviço com 12 meses de garantia e as peças trocadas mostradas na entrega.</p></div>
+    </div>
+
+    <div class="band">
+      <figure class="rv">
+        <img src="assets/freios.jpg" alt="Mecânico trocando disco de freio de um carro" loading="lazy">
+        <figcaption>Freios sem achismo<small>Disco, pastilha e fluido medidos e mostrados pra você antes de trocar</small></figcaption>
+      </figure>
+      <figure class="rv">
+        <img src="assets/diagnostico.webp" alt="Mecânico fazendo diagnóstico computadorizado no motor" loading="lazy">
+        <figcaption>Scanner profissional<small>Luz acesa no painel a gente lê, interpreta e explica em português</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">04 · Quem já passou aqui</div>
+      <h2 style="margin-top:16px">Cliente que volta<br>e <em>indica</em>.</h2>
+    </div>
+    <div class="rev-grid">
+      <article class="rev rv"><div class="stars">★★★★★</div><p>"Pedi o orçamento pelo site de manhã, na hora do almoço já tinha valor e prazo no WhatsApp. Deixei o carro na quinta e peguei na sexta, com as peças velhas na caixa pra conferir."</p><b>Marcos T.</b><span>Revisão completa · Gol 2019</span></article>
+      <article class="rev rv"><div class="stars">★★★★★</div><p>"O carro fazia um barulho na frente e duas oficinas queriam trocar tudo. Aqui mediram, era só a bieleta. Cobraram o justo e o barulho sumiu."</p><b>Juliana R.</b><span>Suspensão · Onix 2021</span></article>
+      <article class="rev rv"><div class="stars">★★★★★</div><p>"Luz da injeção acesa há meses. Passaram o scanner, explicaram o código sem juridiquês e resolveram no mesmo dia. Virou minha oficina oficial."</p><b>Seu Ademar</b><span>Diagnóstico · Corolla 2016</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section class="quote" id="orcamento">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">05 · Pedido de orçamento</div>
+      <h2 style="margin-top:16px">Monta o pedido,<br>recebe no <em>WhatsApp</em>.</h2>
+      <p class="lead">Preenche aí do lado e confere a mensagem pronta. É só tocar em enviar — a oficina responde com valor e prazo.</p>
+    </div>
+    <div class="q-grid">
+      <form id="qForm" autocomplete="off">
+        <div class="f-row">
+          <div class="field"><label for="fNome">Seu nome</label><input id="fNome" type="text" placeholder="Ex.: Carlos" maxlength="60"></div>
+          <div class="field"><label for="fCarro">Carro e ano</label><input id="fCarro" type="text" placeholder="Ex.: HB20 2020" maxlength="60"></div>
+        </div>
+        <div class="field">
+          <label for="fServico">Serviço</label>
+          <select id="fServico"></select>
+        </div>
+        <div class="field">
+          <label for="fSintoma">O que tá acontecendo? (sintoma)</label>
+          <textarea id="fSintoma" placeholder="Ex.: faz um barulho ao frear e o pedal tá baixo" maxlength="300"></textarea>
+        </div>
+        <div class="f-row">
+          <div class="field">
+            <label>Urgência</label>
+            <div class="urg" id="urg">
+              <button type="button" data-u="Sem pressa, posso agendar">Sem pressa</button>
+              <button type="button" data-u="Preciso essa semana" class="on">Essa semana</button>
+              <button type="button" data-u="Carro parado, é urgente">Carro parado</button>
+            </div>
+          </div>
+          <div class="field"><label for="fData">Dia preferido (opcional)</label><input id="fData" type="date"></div>
+        </div>
+      </form>
+      <div class="preview">
+        <div class="ph"><span>Mensagem que vai pro WhatsApp</span><span>● online</span></div>
+        <div class="bubble" id="bubble"></div>
+        <a class="btn wa" id="sendBtn" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp →</a>
+        <small>Sem compromisso. A oficina responde com valor, prazo e o melhor dia pra deixar o carro.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISITE -->
+<section id="visite">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">06 · Onde estamos</div>
+      <h2 style="margin-top:16px">Passa aqui ou<br><em>chama</em> no WhatsApp.</h2>
+    </div>
+    <div class="visit">
+      <div class="card rv"><h3>Endereço</h3><p><b>Rua das Oficinas, 480 — Centro</b><br>Estacionamento próprio e sala de espera com café.</p></div>
+      <div class="card rv"><h3>Horários</h3><p><b>Seg a Sex</b> · 8h às 18h<br><b>Sábado</b> · 8h às 12h<br>Revisão e óleo sem agendar, por ordem de chegada.</p></div>
+      <div class="card rv"><h3>Contato</h3><p><b>WhatsApp</b> · (51) 99999-9999<br><b>E-mail</b> · contato@apexmecanica.com.br<br>Resposta em horário comercial.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark">A</span><span>APEX<small>MECÂNICA &amp; DIAGNÓSTICO</small></span></a>
+    <span class="demo">Conceito demonstrativo criado pela <b>Agência Hineni</b> — nome, depoimentos e contatos fictícios. O modelo é adaptado com a identidade, serviços e dados reais de cada oficina.</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="#orcamento">💬 Pedir orçamento</a>
+
+<script>
+const WA = "5551999999999";
+const SERVICES = [
+  {id:"revisao", n:"Revisão completa", d:"Óleo, filtros, freios, suspensão, correias e checklist de 40 itens com relatório no WhatsApp.", t:"MESMO DIA"},
+  {id:"freios", n:"Freios", d:"Pastilhas, discos, fluido e pinças. Medimos a espessura e mostramos antes de trocar qualquer peça.", t:"MESMO DIA"},
+  {id:"suspensao", n:"Suspensão e direção", d:"Amortecedores, buchas, bieletas e caixa de direção. Barulho na frente a gente acha a causa, não troca tudo.", t:"1–2 DIAS"},
+  {id:"diagnostico", n:"Diagnóstico computadorizado", d:"Scanner profissional pra luz acesa no painel, falha de injeção e consumo alto. Código explicado em português.", t:"MESMO DIA"},
+  {id:"oleo", n:"Troca de óleo e filtros", d:"Óleo certo pro teu motor, filtro de óleo e de ar, com etiqueta da próxima troca no para-brisa.", t:"40 MIN"},
+  {id:"embreagem", n:"Embreagem e câmbio", d:"Kit de embreagem, atuadores e revisão de câmbio manual. Pedal duro ou patinando, resolve aqui.", t:"2–3 DIAS"},
+  {id:"ar", n:"Ar-condicionado", d:"Recarga de gás, caça-vazamento e higienização. Volta a gelar de verdade, não só por uma semana.", t:"MESMO DIA"},
+  {id:"injecao", n:"Injeção e motor", d:"Bicos, velas, bobinas, correia dentada e cabeçote. Motor falhando ou sem força tem diagnóstico certo.", t:"1–3 DIAS"},
+];
+const SYMPTOMS = [
+  {s:"Barulho ao frear", svc:"freios", txt:"Provavelmente pastilha no fim ou disco riscado. Freio não espera: agenda a medição que a gente confirma sem trocar peça à toa."},
+  {s:"Luz acesa no painel", svc:"diagnostico", txt:"Pode ser de sensor simples a falha de injeção. Com o scanner a gente lê o código e te diz exatamente o que é antes de qualquer troca."},
+  {s:"Barulho em buraco / lombada", svc:"suspensao", txt:"Clássico de bieleta, bucha ou amortecedor cansado. Dá pra identificar no elevador em minutos, sem trocar a suspensão inteira."},
+  {s:"Carro falhando / sem força", svc:"injecao", txt:"Vela, bobina, bico sujo ou filtro entupido estão no topo da lista. Diagnóstico primeiro, peça depois."},
+  {s:"Pedal de embreagem duro", svc:"embreagem", txt:"Sinal de kit de embreagem no fim ou atuador vazando. Quanto antes olhar, menor a chance de ficar a pé."},
+  {s:"Ar não gela", svc:"ar", txt:"Na maioria das vezes é gás baixo por vazamento pequeno. Recarga com caça-vazamento resolve de uma vez."},
+  {s:"Vazando óleo no chão", svc:"revisao", txt:"Pode ser junta, retentor ou só o bujão mal apertado. A gente limpa, identifica a origem e orça só o que precisa."},
+  {s:"Só quero revisão de rotina", svc:"revisao", txt:"Perfeito: revisão completa com checklist de 40 itens e relatório no teu WhatsApp, pronta no mesmo dia."},
+];
+
+/* marquee */
+const mqItems = ["Revisão completa","Freios","Suspensão","Diagnóstico com scanner","Troca de óleo","Embreagem","Ar-condicionado","Injeção eletrônica","Garantia de 12 meses"];
+const mqHTML = mqItems.map(i=>`<span>${i} <b>◆</b></span>`).join("");
+document.getElementById("mq").innerHTML = mqHTML + mqHTML;
+
+/* services */
+const grid = document.getElementById("svcGrid");
+const sel = document.getElementById("fServico");
+grid.innerHTML = SERVICES.map((s,i)=>`
+  <button type="button" class="svc rv" data-svc="${s.id}" aria-pressed="false">
+    <span class="num">S.0${i+1}</span>
+    <h3>${s.n}</h3><p>${s.d}</p>
+    <span class="meta"><span class="time">⏱ ${s.t}</span><span class="go">Pedir orçamento →</span></span>
+  </button>`).join("");
+sel.innerHTML = SERVICES.map(s=>`<option value="${s.id}">${s.n}</option>`).join("") + `<option value="outro">Outro / não sei ainda</option>`;
+
+function pickService(id, scroll){
+  sel.value = id;
+  document.querySelectorAll(".svc").forEach(c=>{
+    const on = c.dataset.svc === id;
+    c.classList.toggle("selected", on);
+    c.setAttribute("aria-pressed", on);
+  });
+  update();
+  if(scroll) document.getElementById("orcamento").scrollIntoView({behavior:"smooth"});
+}
+grid.addEventListener("click", e=>{
+  const card = e.target.closest(".svc");
+  if(card) pickService(card.dataset.svc, true);
+});
+sel.addEventListener("change", ()=>pickService(sel.value, false));
+
+/* symptoms */
+const chips = document.getElementById("chips");
+const symOut = document.getElementById("symOut");
+chips.innerHTML = SYMPTOMS.map((x,i)=>`<button type="button" class="chip" data-i="${i}">${x.s}</button>`).join("");
+chips.addEventListener("click", e=>{
+  const chip = e.target.closest(".chip");
+  if(!chip) return;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+  chip.classList.add("on");
+  const x = SYMPTOMS[+chip.dataset.i];
+  symOut.innerHTML = `<b>${x.s} — o que pode ser</b><p>${x.txt}</p>
+    <p style="margin-top:14px"><button type="button" class="btn" id="symGo">Montar orçamento disso →</button></p>`;
+  symOut.classList.add("show");
+  const sint = document.getElementById("fSintoma");
+  if(!sint.value.trim()) sint.value = x.s.toLowerCase();
+  pickService(x.svc, false);
+  document.getElementById("symGo").addEventListener("click", ()=>pickService(x.svc, true));
+});
+
+/* urgency */
+let urgency = "Preciso essa semana";
+document.getElementById("urg").addEventListener("click", e=>{
+  const b = e.target.closest("button");
+  if(!b) return;
+  document.querySelectorAll("#urg button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  urgency = b.dataset.u;
+  update();
+});
+
+/* message builder */
+const $ = id => document.getElementById(id);
+function svcName(id){
+  const s = SERVICES.find(x=>x.id===id);
+  return s ? s.n : "Outro / ainda não sei";
+}
+function update(){
+  const nome = $("fNome").value.trim();
+  const carro = $("fCarro").value.trim();
+  const sintoma = $("fSintoma").value.trim();
+  const data = $("fData").value;
+  let dataTxt = "";
+  if(data){
+    const [y,m,d] = data.split("-");
+    dataTxt = `\n📅 Dia preferido: ${d}/${m}/${y}`;
+  }
+  const msg =
+`Olá! ${nome ? `Aqui é ${nome}. ` : ""}Quero um orçamento na APEX Mecânica.
+
+🚗 Carro: ${carro || "(informar modelo e ano)"}
+🔧 Serviço: ${svcName(sel.value)}
+🩺 Sintoma: ${sintoma || "(descrever o que tá acontecendo)"}
+⏰ Urgência: ${urgency}${dataTxt}
+
+Conseguem me passar valor e prazo? Obrigado!`;
+  $("bubble").textContent = msg;
+  $("sendBtn").href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+["fNome","fCarro","fSintoma","fData"].forEach(id=>$(id).addEventListener("input", update));
+pickService("revisao", false);
+update();
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
