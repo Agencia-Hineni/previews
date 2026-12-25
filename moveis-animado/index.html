@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nogueira Atelier — Móveis sob medida &amp; interiores (versão animada)</title>
+<meta name="description" content="Cozinhas, closets, salas e home offices desenhados a partir da sua rotina. Medição, projeto 3D e instalação com prazo em contrato.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--areia:#f3ece1;--areia2:#eadfcd;--linho:#faf6ee;--argila:#b98a5e;--bronze:#8a6238;--cafe:#2b1d14;--tinta:#33241a;--suave:#5f4a36;--linha:rgba(169,124,80,.38);--linha-clara:rgba(243,236,225,.22);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--areia);color:var(--tinta);font-family:var(--sans);font-weight:400;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}::selection{background:var(--argila);color:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4.5vw,64px)}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--bronze);font-weight:500;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--bronze)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;color:var(--cafe)}
+h2{font-size:clamp(38px,4.6vw,62px)}h2 em,h1 em{font-style:italic;color:var(--bronze)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border:1px solid var(--cafe);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:.35s;background:transparent;cursor:pointer}
+.btn:hover{background:var(--cafe);color:var(--areia)}.btn.solid{background:var(--cafe);color:var(--areia)}
+.btn.solid:hover{background:var(--bronze);border-color:var(--bronze)}
+.btn.claro{border-color:var(--areia);color:var(--areia)}.btn.claro:hover{background:var(--areia);color:var(--cafe)}
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(243,236,225,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{font-family:var(--serif);font-size:27px;letter-spacing:.14em;color:var(--cafe);line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.42em;color:var(--bronze);margin-top:3px;font-weight:500}
+.menu{display:flex;gap:38px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.menu a{position:relative;padding:4px 0}.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--bronze);transition:.35s}
+.menu a:hover::after{width:100%}.nav .btn{padding:11px 22px}
+.hero{padding:150px 0 110px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(36px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(52px,6.4vw,96px);margin:26px 0}
+.hero p.lead{font-size:18px;color:var(--suave);max-width:480px}
+.hero-cta{display:flex;gap:16px;margin:38px 0 54px;flex-wrap:wrap}
+.hero-stats{display:flex;border-top:1px solid var(--linha)}
+.hero-stats div{padding:20px 28px 0 0;margin-right:28px}
+.hero-stats b{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--cafe);display:block;line-height:1}
+.hero-stats span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+.hero-media{position:relative}
+.hero-media .main{width:100%;height:min(74vh,680px);object-fit:cover;object-position:76% center}
+.hero-media::before{content:"";position:absolute;inset:-22px -22px auto auto;width:100%;height:100%;border:1px solid var(--bronze);z-index:-1}
+.hero-media .mini{position:absolute;left:-72px;bottom:-46px;width:46%;height:250px;object-fit:cover;border:10px solid var(--areia);box-shadow:0 30px 60px rgba(43,29,20,.25)}
+.hero-cap{position:absolute;right:-14px;bottom:26px;background:var(--cafe);color:var(--areia);padding:16px 22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.hero-cap b{font-family:var(--serif);font-size:20px;letter-spacing:0;text-transform:none;display:block;font-weight:500}
+.strip{border-block:1px solid var(--linha);padding:18px 0;overflow:hidden;white-space:nowrap;background:var(--linho)}
+.strip div{display:inline-block;animation:slide 55s linear infinite;font-family:var(--serif);font-size:22px;letter-spacing:.28em;color:var(--suave);text-transform:uppercase}
+.strip i{color:var(--bronze);font-style:normal;margin:0 26px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.manifesto{padding:120px 0 100px;text-align:center}
+.manifesto .eyebrow{justify-content:center}.manifesto .eyebrow::after{content:"";width:38px;height:1px;background:var(--bronze)}
+.manifesto p.big{font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);line-height:1.38;font-weight:500;color:var(--cafe);max-width:1020px;margin:34px auto 0}
+.manifesto p.big em{color:var(--bronze)}
+.manifesto p.big img{display:inline-block;width:92px;height:44px;border-radius:22px;object-fit:cover;vertical-align:middle;margin:0 10px;border:1px solid var(--linha)}
+.manifesto p.sub{color:var(--suave);max-width:620px;margin:30px auto 0;font-size:16.5px}
+.ambientes{padding:40px 0 120px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head p{color:var(--suave);max-width:400px}
+.amb-grid{display:grid;grid-template-columns:400px 1fr;gap:clamp(36px,5vw,76px)}
+.tabs{display:flex;flex-direction:column}
+.tab{display:flex;align-items:baseline;gap:20px;padding:26px 6px;border-top:1px solid var(--linha);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-family:inherit;transition:.3s;color:var(--suave)}
+.tab:last-child{border-bottom:1px solid var(--linha)}
+.tab .num{font-size:12px;letter-spacing:.2em;color:var(--bronze);font-weight:500}
+.tab .nome{font-family:var(--serif);font-size:38px;line-height:1;transition:.3s}
+.tab .seta{margin-left:auto;opacity:0;transform:translateX(-8px);transition:.3s;color:var(--bronze);font-size:20px}
+.tab:hover .nome{color:var(--cafe);transform:translateX(6px)}
+.tab.ativo{color:var(--cafe)}.tab.ativo .nome{font-style:italic}.tab.ativo .seta{opacity:1;transform:none}
+.amb-desc{padding-top:26px;color:var(--suave);font-size:15.5px;max-width:380px}
+.amb-desc b{color:var(--cafe);font-weight:500}
+.amb-media{position:relative}
+.amb-media .frame{position:relative;height:min(66vh,600px);overflow:hidden;background:var(--areia2)}
+.amb-media .frame img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.amb-media .frame img.on{opacity:1}
+.amb-tag{position:absolute;left:26px;bottom:110px;background:rgba(250,246,238,.95);padding:18px 24px;max-width:340px;z-index:2}
+.amb-tag h3{font-size:27px;margin-bottom:4px}.amb-tag p{font-size:13.5px;color:var(--suave);line-height:1.55}
+.amb-specs{display:flex;border:1px solid var(--linha);border-top:0;flex-wrap:wrap;background:var(--linho)}
+.amb-specs span{flex:1;min-width:150px;padding:16px 20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);border-right:1px solid var(--linha)}
+.amb-specs span:last-child{border-right:0}
+.amb-specs b{display:block;font-family:var(--serif);font-size:20px;letter-spacing:0;text-transform:none;color:var(--cafe);font-weight:500}
+.config{background:var(--cafe);color:var(--areia);padding:120px 0;position:relative;overflow:hidden}
+.config::before{content:"sob medida";position:absolute;right:-30px;top:26px;font-family:var(--serif);font-style:italic;font-size:clamp(90px,13vw,190px);color:transparent;-webkit-text-stroke:1.5px rgba(243,236,225,.42);pointer-events:none;line-height:1}
+.config h2{color:var(--areia)}.config .eyebrow{color:var(--argila)}
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,84px);margin-top:60px;position:relative}
+.prev .frame{height:min(62vh,560px);overflow:hidden;position:relative;border:1px solid var(--linha-clara)}
+.prev .frame img{width:100%;height:100%;object-fit:cover;transition:filter .7s ease,transform 1.2s ease}
+.prev:hover .frame img{transform:scale(1.04)}
+.prev .veu{position:absolute;inset:0;transition:background .7s;mix-blend-mode:multiply;pointer-events:none}
+.prev-cap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#cbb99f}
+.prev-cap b{font-family:var(--serif);font-size:23px;letter-spacing:0;text-transform:none;color:var(--areia);font-weight:500;text-align:right}
+.ctrl label.rot{display:block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--argila);margin:0 0 16px;font-weight:500}
+.ctrl .grupo{margin-bottom:38px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{padding:11px 22px;border:1px solid var(--linha-clara);background:transparent;color:var(--areia);font-family:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.pill:hover{border-color:var(--argila)}.pill.ativo{background:var(--areia);color:var(--cafe);border-color:var(--areia);font-weight:500}
+.slider-row{display:flex;align-items:center;gap:24px}
+.slider-row output{font-family:var(--serif);font-size:44px;line-height:1;min-width:128px}
+.slider-row output small{font-size:18px;color:#cbb99f}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:1px;background:linear-gradient(90deg,var(--argila) var(--fill,30%),rgba(243,236,225,.3) var(--fill,30%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--cafe);border:2px solid var(--argila);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--cafe);border:2px solid var(--argila);cursor:pointer}
+.escala{display:flex;justify-content:space-between;font-size:11px;color:#a68f72;margin-top:10px;letter-spacing:.1em}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.swatch{cursor:pointer;background:none;border:0;font-family:inherit;color:#cbb99f;text-align:left;padding:0}
+.swatch img{width:100%;height:86px;object-fit:cover;outline:1px solid var(--linha-clara);outline-offset:4px;transition:.3s}
+.swatch span{display:block;margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.45}
+.swatch small{color:#a68f72;font-size:12px}
+.swatch:hover img{transform:translateY(-3px)}
+.swatch.ativo{color:var(--areia)}.swatch.ativo img{outline-color:var(--argila);outline-width:2px}
+.resultado{border-top:1px solid var(--linha-clara);padding-top:30px}
+.resultado .rot{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--argila);font-weight:500}
+.faixa{font-family:var(--serif);font-size:clamp(36px,3.8vw,54px);line-height:1.12;margin:10px 0 6px}
+.faixa small{font-size:20px;color:#cbb99f}
+.resultado p{font-size:13.5px;color:#b7a184;max-width:460px}
+.resultado .btn{margin-top:26px}
+.processo{padding:120px 0}
+.passos{display:grid;grid-template-columns:repeat(5,1fr);margin-top:64px;border-top:1px solid var(--linha)}
+.passo{padding:34px 26px 10px 0;position:relative}
+.passo::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;background:var(--bronze)}
+.passo .n{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--bronze)}
+.passo h3{font-size:25px;margin:14px 0 10px}.passo p{font-size:14px;color:var(--suave)}
+.passo .prazo{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--linha);padding:6px 12px;color:var(--bronze);font-weight:500}
+.materiais{background:var(--linho);border-block:1px solid var(--linha);padding:110px 0}
+.mat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px);margin-top:60px}
+.mat .ph{overflow:hidden}.mat img{width:100%;height:320px;object-fit:cover;transition:transform 1s ease}
+.mat:hover img{transform:scale(1.05)}
+.mat h3{font-size:29px;margin:24px 0 8px}.mat p{color:var(--suave);font-size:15px}
+.mat .detalhe{margin-top:16px;padding-top:16px;border-top:1px solid var(--linha);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);font-weight:500}
+.voz{padding:120px 0 40px;text-align:center}
+.voz blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.6vw,44px);line-height:1.35;color:var(--cafe);max-width:880px;margin:0 auto}
+.voz cite{display:block;margin-top:28px;font-style:normal;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze);font-weight:500}
+.faq{padding:70px 0 120px}
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,100px)}
+details{border-top:1px solid var(--linha);padding:24px 4px}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;font-family:var(--serif);font-size:25px;color:var(--cafe);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:400;color:var(--bronze);font-size:26px;transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--suave);padding-top:14px;max-width:560px;font-size:15px}
+.final{position:relative;color:var(--areia);overflow:hidden}
+.final img.bg{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover}
+.final::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,29,20,.88),rgba(43,29,20,.45) 60%,rgba(43,29,20,.15))}
+.final .wrap{position:relative;z-index:2;padding-top:130px;padding-bottom:130px}
+.final h2{color:var(--areia);max-width:640px}
+.final p{color:#e2d3ba;max-width:480px;margin:24px 0 38px;font-size:17px}
+footer{background:var(--cafe);color:#b7a184;padding:56px 0 40px;font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;border-bottom:1px solid var(--linha-clara);padding-bottom:36px;margin-bottom:28px}
+.foot .logo{color:var(--areia)}
+.foot nav{display:flex;gap:30px;flex-wrap:wrap;font-size:12px;letter-spacing:.18em;text-transform:uppercase;align-items:center}
+.demo{font-size:12px;color:#8d7557}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:60;background:var(--cafe);color:var(--areia);border:1px solid var(--bronze);padding:14px 24px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;box-shadow:0 18px 40px rgba(43,29,20,.35);transition:.3s}
+.wa-float:hover{background:var(--bronze)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.vis{opacity:1;transform:none}
+@media(max-width:1020px){.menu{display:none}.hero-grid,.amb-grid,.config-grid,.faq-grid{grid-template-columns:1fr}.hero-media .mini{left:0}.passos{grid-template-columns:repeat(2,1fr);gap:36px}.mat-grid{grid-template-columns:1fr}.mat img{height:260px}.amb-tag{bottom:26px}}
+@media(max-width:560px){.hero{padding-top:118px}.hero-media .main{height:420px}.hero-media .mini{display:none}.hero-stats div{padding-right:16px;margin-right:16px}.hero-stats b{font-size:26px}.tab .nome{font-size:30px}.amb-media .frame{height:400px}.amb-tag{left:14px;right:14px;max-width:none}.swatches{grid-template-columns:repeat(2,1fr)}.passos{grid-template-columns:1fr}.nav .btn{display:none}.manifesto p.big img{width:76px;height:40px}.slider-row output{min-width:104px;font-size:36px}.hero-cap{right:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* ===== Camada de animação (versão animada p/ avaliação) ===== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--bronze),var(--argila));z-index:80}
+header{transition:box-shadow .4s,background .4s}header.scrolled{box-shadow:0 12px 34px rgba(43,29,20,.14)}
+header.scrolled .nav{height:60px}.nav{transition:height .4s}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;right:-220px;top:-260px;background:radial-gradient(circle,rgba(185,138,94,.28),transparent 65%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.hero::after{content:"nogueira";position:absolute;left:-10px;bottom:-38px;font-family:var(--serif);font-style:italic;font-size:clamp(90px,14vw,200px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(138,98,56,.20);pointer-events:none}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
+.hero-grid{position:relative;z-index:2}
+.h-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.h-line>span{display:inline-block;animation:hrise 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes hrise{from{transform:translateY(115%);filter:blur(6px)}to{transform:none;filter:none}}
+.fade-up{animation:fadeup .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(26px)}}
+.hero-media{perspective:1200px;will-change:transform}
+.hero-media .main{animation:kenburns 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.13) translate(-1.5%,1.5%)}}
+.hero-media .mini{animation:floaty 6s ease-in-out infinite alternate}
+@keyframes floaty{to{transform:translateY(-14px)}}
+.hero-cap{animation:capin 1s .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes capin{from{opacity:0;transform:translateX(34px)}}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--gx,70%) var(--gy,30%),rgba(255,244,220,.34),transparent 55%);opacity:0;transition:opacity .4s;z-index:3}
+.hero-media:hover .glare,.mat:hover .glare{opacity:1}
+.reveal{transform:translateY(44px);filter:blur(4px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1),filter 1s}
+.reveal.vis{filter:none}
+.clip-reveal{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.16,1,.3,1)}
+.clip-reveal.vis{clip-path:inset(0 0 0 0)}
+.passo,.mat,.tab{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1)}
+.passo.vis,.mat.vis,.tab.vis{opacity:1;transform:none}
+.mat{transform-style:preserve-3d;will-change:transform}
+.mat .ph{position:relative}
+.mat img{transform:scale(1.12)}
+.mat:hover img{transform:scale(1.18)}
+.amb-media .frame img.on{animation:ambzoom 7s ease-out both}
+@keyframes ambzoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+.btn{position:relative;overflow:hidden;will-change:transform}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s ease}
+.btn:hover::after{left:130%}
+.strip:hover div{animation-play-state:paused}
+.wa-float{transform:translateY(90px);opacity:0;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .7s,background .3s}
+.wa-float.show{transform:none;opacity:1}
+.final img.bg{will-change:transform}
+.config::before{animation:ghostmove 16s ease-in-out infinite alternate}
+@keyframes ghostmove{to{transform:translateX(-46px)}}
+.manifesto p.big em{background:linear-gradient(90deg,var(--bronze),var(--argila),var(--bronze));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+@media(max-width:1020px){.hero::after{display:none}}
+@media(prefers-reduced-motion:reduce){.h-line>span,.fade-up,.passo,.mat,.tab{opacity:1!important;transform:none!important;filter:none!important}.clip-reveal{clip-path:none}.wa-float{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#">NOGUEIRA<small>ATELIER DE INTERIORES</small></a>
+ <nav class="menu"><a href="#ambientes">Ambientes</a><a href="#simulador">Simulador</a><a href="#processo">Processo</a><a href="#materiais">Materiais</a><a href="#faq">Dúvidas</a></nav>
+ <a class="btn" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20m%C3%B3veis%20sob%20medida." target="_blank" rel="noopener">Pedir orçamento</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+ <div>
+  <p class="eyebrow">Móveis sob medida · projeto à instalação</p>
+  <h1>A casa desenhada <em>em volta</em> da sua vida.</h1>
+  <p class="lead">Cozinhas, closets, salas e home offices medidos no seu imóvel, aprovados em projeto 3D e instalados pela nossa equipe — sem móvel de prateleira, sem surpresa no caminho.</p>
+  <div class="hero-cta"><a class="btn solid" href="#simulador">Simular meu ambiente</a><a class="btn" href="#ambientes">Ver ambientes ↓</a></div>
+  <div class="hero-stats">
+   <div><b>480+</b><span>ambientes entregues</span></div>
+   <div><b>5 anos</b><span>de garantia escrita</span></div>
+   <div><b>45 dias</b><span>prazo em contrato*</span></div>
+  </div>
+ </div>
+ <div class="hero-media">
+  <img class="main" src="../moveis/assets/hero-painel.jpg" alt="Sala com painel de madeira e móvel planejado sob medida">
+  <img class="mini" src="../moveis/assets/cozinha-madeira.jpg" alt="Detalhe de cozinha planejada em madeira e preto fosco">
+  <div class="hero-cap"><b>Painel em carvalho</b>Sala integrada · projeto completo</div>
+ </div>
+</div></section>
+
+<div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+<section class="manifesto"><div class="wrap reveal">
+ <p class="eyebrow">Nosso jeito de trabalhar</p>
+ <p class="big">Cada centímetro conta. Desenhamos a partir das <em>medidas reais</em> do seu imóvel e da rotina de quem mora nele — a gaveta onde a mão procura, a prateleira na altura do olhar.</p>
+ <p class="sub">Você aprova o projeto em 3D, com acabamentos e ferragens definidos, antes de qualquer peça ser cortada. O que foi aprovado é o que chega na sua casa.</p>
+</div></section>
+
+<section class="ambientes" id="ambientes"><div class="wrap">
+ <div class="sec-head reveal">
+  <div><p class="eyebrow">Ambientes</p><h2 style="margin-top:20px">Quatro espaços,<br><em>um mesmo cuidado.</em></h2></div>
+  <p>Toque em cada ambiente para ver como trabalhamos nele. Gostou de algum? Ele já entra pré-selecionado no simulador abaixo.</p>
+ </div>
+ <div class="amb-grid">
+  <div><div class="tabs" role="tablist" id="tabs"></div><p class="amb-desc" id="ambDesc"></p></div>
+  <div class="amb-media reveal">
+   <div class="frame" id="ambFrame"></div>
+   <div class="amb-tag"><h3 id="ambTitulo"></h3><p id="ambTexto"></p></div>
+   <div class="amb-specs" id="ambSpecs"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="config" id="simulador"><div class="wrap">
+ <p class="eyebrow reveal">Simulador de investimento</p>
+ <h2 class="reveal" style="margin-top:20px">Monte o seu ambiente<br>e veja a <em>faixa de valor.</em></h2>
+ <div class="config-grid">
+  <div class="prev reveal">
+   <div class="frame"><img id="prevImg" src="../moveis/assets/cozinha-ilha2.jpg" alt="Prévia do ambiente escolhido"><div class="veu" id="prevVeu"></div></div>
+   <div class="prev-cap"><span>Prévia ilustrativa</span><b id="prevNome">Cozinha · Carvalho natural</b></div>
+  </div>
+  <div class="ctrl reveal">
+   <div class="grupo"><label class="rot">1 · Ambiente</label><div class="pills" id="pillsAmb"></div></div>
+   <div class="grupo"><label class="rot" for="metragem">2 · Tamanho aproximado do ambiente</label>
+    <div class="slider-row"><output id="metragemOut">12 <small>m²</small></output>
+    <input type="range" id="metragem" min="4" max="40" step="1" value="12" aria-label="Metragem aproximada em metros quadrados"></div>
+    <div class="escala"><span>4 m² · compacto</span><span>40 m² · amplo</span></div></div>
+   <div class="grupo"><label class="rot">3 · Padrão de acabamento</label><div class="swatches" id="swatches"></div></div>
+   <div class="resultado">
+    <span class="rot">Faixa de investimento estimada</span>
+    <div class="faixa" id="faixa">—</div>
+    <p>Valor ilustrativo para você se planejar. O orçamento fechado sai depois da medição no imóvel e do projeto 3D — por escrito, sem compromisso.</p>
+    <a class="btn claro" id="waSim" href="#" target="_blank" rel="noopener">Enviar simulação no WhatsApp →</a>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="processo" id="processo"><div class="wrap">
+ <div class="sec-head reveal">
+  <div><p class="eyebrow">Processo</p><h2 style="margin-top:20px">Do primeiro oi<br>à <em>última gaveta.</em></h2></div>
+  <p>Cinco etapas com prazo combinado em contrato. Você recebe aviso a cada fase — nada de marceneiro que some.</p>
+ </div>
+ <div class="passos reveal" id="passos"></div>
+</div></section>
+
+<section class="materiais" id="materiais"><div class="wrap">
+ <p class="eyebrow reveal">Materiais &amp; ferragens</p>
+ <h2 class="reveal" style="margin-top:20px">O que você <em>toca</em> todos os dias<br>merece durar décadas.</h2>
+ <div class="mat-grid">
+  <article class="mat reveal"><div class="ph"><img src="../moveis/assets/cozinha-madeira.jpg" alt="Cozinha com frentes em madeira e vidro fumê"></div>
+   <h3>MDF de alta densidade</h3><p>Chapas de 15 e 18&nbsp;mm com fita de borda em todo o perímetro — inclusive onde ninguém vê. É o que impede a porta de empenar com o tempo.</p>
+   <p class="detalhe">Frentes · carvalho, nogueira e laca</p></article>
+  <article class="mat reveal"><div class="ph"><img src="../moveis/assets/closet-aberto.jpg" alt="Closet aberto com prateleiras e cabideiros organizados"></div>
+   <h3>Ferragens que fecham sozinhas</h3><p>Dobradiças e corrediças com amortecimento (soft-close) de marcas reconhecidas: a gaveta desliza e encosta em silêncio, mesmo cheia.</p>
+   <p class="detalhe">Soft-close · garantia própria</p></article>
+  <article class="mat reveal"><div class="ph"><img src="../moveis/assets/sala-bege.jpg" alt="Sala em tons de areia com mobiliário sob medida"></div>
+   <h3>Acabamento conferido a olho</h3><p>Cada peça é revisada antes de sair da oficina e de novo na instalação, com checklist assinado junto com você na entrega.</p>
+   <p class="detalhe">5 anos de garantia em contrato</p></article>
+ </div>
+</div></section>
+
+<section class="voz"><div class="wrap reveal">
+ <blockquote>“A cozinha ficou exatamente como no projeto 3D. Mediram duas vezes, entregaram no prazo do contrato e a obra foi limpa do início ao fim.”</blockquote>
+ <cite>Depoimento ilustrativo · cliente de cozinha planejada</cite>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap faq-grid">
+ <div class="reveal"><p class="eyebrow">Dúvidas frequentes</p>
+  <h2 style="margin-top:20px">Antes de<br><em>começar.</em></h2>
+  <p style="color:var(--suave);margin-top:22px;max-width:360px">Não achou sua dúvida? Manda a planta ou uma foto do ambiente no WhatsApp que a gente responde com uma primeira estimativa.</p>
+  <a class="btn" style="margin-top:30px" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20m%C3%B3veis%20sob%20medida." target="_blank" rel="noopener">Perguntar no WhatsApp</a></div>
+ <div class="reveal" id="faqLista"></div>
+</div></section>
+
+<section class="final">
+ <img class="bg" data-parallax src="../moveis/assets/sala-quente.jpg" alt="Sala ampla com mobiliário planejado em madeira">
+ <div class="wrap reveal">
+  <p class="eyebrow" style="color:var(--argila)">Vamos desenhar a sua?</p>
+  <h2 style="margin-top:20px">Envie a planta ou uma foto do ambiente. <em>Devolvemos o projeto.</em></h2>
+  <p>Medição e projeto 3D sem compromisso. Você só decide depois de ver o ambiente pronto na tela — e o valor fechado, por escrito.</p>
+  <a class="btn claro" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Vou%20enviar%20a%20planta%2Ffoto%20do%20meu%20ambiente%20para%20um%20projeto%203D." target="_blank" rel="noopener">Começar pelo WhatsApp →</a>
+ </div>
+</section>
+
+<footer><div class="wrap">
+ <div class="foot">
+  <a class="logo" href="#">NOGUEIRA<small>ATELIER DE INTERIORES</small></a>
+  <nav><a href="#ambientes">Ambientes</a><a href="#simulador">Simulador</a><a href="#processo">Processo</a><a href="#faq">Dúvidas</a></nav>
+  <span>Seg a sáb · 8h às 18h<br>Atendemos toda a região metropolitana</span>
+ </div>
+ <p class="demo">* Prazo médio após aprovação do projeto executivo; o prazo do seu projeto vai em contrato. Página demonstrativa criada pela Agência Hineni — empresa, depoimento e valores são ilustrativos. Fotos: Unsplash.</p>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20m%C3%B3veis%20sob%20medida." target="_blank" rel="noopener">WhatsApp · Orçamento</a>
+
+<script>
+const WA='5551999999999';
+const AMBIENTES={
+ cozinha:{nome:'Cozinha',img:'../moveis/assets/cozinha-ilha2.jpg',base:4200,desc:'<b>O coração da casa, sem desperdício.</b> Torre quente para forno e micro-ondas, gavetões para panelas e ilha com bancada de trabalho desenhados a partir de como você cozinha.',titulo:'Cozinha com ilha',texto:'Frentes em madeira, bancada em pedra e eletros embutidos alinhados ao milímetro.',specs:[['Bancada','Pedra ou quartzo'],['Gavetas','Soft-close total'],['Eletros','Embutidos']]},
+ closet:{nome:'Closet',img:'../moveis/assets/closet-detalhe.jpg',base:3400,desc:'<b>Cada peça no seu lugar.</b> Cabideiros por altura de roupa, gavetas com divisórias, sapateira ventilada e iluminação interna que acende ao abrir.',titulo:'Closet sob medida',texto:'Organização pensada pelo seu guarda-roupa real — não por um módulo padrão de loja.',specs:[['Cabideiros','Por tipo de peça'],['Iluminação','LED interna'],['Portas','Correr ou abrir']]},
+ sala:{nome:'Sala',img:'../moveis/assets/sala-quente.jpg',base:2900,desc:'<b>A sala que recebe.</b> Painel de TV com fiação escondida, estante para livros e objetos, rack suspenso que libera o chão e facilita a limpeza.',titulo:'Sala integrada',texto:'Painel, estante e rack em uma única linguagem de madeira e tons de areia.',specs:[['Painel','Fiação oculta'],['Estante','Sob medida'],['Rack','Suspenso']]},
+ office:{nome:'Home office',img:'../moveis/assets/office-mesa.jpg',base:2600,desc:'<b>Trabalhar bem, em casa.</b> Bancada na altura certa para você, gaveteiro com trava, prateleiras para o que fica à mão e passagem de cabos sem fio aparente.',titulo:'Home office',texto:'Bancada ampla, luz quente e tudo ao alcance — sem ocupar o quarto inteiro.',specs:[['Bancada','Altura ergonômica'],['Cabos','Ocultos'],['Gaveteiro','Com trava']]}
+};
+const ACABAMENTOS={
+ carvalho:{nome:'Carvalho natural',sub:'madeira clara e quente',mult:1,img:'../moveis/assets/amostra-carvalho.jpg',veu:'rgba(185,138,94,.10)',filtro:'sepia(.18) saturate(1.05)'},
+ areia:{nome:'Laca areia',sub:'fosca, toque aveludado',mult:1.12,img:'../moveis/assets/amostra-areia.jpg',veu:'rgba(234,223,205,.16)',filtro:'sepia(.10) brightness(1.05) saturate(.85)'},
+ nogueira:{nome:'Nogueira',sub:'madeira escura e profunda',mult:1.18,img:'../moveis/assets/amostra-nogueira.jpg',veu:'rgba(61,42,28,.22)',filtro:'sepia(.28) contrast(1.05) brightness(.94)'},
+ pedra:{nome:'Pedra & vidro',sub:'bancada nobre, frentes de vidro',mult:1.35,img:'../moveis/assets/amostra-pedra.jpg',veu:'rgba(120,125,130,.14)',filtro:'saturate(.82) contrast(1.06) brightness(1.02)'}
+};
+const estado={ambiente:'cozinha',metragem:12,acabamento:'carvalho'};
+const $=s=>document.querySelector(s);
+const brl=v=>'R$ '+(Math.round(v/100)*100).toLocaleString('pt-BR');
+const itens=['Cozinhas','Closets','Salas','Home offices','Projeto 3D gratuito','Medição no imóvel','Prazo em contrato'];
+const seq=itens.map(i=>i+'<i>✦</i>').join('');
+$('#strip').innerHTML=seq+seq;
+const tabsEl=$('#tabs'),frameEl=$('#ambFrame');
+Object.entries(AMBIENTES).forEach(([id,a],i)=>{
+ const b=document.createElement('button');b.className='tab';b.dataset.amb=id;b.setAttribute('role','tab');
+ b.innerHTML=`<span class="num">0${i+1}</span><span class="nome">${a.nome}</span><span class="seta">→</span>`;
+ b.onclick=()=>selecionarAmbiente(id);tabsEl.appendChild(b);
+ const im=document.createElement('img');im.src=a.img;im.alt=a.titulo;im.dataset.amb=id;im.dataset.parallax='';
+ frameEl.appendChild(im);
+});
+function selecionarAmbiente(id){
+ estado.ambiente=id;const a=AMBIENTES[id];
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('ativo',t.dataset.amb===id));
+ document.querySelectorAll('#ambFrame img').forEach(im=>im.classList.toggle('on',im.dataset.amb===id));
+ $('#ambDesc').innerHTML=a.desc;$('#ambTitulo').textContent=a.titulo;$('#ambTexto').textContent=a.texto;
+ $('#ambSpecs').innerHTML=a.specs.map(([k,v])=>`<span>${k}<b>${v}</b></span>`).join('');
+ atualizarSimulador();
+}
+const pillsEl=$('#pillsAmb');
+Object.entries(AMBIENTES).forEach(([id,a])=>{
+ const b=document.createElement('button');b.className='pill';b.textContent=a.nome;b.dataset.amb=id;
+ b.onclick=()=>selecionarAmbiente(id);pillsEl.appendChild(b);
+});
+const swEl=$('#swatches');
+Object.entries(ACABAMENTOS).forEach(([id,f])=>{
+ const b=document.createElement('button');b.className='swatch';b.dataset.fin=id;
+ b.innerHTML=`<img src="${f.img}" alt="Amostra de ${f.nome}"><span>${f.nome}</span><small>${f.sub}</small>`;
+ b.onclick=()=>{estado.acabamento=id;atualizarSimulador()};swEl.appendChild(b);
+});
+const slider=$('#metragem');
+slider.addEventListener('input',()=>{estado.metragem=+slider.value;atualizarSimulador()});
+let faixaAtual=null;
+function animarFaixa(min,max){
+ const el=$('#faixa');const de=faixaAtual||{min,max};const t0=performance.now();
+ const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function passo(t){
+  const p=reduz?1:Math.min(1,(t-t0)/550),e=1-Math.pow(1-p,3);
+  el.innerHTML=`<small>de</small> ${brl(de.min+(min-de.min)*e)} <small>a</small> ${brl(de.max+(max-de.max)*e)}`;
+  if(p<1)requestAnimationFrame(passo);else faixaAtual={min,max};
+ }
+ requestAnimationFrame(passo);
+}
+function atualizarSimulador(){
+ const a=AMBIENTES[estado.ambiente],f=ACABAMENTOS[estado.acabamento];
+ document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('ativo',p.dataset.amb===estado.ambiente));
+ document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('ativo',s.dataset.fin===estado.acabamento));
+ $('#metragemOut').innerHTML=`${estado.metragem} <small>m²</small>`;
+ slider.style.setProperty('--fill',((estado.metragem-4)/36*100)+'%');
+ const img=$('#prevImg');if(!img.src.endsWith(a.img))img.src=a.img;
+ img.style.filter=f.filtro;$('#prevVeu').style.background=f.veu;
+ $('#prevNome').textContent=`${a.nome} · ${f.nome}`;
+ const centro=a.base*estado.metragem*f.mult,min=centro*.85,max=centro*1.15;
+ animarFaixa(min,max);
+ const msg=`Olá! Fiz uma simulação no site da Nogueira Atelier:\n• Ambiente: ${a.nome}\n• Tamanho aproximado: ${estado.metragem} m²\n• Acabamento: ${f.nome}\n• Faixa estimada: ${brl(min)} a ${brl(max)}\nQuero agendar a medição e o projeto 3D.`;
+ $('#waSim').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+const PASSOS=[
+ ['Conversa e medidas','Você envia planta ou fotos pelo WhatsApp e agendamos a medição técnica no imóvel.','Dia 1–3'],
+ ['Projeto 3D','Desenhamos o ambiente com acabamentos e ferragens. Você aprova — ou pede ajustes — antes de fabricar.','Dia 4–10'],
+ ['Contrato fechado','Valor, prazo de entrega e garantia por escrito. Sem custo escondido depois da assinatura.','Na aprovação'],
+ ['Fabricação','Peças cortadas e revisadas na oficina, com aviso quando entram em produção.','Até 35 dias'],
+ ['Instalação e entrega','Equipe própria, obra limpa e checklist de conferência assinado junto com você.','Até 45 dias*']
+];
+$('#passos').innerHTML=PASSOS.map(([t,d,p],i)=>`<div class="passo"><span class="n">0${i+1}</span><h3>${t}</h3><p>${d}</p><span class="prazo">${p}</span></div>`).join('');
+const FAQ=[
+ ['O projeto 3D é gratuito mesmo?','Sim. Medição e projeto 3D não têm custo nem compromisso: você vê o ambiente pronto, com o valor fechado por escrito, e só então decide.'],
+ ['Quanto tempo leva, do início à instalação?','Em média até 45 dias após a aprovação do projeto executivo. O prazo exato do seu ambiente vai em contrato, com aviso a cada etapa.'],
+ ['Como funciona o pagamento?','Entrada na assinatura e o restante em etapas (chegada do material e instalação) ou parcelado no cartão. As condições são apresentadas junto com o orçamento, sem surpresa.'],
+ ['E se algo der errado depois da entrega?','Você tem 5 anos de garantia em contrato para fabricação e instalação, e as ferragens têm garantia própria do fabricante. É só chamar no WhatsApp.'],
+ ['Vocês atendem apartamento pequeno?','É onde o sob medida mais faz diferença: aproveitamos cantos, alturas e vãos que móvel pronto desperdiça. Aceitamos ambiente único.']
+];
+$('#faqLista').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const alvos=[...document.querySelectorAll('[data-parallax]')];let tick=false;
+ addEventListener('scroll',()=>{if(tick)return;tick=true;
+  requestAnimationFrame(()=>{alvos.forEach(el=>{
+   const r=el.parentElement.getBoundingClientRect();
+   if(r.bottom<0||r.top>innerHeight)return;
+   const p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+   el.style.transform=`translateY(${p*-26}px)`;
+  });tick=false;});
+ },{passive:true});
+}
+selecionarAmbiente('cozinha');
+</script>
+
+<script>
+(function(){
+ const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fino=matchMedia('(pointer: fine)').matches;
+ // Hero: linhas do título + entrada em cascata
+ const h1=document.querySelector('.hero h1');
+ if(h1&&!reduz){
+   h1.innerHTML='<span class="h-line"><span>A casa desenhada</span></span><span class="h-line"><span><em>em volta</em> da sua vida.</span></span>';
+   document.querySelectorAll('.h-line>span').forEach((el,i)=>el.style.animationDelay=(0.12+i*0.16)+'s');
+ }
+ ['.hero .eyebrow','.hero p.lead','.hero-cta','.hero-stats'].forEach((sel,i)=>{
+   const el=document.querySelector(sel);if(!el)return;el.classList.add('fade-up');el.style.animationDelay=(0.25+i*0.14)+'s';
+ });
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('loaded')));
+ // Barra de progresso + header encolhe + botão WhatsApp entra
+ const prog=document.getElementById('progress'),hdr=document.querySelector('header'),wa=document.querySelector('.wa-float');
+ // Parallax em camadas
+ const camadas=[];
+ if(!reduz){
+   const add=(el,vel)=>{if(el)camadas.push([el,vel])};
+   add(document.querySelector('.hero-media .mini'),-0.05);
+   add(document.querySelector('.hero-cap'),0.04);
+   document.querySelectorAll('.mat img').forEach(im=>add(im,0.035));
+   add(document.querySelector('.final img.bg'),0.09);
+ }
+ let tick=false;
+ function onScroll(){
+   const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+   prog.style.width=(h>0?y/h*100:0)+'%';
+   hdr.classList.toggle('scrolled',y>40);
+   wa.classList.toggle('show',y>420);
+   if(!reduz)camadas.forEach(([el,vel])=>{
+     const r=el.parentElement.getBoundingClientRect();
+     if(r.bottom<0||r.top>innerHeight)return;
+     const p=(r.top+r.height/2-innerHeight/2);
+     el.style.translate=`0 ${(-p*vel).toFixed(1)}px`;
+   });
+ }
+ addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{onScroll();tick=false})},{passive:true});
+ onScroll();
+ // Reveal com stagger (passos, materiais, abas) + clip nos frames
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{
+   if(!e.isIntersecting)return;
+   const el=e.target;
+   const irmãos=[...el.parentElement.children].filter(c=>c.classList.contains(el.classList[0]));
+   el.style.transitionDelay=(Math.max(0,irmãos.indexOf(el))*0.12)+'s';
+   el.classList.add('vis');io2.unobserve(el);
+ }),{threshold:.15});
+ document.querySelectorAll('.passo,.mat,.tab').forEach(el=>io2.observe(el));
+ document.querySelectorAll('.amb-media .frame,.prev .frame').forEach(f=>{
+   f.classList.add('clip-reveal');
+   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){f.classList.add('vis');o.disconnect()}}),{threshold:.15}).observe(f.parentElement);
+ });
+ // Contadores do hero
+ if(!reduz)document.querySelectorAll('.hero-stats b').forEach(b=>{
+   const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;
+   const alvo=+m[1],suf=m[2],t0=performance.now()+700;b.dataset.final=b.textContent;
+   (function passo(t){if(t<t0){requestAnimationFrame(passo);return}const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);
+     b.textContent=Math.round(alvo*e)+suf;if(p<1)requestAnimationFrame(passo)})(performance.now());
+ });
+ // Tilt 3D + brilho seguindo o mouse (só desktop)
+ if(fino&&!reduz){
+   document.querySelectorAll('.hero-media,.mat,.amb-media .frame').forEach(card=>{
+     const gl=document.createElement('div');gl.className='glare';card.appendChild(gl);
+     card.addEventListener('mousemove',ev=>{
+       const r=card.getBoundingClientRect();
+       const x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+       card.style.transform=`perspective(1100px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg)`;
+       card.style.setProperty('--gx',(x*100)+'%');card.style.setProperty('--gy',(y*100)+'%');
+     });
+     card.addEventListener('mouseleave',()=>{card.style.transform='';});
+     card.style.transition='transform .45s cubic-bezier(.16,1,.3,1)';
+   });
+   // Botões magnéticos
+   document.querySelectorAll('.btn').forEach(b=>{
+     b.addEventListener('mousemove',ev=>{const r=b.getBoundingClientRect();
+       b.style.transform=`translate(${(ev.clientX-r.left-r.width/2)*.14}px,${(ev.clientY-r.top-r.height/2)*.22}px)`});
+     b.addEventListener('mouseleave',()=>b.style.transform='');
+   });
+ }
+})();
+</script>
+</body>
+</html>
