@@ -296,7 +296,7 @@ footer{background:var(--ink);color:#a9bcc9}
       </div>
       <figure class="hero-fig rv">
         <div class="fig-frame">
-          <img src="assets/hero.jpg" alt="Casa contemporânea com grandes painéis de vidro de correr integrando sala e piscina">
+          <img src="assets/hero.webp" alt="Casa contemporânea com grandes painéis de vidro de correr integrando sala e piscina">
           <span class="cota tl">VÃO LIVRE <b>6,00 m</b></span>
           <span class="cota br">PERFIL <b>20 mm</b> · TEMPERADO <b>10 mm</b></span>
         </div>
@@ -439,7 +439,7 @@ footer{background:var(--ink);color:#a9bcc9}
     <div class="specs">
       <figure class="rv">
         <div class="fig-frame">
-          <img src="assets/fachada-interna.jpg" alt="Sala integrada com parede de vidro do piso ao teto e escada ao fundo">
+          <img src="assets/fachada-interna.webp" alt="Sala integrada com parede de vidro do piso ao teto e escada ao fundo">
           <span class="cota tl">PÉ-DIREITO <b>2,90 m</b></span>
           <span class="cota br">PAINEL FIXO + CORRER</span>
         </div>
@@ -533,22 +533,22 @@ document.getElementById('ticker').innerHTML=tickHTML+tickHTML;
 
 /* ---------- serviços ---------- */
 const SERVICES=[
- {n:'01',name:'Box de banheiro',sim:'box',img:'assets/box.jpg',alt:'Box de vidro temperado transparente em banheiro contemporâneo',
+ {n:'01',name:'Box de banheiro',sim:'box',img:'assets/box.webp',alt:'Box de vidro temperado transparente em banheiro contemporâneo',
   desc:'Frontal, de canto ou piso-ao-teto, com roldanas aparentes ou perfil slim. Vedação completa: a água fica dentro, o banheiro seco fora.',
   spec:'Temperado <b>8–10 mm</b><br>Correr · abrir · articulado<br>NBR <b>14207</b>'},
- {n:'02',name:'Sacada envidraçada',sim:'sacada',img:'assets/sacada.jpg',alt:'Sala ampla com grandes janelas de vidro e vista aberta',
+ {n:'02',name:'Sacada envidraçada',sim:'sacada',img:'assets/sacada.webp',alt:'Sala ampla com grandes janelas de vidro e vista aberta',
   desc:'Cortina de vidro retrátil que abre a sacada inteira ou fecha contra chuva, vento e barulho — no padrão exigido pelo seu condomínio.',
   spec:'Retrátil <b>sem perfil vertical</b><br>Vedação acústica<br>NBR <b>16259</b>'},
- {n:'03',name:'Espelhos sob medida',sim:'espelho',img:'assets/espelho.jpg',alt:'Banheiro claro com espelho amplo sobre a bancada e banheira',
+ {n:'03',name:'Espelhos sob medida',sim:'espelho',img:'assets/espelho.webp',alt:'Banheiro claro com espelho amplo sobre a bancada e banheira',
   desc:'Do lavabo ao closet de corpo inteiro: lapidação, bisotê, LED embutido e antiembaçante. Cortado no milímetro do seu móvel.',
   spec:'Lapidação · bisotê · <b>LED</b><br>Antiembaçante opcional<br>Até <b>3,00 m</b> peça única'},
- {n:'04',name:'Fachadas & grandes vãos',sim:'fachada',img:'assets/casa-entardecer.jpg',alt:'Casa moderna ao entardecer com fachada envidraçada iluminada',
+ {n:'04',name:'Fachadas & grandes vãos',sim:'fachada',img:'assets/casa-entardecer.webp',alt:'Casa moderna ao entardecer com fachada envidraçada iluminada',
   desc:'Pele de vidro, painéis fixos e portas de correr de grande formato para integrar dentro e fora sem moldura pesando na arquitetura.',
   spec:'Vão livre até <b>6,00 m</b><br>Controle solar opcional<br>NBR <b>7199</b>'},
- {n:'05',name:'Guarda-corpo de vidro',sim:'fachada',img:'assets/guarda-corpo.jpg',alt:'Piscina com guarda-corpo de vidro transparente e casa ao fundo',
+ {n:'05',name:'Guarda-corpo de vidro',sim:'fachada',img:'assets/guarda-corpo.webp',alt:'Piscina com guarda-corpo de vidro transparente e casa ao fundo',
   desc:'Proteção que não vira grade: escadas, mezaninos, sacadas e piscinas com vidro de segurança e fixação pontual ou perfil embutido.',
   spec:'Laminado/temperado <b>10–12 mm</b><br>Fixação pontual inox<br>NBR <b>14718</b>'},
- {n:'06',name:'Divisórias & portas',sim:'fachada',img:'assets/divisoria.jpg',alt:'Sala de jantar separada por divisória de vidro com perfil preto',
+ {n:'06',name:'Divisórias & portas',sim:'fachada',img:'assets/divisoria.webp',alt:'Sala de jantar separada por divisória de vidro com perfil preto',
   desc:'Home office, closet e ambientes integrados com divisória de vidro e perfil preto fosco — luz atravessa, o ruído não.',
   spec:'Perfil <b>preto fosco</b> slim<br>Porta de correr ou pivotante<br>Jateado p/ privacidade'},
 ];
@@ -563,12 +563,12 @@ document.getElementById('svcList').innerHTML=SERVICES.map(s=>`
 
 /* ---------- obras ---------- */
 const WORKS=[
- {cls:'w-a',cat:'residencial',img:'assets/living.jpg',alt:'Living amplo com parede de vidro e vista para o jardim',t:'Living integrado',s:'Painéis de correr · 10 mm'},
- {cls:'w-b',cat:'banho',img:'assets/box.jpg',alt:'Box de vidro em banheiro com bancada dupla',t:'Box piso-ao-teto',s:'Temperado 8 mm · perfil preto'},
- {cls:'w-c',cat:'banho',img:'assets/espelho-redondo.jpg',alt:'Sala de jantar com espelho redondo grande na parede',t:'Espelho redondo',s:'Ø 1,40 m · lapidação'},
- {cls:'w-d',cat:'residencial',img:'assets/esquadria-quarto.jpg',alt:'Quarto com esquadria preta de vidro do piso ao teto',t:'Esquadria slim',s:'Perfil preto · trilho embutido'},
- {cls:'w-e',cat:'fachada',img:'assets/fachada.jpg',alt:'Edifício contemporâneo com fachada de vidro',t:'Fachada corporativa',s:'Pele de vidro · controle solar'},
- {cls:'w-f',cat:'fachada',img:'assets/arquitetura.jpg',alt:'Torres de vidro vistas de baixo contra o céu',t:'Grandes vãos urbanos',s:'Cálculo de vento · NBR 7199'},
+ {cls:'w-a',cat:'residencial',img:'assets/living.webp',alt:'Living amplo com parede de vidro e vista para o jardim',t:'Living integrado',s:'Painéis de correr · 10 mm'},
+ {cls:'w-b',cat:'banho',img:'assets/box.webp',alt:'Box de vidro em banheiro com bancada dupla',t:'Box piso-ao-teto',s:'Temperado 8 mm · perfil preto'},
+ {cls:'w-c',cat:'banho',img:'assets/espelho-redondo.webp',alt:'Sala de jantar com espelho redondo grande na parede',t:'Espelho redondo',s:'Ø 1,40 m · lapidação'},
+ {cls:'w-d',cat:'residencial',img:'assets/esquadria-quarto.webp',alt:'Quarto com esquadria preta de vidro do piso ao teto',t:'Esquadria slim',s:'Perfil preto · trilho embutido'},
+ {cls:'w-e',cat:'fachada',img:'assets/fachada.webp',alt:'Edifício contemporâneo com fachada de vidro',t:'Fachada corporativa',s:'Pele de vidro · controle solar'},
+ {cls:'w-f',cat:'fachada',img:'assets/arquitetura.webp',alt:'Torres de vidro vistas de baixo contra o céu',t:'Grandes vãos urbanos',s:'Cálculo de vento · NBR 7199'},
 ];
 document.getElementById('works').innerHTML=WORKS.map((w,i)=>`
  <figure class="work ${w.cls} rv" data-cat="${w.cat}">
